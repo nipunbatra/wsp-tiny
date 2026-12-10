@@ -4,3 +4,8 @@ __pycache__/
 .jupyter_cfg/
 .claude/
 *.pyc
+video/frames/
+video/frames.txt
+video/out/
+video/audio/*_raw.wav
+video/audio/*.txt

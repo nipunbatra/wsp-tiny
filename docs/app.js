@@ -116,7 +116,8 @@ function hero() {
     net.W2.forEach((w, k) => { const c = document.createElement('canvas'); paintWeights(c, w, vm); g.drawImage(c, 10 + k * 140, 6, 120, 120); });
   };
   const show = (cv, accEl, net) => { draw(cv, net); accEl.textContent = accuracy(net, Xt, yt).toFixed(2); };
-  let t = 0; const period = 48;
+  let t = 0; const period = new URLSearchParams(location.search).has('video') ? 1e9 : 48;
+  window.heroRestart = () => { t = 0; };
   setInterval(() => {
     const k = t % period; const gi = Math.min(gdF.length - 1, Math.floor(k / 2)); const ai = Math.min(ag.length - 1, Math.floor(k / 3));
     show($('hero-gd'), $('hero-gd-acc'), gdF[gi]); show($('hero-agent'), $('hero-agent-acc'), ag[ai]); t++;

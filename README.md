@@ -23,6 +23,8 @@ look like, written into the weights.
 - `docs/`: the interactive article (plain HTML/CSS/JS, no build step), served by GitHub Pages. `docs/data/results.json` holds every weight, call and note.
 - `experiments/`: `wsp_lib.py` (models, gradient descent, ridge, the agent loop) and `run_experiments.py`. Every LLM reply is cached in `experiments/cache/`, so `python run_experiments.py` reproduces the results without API calls.
 - `notebook/`: the first, single-setting Jupyter notebook (`wsp_tiny.ipynb`, built by `build_notebook.py`).
+- `video/`: a 3-minute narrated walkthrough of the article. `beats.json` (script) → `gai tts` per beat → `record.py` (drives the page in headless Chromium, captures DevTools screencast frames) → `assemble.py` (1080p30 MP4, music ducked under the voice, SRT captions).
+- `experiments/analysis.py`: robustness to one-pixel shifts and pixel noise, weight sparsity, first-call vs final scores (`docs/data/analysis.json`).
 
 ## Reproduce
 ```bash
