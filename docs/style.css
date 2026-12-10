@@ -68,3 +68,5 @@ th canvas, td canvas { width: 30px; height: 30px; image-rendering: pixelated; ve
 .pill.true { background: #dff3ee; color: #0d6e5d; } .pill.wrong { background: #f8e1de; color: #9c2f22; } .pill.other { background: #eee; color: #666; }
 #takeaways p { max-width: 70ch; }
 footer { border-top: 1px solid var(--line); max-width: 1040px; margin: 0 auto; padding: 1.5rem; color: var(--muted); font-size: .8rem; }
+select { max-width: 100%; }
+@media (max-width: 600px) { html { font-size: 16px; } .panel { padding: .8rem; } .hero { padding-top: 2.5rem; } }
