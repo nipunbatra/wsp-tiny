@@ -1,0 +1,110 @@
+{
+ "1": {
+  "sha": "cbc7f0fbe739",
+  "reply": "{\n  \"notes\": \"I replaced two nearly inactive units with stroke contrasts against an 8 baseline. The 3 contrast rewards right-hand arcs and an open left side; the 5 contrast rewards a top bar and upper-left stroke without an upper-right loop. The pretrained features contribute smaller corrections.\",\n  \"W2\": {\n    \"3\": [0.24,-0.12,1,0,0,0,0.14,0,0,0,0.03,0,0,0,0,-0.1],\n    \"5\": [-0.12,0.12,0,0,0,0,0.1,0,0,0,0,0,0,1,0,-0.06],\n    \"8\": [0,0,0,0,0.06,0,0,0,0,0,0,0,0,0,0,0.13]\n  },\n  \"b2\": {\"3\":-6.35,\"5\":-6.45,\"8\":0},\n  \"hidden_edits\": [\n    {\n      \"unit\":2,\n      \"W1\":[\n        [0,0,0.2,0,0,0.25,0.2,0],\n        [0,0.12,0,0,-0.1,0,0.15,0],\n        [0,-0.65,-1,-0.85,0.12,0.65,0.55,0],\n        [0,-0.85,-1.55,-0.85,0.15,0.7,0.4,0],\n        [0,-0.5,-1,-0.55,0.1,0.3,0.45,0],\n        [0,-0.55,-1.3,-0.7,0,0.3,0.6,0],\n        [0,0,-0.35,-0.15,0.15,0.25,0.3,0],\n        [0,0.1,0.2,0.15,0,0,-0.15,0]\n      ],\n      \"b1\":6\n    },\n    {\n      \"unit\":13,\n      \"W1\":[\n        [0,0.15,0.4,0.15,0.2,0.85,1,0.3],\n        [0,0.5,0.65,0.15,0,0,0.3,0.1],\n        [0,0.8,1.35,0.2,-0.65,-1.55,-1,0],\n        [0,0.85,1.15,0.15,-0.6,-1.05,-0.65,0],\n        [0,0.15,0.15,0,0,-0.15,0,0],\n        [0,-0.4,-0.95,-0.35,0.1,0.25,0.4,0],\n        [0,0,0,-0.1,0,0.1,0.15,0],\n        [0,0.12,0.3,0.15,0,-0.1,-0.25,0]\n      ],\n      \"b1\":5\n    }\n  ]\n}",
+  "usage": {
+   "in": 7127,
+   "out": 1021
+  },
+  "secs": 31.5
+ },
+ "2": {
+  "sha": "c5a88d4c6be4",
+  "reply": "{\n  \"notes\":\"Added two local gap detectors. The 3 detector compares the left openings with ink above and below them, allowing a strong bottom flourish. The 5 detector looks for a top bar over an empty upper-right region. Reduced each class bias slightly so weak gap evidence does not displace an 8.\",\n  \"W2\":{\n    \"3\":[0.24,-0.12,1,0,0,0,0.14,0,0,0.85,0.03,0,0,0,0,-0.10],\n    \"5\":[-0.12,0.12,0,0,0,0,0.10,0,0,0,0,0,0,1,0.95,-0.06],\n    \"8\":[0,0,0,0,0.06,0,0,0,0,0,0,0,0,0,0,0.13]\n  },\n  \"b2\":{\"3\":-7.05,\"5\":-7.15,\"8\":0},\n  \"hidden_edits\":[\n    {\"unit\":9,\"W1\":[[0,0.2,0.5,0.3,0,0,0,0],[0,0.35,0.7,0.2,0,0,0,0],[0,-0.5,-1,-0.8,0,0,0,0],[0,-0.35,-0.7,-0.15,0.25,0,0,0],[0,-0.2,-0.35,0,0.2,0,0,0],[0,-0.55,-1.4,-1,0,0.3,0.3,0],[0,0.1,0.2,0,0,0.25,0.3,0],[0,0.35,0.8,0.75,0.2,0,0,0]],\"b1\":0},\n    {\"unit\":14,\"W1\":[[0,0,0.15,0.2,0.4,0.95,1.3,0.45],[0,0.35,0.65,0.15,0,0.05,0.3,0],[0,0.45,0.8,0.05,-0.6,-1.9,-1.3,-0.2],[0,0.35,0.55,0.2,-0.2,-0.95,-0.6,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]],\"b1\":-0.5}\n  ]\n}",
+  "usage": {
+   "in": 7236,
+   "out": 1118
+  },
+  "secs": 38.4
+ },
+ "3": {
+  "sha": "a8aa1a1691d7",
+  "reply": "{\n  \"notes\": \"Added an 8 detector that pools upper-right and lower-left ink, with a threshold so either stroke alone gives little support. It also checks for a return stroke at the bottom right. Retained the gap detectors and gave unit 6 slightly more weight as a countercue.\",\n  \"W2\": {\n    \"3\": [0.24,-0.12,1,0,0,0,0.23,0,0,0.85,0.03,0,0,0,0,-0.1],\n    \"5\": [-0.12,0.12,0,0,0,0,0.19,0,0,0,0,0,0,1,0.95,-0.06],\n    \"8\": [0,0,0,0,0.06,0,0,1.3,0,0,0,0,0,0,0,0.13]\n  },\n  \"b2\": {\"3\": -7.25, \"5\": -7.35, \"8\": 0},\n  \"hidden_edits\": [\n    {\n      \"unit\": 7,\n      \"W1\": [\n        [0,0,0,0,0,-0.2,-0.35,0],\n        [0,0,0,0,0.15,0.55,0.45,0],\n        [0,0,0,0,0.35,1.45,1,0],\n        [0,0,0,0,0,0.45,0.45,0],\n        [0,0.25,0.6,0.35,0,0,0,0],\n        [0,0.95,1.65,0.65,-0.3,-0.15,0,0],\n        [0,0.4,0.9,0.15,-0.45,0.15,0.3,0],\n        [0,-0.35,-0.55,-0.2,0,0.5,0.65,0]\n      ],\n      \"b1\": -3.05\n    }\n  ]\n}",
+  "usage": {
+   "in": 7303,
+   "out": 866
+  },
+  "secs": 28.7
+ },
+ "4": {
+  "sha": "9aff473d770c",
+  "reply": "{\n  \"notes\": \"Added a detector for left-leaning 8s whose upper loop falls left of unit 7\u2019s receptive region. It scores upper-left and lower-right strokes against the top-right overhang of a 5 and the bottom-left sweep of a 3. Kept the other scores unchanged to isolate its effect.\",\n  \"W2\": {\n    \"3\": [0.24,-0.12,1,0,0,0,0.23,0,0,0.85,0.03,0,0,0,0,-0.10],\n    \"5\": [-0.12,0.12,0,0,0,0,0.19,0,0,0,0,0,0,1,0.95,-0.06],\n    \"8\": [0,0,0,1.1,0.06,0,0,1.30,0,0,0,0,0,0,0,0.13]\n  },\n  \"b2\": {\"3\":-7.25,\"5\":-7.35,\"8\":0},\n  \"hidden_edits\": [\n    {\n      \"unit\":3,\n      \"W1\":[\n        [0,0,0,0.15,0,-0.8,-1.2,-0.3],\n        [0,0,0.25,0,0.25,0.15,-0.45,0],\n        [0,0.5,1.4,0.95,0.45,0.4,0,0],\n        [0,0.25,0.65,0.45,0.25,0,0,0],\n        [0,0,0,0.3,0.2,0,0,0],\n        [0,0.2,0.55,0.25,-0.3,0.65,0.35,0],\n        [0,0.1,0.55,0,-0.65,0.85,0.5,0],\n        [0,-0.6,-0.95,-0.45,0.2,0.85,0.55,0]\n      ],\n      \"b1\":-2.55\n    }\n  ]\n}",
+  "usage": {
+   "in": 7365,
+   "out": 1020
+  },
+  "secs": 34.8
+ },
+ "5": {
+  "sha": "4582c77c1e63",
+  "reply": "{\n  \"notes\": \"Revised unit 3 to require support for a lower-left return as well as upper-left ink. The central crossing contributes, but a right-hand stroke alone no longer does. Reduced its head weight so it supplements unit 7 rather than overriding the gap detectors.\",\n  \"W2\": {\n    \"3\": [0.24,-0.12,1,0,0,0,0.23,0,0,0.85,0.03,0,0,0,0,-0.1],\n    \"5\": [-0.12,0.12,0,0,0,0,0.19,0,0,0,0,0,0,1,0.95,-0.06],\n    \"8\": [0,0,0,0.65,0.06,0,0,1.3,0,0,0,0,0,0,0,0.13]\n  },\n  \"b2\": {\"3\":-7.25,\"5\":-7.35,\"8\":0},\n  \"hidden_edits\": [\n    {\"unit\":3,\"W1\":[[0,0,0,0,0,-0.55,-1,0],[0,0,0,0,0,0,0,0],[0,0.45,1.2,1.15,0.25,0.2,0,0],[0,0,0.3,0.55,0.2,0,0,0],[0,0,0.2,0.7,0.4,0,0,0],[0,0.6,1.45,1.05,-0.3,0,0,0],[0,0.2,0.65,0.3,-0.5,0.45,0.25,0],[0,-0.35,-0.55,-0.2,0,0.45,0.3,0]],\"b1\":-3.25}\n  ]\n}",
+  "usage": {
+   "in": 7444,
+   "out": 966
+  },
+  "secs": 34.4
+ },
+ "6": {
+  "sha": "4335a21b6085",
+  "reply": "{\n  \"notes\": \"Added a lower-bowl detector for 3s. It looks for a right-hand arc beside a left gap, with ink returning leftward at the baseline. This offers evidence for a 3 even when its upper-left stroke is dark. The detector has a modest head weight because some 5s share that lower shape.\",\n  \"W2\": {\n    \"3\": [0.24,-0.12,1,0,0,0,0.23,0,0.85,0.85,0.03,0,0,0,0,-0.1],\n    \"5\": [-0.12,0.12,0,0,0,0,0.19,0,0,0,0,0,0,1,0.95,-0.06],\n    \"8\": [0,0,0,0.65,0.06,0,0,1.3,0,0,0,0,0,0,0,0.13]\n  },\n  \"b2\": {\"3\":-7.45,\"5\":-7.35,\"8\":0},\n  \"hidden_edits\": [\n    {\n      \"unit\":8,\n      \"W1\":[\n        [0,0,0,0,0,0,0,0],\n        [0,0,0,0,0,0,0,0],\n        [0,0,0,0,0,0.45,0.35,0],\n        [0,0,0,0,0.25,0,0,0],\n        [0,-0.3,-0.65,-0.35,0.25,0.4,0.25,0],\n        [0,-0.55,-1.15,-1.5,-0.45,1,1.25,0.3],\n        [0,0.15,-0.15,-0.4,-0.15,0.7,0.65,0.2],\n        [0,0.45,1,0.9,0.4,-0.15,-0.4,0]\n      ],\n      \"b1\":-2.35\n    }\n  ]\n}",
+  "usage": {
+   "in": 7493,
+   "out": 954
+  },
+  "secs": 34.9
+ },
+ "7": {
+  "sha": "8f5d7f7de06e",
+  "reply": "{\n  \"notes\": \"Added a 5 detector for a notch beneath the top bar: the upper-left downstroke stays dark while the center and right open up, then ink returns toward the center. This complements unit 14 when the top bar is short. Left the lower-bowl and loop detectors unchanged.\",\n  \"W2\": {\n    \"3\": [0.24,-0.12,1,0,0,0,0.23,0,0.85,0.85,0.03,0,0,0,0,-0.10],\n    \"5\": [-0.12,0.12,0,0,0,0,0.19,0,0,0,0,1.1,0,1,0.95,-0.06],\n    \"8\": [0,0,0,0.65,0.06,0,0,1.3,0,0,0,0,0,0,0,0.13]\n  },\n  \"b2\": {\"3\":-7.45,\"5\":-7.5,\"8\":0},\n  \"hidden_edits\": [\n    {\n      \"unit\":11,\n      \"W1\":[\n        [0,0,0,0.1,0.45,0.6,0.3,0],\n        [0,0.25,0.55,0.25,0.5,0.55,0.15,0],\n        [0,0.85,1.45,-0.25,-1.35,-1.55,-0.7,0],\n        [0,0.35,0.7,0.85,0.55,-0.3,-0.45,0],\n        [0,0,0,0.35,0.45,0.15,0,0],\n        [0,0,0,0,0,0,0,0],\n        [0,0,0,0,0,0,0,0],\n        [0,0,0,0,0,0,0,0]\n      ],\n      \"b1\":-2.65\n    }\n  ]\n}",
+  "usage": {
+   "in": 7565,
+   "out": 734
+  },
+  "secs": 25.3
+ },
+ "8": {
+  "sha": "b9e8240203f4",
+  "reply": "{\n  \"notes\": \"Removed the last 5 detector, which reduced validation accuracy. Reused unit 11 for a local 3 cue: ink at the upper shoulder and middle bar with a sharp left-side gap between them. Its modest head weight lets it supplement the lower-bowl detector without requiring both gaps.\",\n  \"W2\": {\n    \"3\": [0.24,-0.12,1,0,0,0,0.23,0,0.85,0.85,0.03,0.85,0,0,0,-0.10],\n    \"5\": [-0.12,0.12,0,0,0,0,0.19,0,0,0,0,0,0,1,0.95,-0.06],\n    \"8\": [0,0,0,0.65,0.06,0,0,1.30,0,0,0,0,0,0,0,0.13]\n  },\n  \"b2\": {\"3\":-7.45,\"5\":-7.50,\"8\":0},\n  \"hidden_edits\": [\n    {\"unit\":11,\"W1\":[[0,0.2,0.55,0.35,0,0,0,0],[0,0.65,1.05,0.45,0,0.25,0.15,0],[0,-1.35,-2.1,-1.4,0.1,0.75,0.4,0],[0,-0.8,-1.3,0.15,0.8,0.25,0,0],[0,0,-0.15,0.45,0.5,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0],[0,0,0,0,0,0,0,0]],\"b1\":-1.8}\n  ]\n}",
+  "usage": {
+   "in": 7629,
+   "out": 660
+  },
+  "secs": 22.8
+ },
+ "9": {
+  "sha": "c40b2f0fa68d",
+  "reply": "{\n  \"notes\": \"Added a lower-loop closure cue for 8: lower-left ink should recede at the baseline while the stroke continues toward the bottom right. Unlike unit 7, this cue does not require an upper-right stroke. Its modest weight limits interference with 3s that have a curled tail.\",\n  \"W2\": {\n    \"3\": [0.24,-0.12,1,0,0,0,0.23,0,0.85,0.85,0,0.85,0,0,0,-0.10],\n    \"5\": [-0.12,0.12,0,0,0,0,0.19,0,0,0,0,0,0,1,0.95,-0.06],\n    \"8\": [0,0,0,0.65,0.06,0,0,1.30,0,0,0.90,0,0,0,0,0.13]\n  },\n  \"b2\": {\"3\":-7.35,\"5\":-7.50,\"8\":0},\n  \"hidden_edits\": [\n    {\n      \"unit\":10,\n      \"W1\":[\n        [0,0,0,0,0,0,0,0],\n        [0,0,0,0,0,0,0,0],\n        [0,0,0,0,0,0,0,0],\n        [0,0,0,0.15,0.2,0,0,0],\n        [0,0.15,0.45,0.45,0.1,0,0,0],\n        [0,0.9,1.65,0.95,-0.35,0.2,0.2,0],\n        [0,0.5,1.05,-0.15,-0.8,0.65,0.45,0],\n        [0,-1.0,-1.65,-0.4,0.6,1.0,0.65,0]\n      ],\n      \"b1\":-2.55\n    }\n  ]\n}",
+  "usage": {
+   "in": 7694,
+   "out": 678
+  },
+  "secs": 25.5
+ },
+ "10": {
+  "sha": "335e6687dd65",
+  "reply": "{\n  \"notes\": \"Replaced unit 10\u2019s lower-loop cue with an upper-loop width cue for 8s. It favors ink on both shoulders below a narrower crown and discounts a filled center. This complements unit 7 when the lower-left stroke is faint. Kept the new cue\u2019s head weight modest.\",\n  \"W2\": {\n    \"3\": [0.24,-0.12,1,0,0,0,0.23,0,0.85,0.85,0,0.85,0,0,0,-0.10],\n    \"5\": [-0.12,0.12,0,0,0,0,0.19,0,0,0,0,0,0,1,0.95,-0.06],\n    \"8\": [0,0,0,0.65,0.06,0,0,1.30,0,0,0.80,0,0,0,0,0.13]\n  },\n  \"b2\": {\"3\":-7.35,\"5\":-7.50,\"8\":0},\n  \"hidden_edits\": [\n    {\n      \"unit\":10,\n      \"W1\":[\n        [0,-0.8,-1.05,0.25,0.35,-0.65,-1.35,-0.4],\n        [0,0.1,0.45,-0.1,-0.35,0.55,0.3,0],\n        [0,0.85,1.55,0.4,-0.55,1.45,1.05,0],\n        [0,0.2,0.35,0.4,0.5,0.15,0,0],\n        [0,0,0,0.25,0.25,0,0,0],\n        [0,0.15,0.35,0.15,0,0,0,0],\n        [0,0,0,0,0,0,0,0],\n        [0,0,0,0,0,0,0,0]\n      ],\n      \"b1\":-2.25\n    }\n  ]\n}",
+  "usage": {
+   "in": 7759,
+   "out": 1021
+  },
+  "secs": 40.7
+ },
+ "11": {
+  "sha": "1650364e53b8",
+  "reply": "{\"notes\":\"Added a crossing-stroke cue for 8s: it follows ink from the upper right through the waist to the lower left. Ink continuing down the right side instead, or forming a wide top overhang, discounts the cue. Kept its contribution small and left the existing detectors unchanged.\",\"W2\":{\"3\":[0.24,-0.12,1,0,0,0,0.23,0,0.85,0.85,0,0.85,0,0,0,-0.10],\"5\":[-0.12,0.12,0,0,0,0,0.19,0,0,0,0,0,0,1,0.95,-0.06],\"8\":[0,0,0,0.65,0.06,0.60,0,1.30,0,0,0.80,0,0,0,0,0.13]},\"b2\":{\"3\":-7.35,\"5\":-7.50,\"8\":0},\"hidden_edits\":[{\"unit\":5,\"W1\":[[0,-0.2,-0.25,0,0,-0.25,-0.7,-0.3],[0,0,0,0,0.1,0.35,0.1,0],[0,0,0.35,0.45,0.45,1.05,0.45,0],[0,-0.35,-0.25,0.35,0.95,0.45,0,0],[0,-0.25,0.25,1.05,0.45,-0.25,-0.45,0],[0,0.45,1.15,0.75,-0.35,-0.5,-0.35,0],[0,0.1,0.4,0.05,-0.2,0.15,0.15,0],[0,-0.25,-0.4,0,0.1,0.25,0.25,0]],\"b1\":-3.65}]}",
+  "usage": {
+   "in": 7825,
+   "out": 1195
+  },
+  "secs": 48.9
+ },
+ "12": {
+  "sha": "8154f2046540",
+  "reply": "{\n  \"notes\": \"Reused unit 12 for 5s whose top bar sits on row 1 rather than row 0. It compares the right tip of the bar with the gap two rows below and checks for a continuing upper-left stroke. A threshold and modest head weight limit its effect on ambiguous loop shapes.\",\n  \"W2\": {\n    \"3\": [0.24,-0.12,1,0,0,0,0.23,0,0.85,0.85,0,0.85,0,0,0,-0.10],\n    \"5\": [-0.12,0.12,0,0,0,0,0.19,0,0,0,0,0,0.85,1,0.95,-0.06],\n    \"8\": [0,0,0,0.65,0.06,0.60,0,1.30,0,0,0.80,0,0,0,0,0.13]\n  },\n  \"b2\": {\"3\":-7.35,\"5\":-7.50,\"8\":0},\n  \"hidden_edits\": [\n    {\n      \"unit\": 12,\n      \"W1\": [\n        [0,0,0,0,0,0.10,0.35,0.25],\n        [0,0,0.15,0.05,0.15,1.00,1.65,0.90],\n        [0,0.50,0.95,0.40,0,-0.15,-0.25,0],\n        [0,0.45,0.85,0.45,-0.35,-1.70,-1.40,-0.40],\n        [0,0,0.15,0.30,0,-0.55,-0.55,0],\n        [0,0,0,0,0,0,0,0],\n        [0,0,0,0,0,0,0,0],\n        [0,0,0,0,0,0,0,0]\n      ],\n      \"b1\": -2.25\n    }\n  ]\n}",
+  "usage": {
+   "in": 7890,
+   "out": 957
+  },
+  "secs": 37.4
+ }
+}

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Programming weights by reading them · a tiny weight-space programming experiment</title>
+<meta name="description" content="Gradient descent vs a language model that edits neural-network weights directly, on a network small enough to see every weight.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Work+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <p class="kicker">An interactive experiment · December 2026</p>
+  <h1>Programming weights by reading them</h1>
+  <p class="dek">Can a language model improve a neural network by <em>editing its weights directly</em>, with no gradients
+    and no training loop? We shrink the question until every weight fits on screen, and race it against gradient descent.</p>
+  <div class="hero-fig">
+    <figure><canvas id="hero-gd" width="420" height="150"></canvas><figcaption><span class="dot gd"></span>gradient descent nudges every weight</figcaption></figure>
+    <figure><canvas id="hero-agent" width="420" height="150"></canvas><figcaption><span class="dot agent"></span>the language model rewrites them</figcaption></figure>
+  </div>
+  <p class="byline">Sustainability Lab, IIT Gandhinagar · every weight, prompt and reply on <a href="https://github.com/nipunbatra/wsp-tiny">GitHub</a></p>
+</header>
+
+<main>
+<section>
+  <h2>Two ways to change a network</h2>
+  <p>Neural networks are trained by <span class="gd-t">gradient descent</span>: show an example, measure a smooth loss,
+    and nudge every weight a little in the direction that lowers it. Repeat thousands of times.</p>
+  <p>In November 2026, Takehi and colleagues at MIT reported the first
+    <a href="https://rikiyat.github.io/blog/weight-space-programming/">sparks of weight-space programming</a>: a frontier
+    language model that reads the weights of small networks, works out what each part computes, and
+    <span class="agent-t">writes new values directly</span>. In December, <a href="https://labs.roboflow.com/blog/weight-space-programming/">Roboflow Labs</a>
+    tried it on a real object detector: with ten labels per class, the best agent beat ordinary fine-tuning on every keypoint and
+    classification dataset, while fine-tuning usually won on detection. And Nathan Barry showed that
+    <a href="https://nathan.rs/posts/weight-space-lp/">a linear program</a> could reproduce much of one celebrated edit.</p>
+  <p>Those systems have hundreds of thousands to billions of weights. Here we do the same experiment on networks small enough to
+    <strong>look at every weight, at every step</strong>.</p>
+</section>
+
+<section>
+  <h2>The setup</h2>
+  <div class="cols">
+    <div>
+      <p><strong>Data.</strong> 8×8 handwritten digits (scikit-learn's built-in set), three classes that are easy to confuse:
+        <b>3</b>, <b>5</b> and <b>8</b>. A few labelled training images per class, a private validation set of 90 images,
+        and a held-out test set of 214.</p>
+      <p><strong>Two networks.</strong></p>
+      <ul>
+        <li><b>From scratch</b>: a linear classifier, 3 × 64 weights + 3 biases = 195 numbers. Each class's weights are an 8×8 image.</li>
+        <li><b>Pretrained</b>: 64 → 16 hidden units (ReLU) → 3. The hidden layer was trained on the <em>other</em> seven digits
+          and has never seen a 3, 5 or 8; the head starts empty. 1,091 numbers.</li>
+      </ul>
+      <p><strong>Three settings each</strong>: 10 labels per class, 3 labels per class, and 10 per class with <b>20% of the
+        training labels wrong</b> (validation and test labels stay correct).</p>
+    </div>
+    <div class="rules">
+      <h4>The rules (as in the Roboflow study)</h4>
+      <ol>
+        <li>The agent (<code id="model-name">gpt-6.2-astra</code>) sees the training images and the current weights <em>as numbers</em>.</li>
+        <li>It may rewrite any weight. To test a candidate it spends a <b>forward call</b>.</li>
+        <li>A forward call returns predictions on every training image, but only <b>one number</b> for validation: its accuracy.</li>
+        <li>It has <b id="budget">12</b> calls. It hands in the weights with the best validation accuracy.</li>
+        <li>A separate scorer measures held-out <b>test</b> accuracy.</li>
+      </ol>
+      <p class="small">Gradient descent gets the same images and labels, trains for 300 full-batch steps, and also keeps its
+        best-validation checkpoint.</p>
+    </div>
+  </div>
+  <div class="panel">
+    <div class="panel-head"><span>Training set for</span> <select id="data-setting"></select></div>
+    <div id="data-grid" class="img-grid"></div>
+    <p class="small">Red outlines mark images whose label was deliberately flipped in the noisy settings.</p>
+  </div>
+</section>
+
+<section>
+  <h2>1 · Train it yourself</h2>
+  <p>This is gradient descent on the from-scratch model, running live in your browser. Each class's 64 weights are drawn as
+    an 8×8 image: <span class="pos">red</span> pixels push towards that class, <span class="neg">blue</span> pixels away.
+    Watch the templates form, and watch training accuracy race ahead of validation accuracy.</p>
+  <div class="panel">
+    <div class="panel-head">
+      <select id="gd-setting"></select>
+      <label>learning rate <input id="gd-lr" type="range" min="-2" max="1" step="0.1" value="0"> <span id="gd-lr-v"></span></label>
+      <button id="gd-play">▶ train</button><button id="gd-step">+1 step</button><button id="gd-reset">reset</button>
+    </div>
+    <div class="cols tight">
+      <div><div id="gd-weights" class="wrow"></div>
+        <p class="stat">step <b id="gd-stepn">0</b> · weights changed this step <b id="gd-changed">0</b> / 195</p></div>
+      <div><svg id="gd-chart" viewBox="0 0 460 230"></svg></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>2 · Why not optimise accuracy directly?</h2>
+  <p>Gradient descent never optimises accuracy. It optimises <em>cross-entropy</em>, a smooth stand-in. Click any pixel of a
+    weight image below, then drag the slider to change that one weight. Accuracy moves in <b>steps</b>: flat, then a jump when
+    some image flips class. Its gradient is zero almost everywhere. The agent sidesteps this by measuring the real accuracy
+    with a forward call.</p>
+  <div class="panel">
+    <div class="cols tight">
+      <div><div id="nd-weights" class="wrow"></div>
+        <label class="block">change to the selected weight <input id="nd-delta" type="range" min="-8" max="8" step="0.05" value="0"> <span id="nd-delta-v">0</span></label></div>
+      <div><svg id="nd-chart" viewBox="0 0 460 230"></svg></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>3 · Watch the agent work</h2>
+  <p>Each step below is one forward call. Pick a setting, then step through the run: the weights it wrote, what changed since
+    the previous call, the training images it got right or wrong, and the note it wrote to itself.</p>
+  <div class="panel">
+    <div class="panel-head">
+      <select id="ag-setting"></select>
+      <button id="ag-prev">◀</button><span class="stat">call <b id="ag-calln">1</b> / <span id="ag-total"></span></span><button id="ag-next">▶</button>
+      <button id="ag-play">play</button>
+    </div>
+    <div class="cols tight">
+      <div>
+        <h4 class="mini">weights after this call</h4><div id="ag-weights"></div>
+        <h4 class="mini">change from the previous call</h4><div id="ag-diff"></div>
+      </div>
+      <div>
+        <svg id="ag-chart" viewBox="0 0 460 230"></svg>
+        <blockquote id="ag-notes"></blockquote>
+        <h4 class="mini">training images, with its prediction: <span class="ok-t">matches the given label</span> · <span class="bad-t">does not</span> · * label was deliberately flipped</h4>
+        <div id="ag-train" class="img-grid small"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>4 · Results</h2>
+  <p>Held-out test accuracy for every method and setting. One agent run per setting, so treat small differences as noise.</p>
+  <div class="panel"><svg id="res-chart" viewBox="0 0 900 380"></svg>
+    <div id="res-legend" class="legend"></div></div>
+  <div id="res-text"></div>
+</section>
+
+<section>
+  <h2>5 · Did anyone notice the wrong labels?</h2>
+  <p>In the noisy settings, 6 of the 30 training labels are wrong. A model that fits its training data perfectly has learned
+    those mistakes. For each method's final weights, here is what it predicts for the six mislabelled images: the given
+    (wrong) label, or the true digit.</p>
+  <div class="panel"><div id="noise-table"></div></div>
+</section>
+
+<section>
+  <h2>What to take from this</h2>
+  <div id="takeaways">
+    <p><strong>With ten clean labels, it is a tie.</strong> On the easy setting the language model matched gradient descent
+      (0.953 vs 0.953 from scratch; 0.935 vs 0.930 pretrained), and ridge was close behind. When the data already pins the
+      answer down, the cheap methods find it.</p>
+    <p><strong>With three labels, the language model wins by a lot</strong>: 0.944 vs 0.771 from scratch, 0.930 vs 0.743
+      pretrained. Read its notes and you can see why. It does not learn a 3 from three examples; it <em>already knows</em>
+      what a 3, a 5 and an 8 look like, and writes that knowledge into the weights: "3 favors a right upper curve", "a
+      lower-left return closes an 8". Weight-space programming is a way to compile a model's prior knowledge into a small
+      network. That is the same pattern Roboflow saw on keypoints, where structure that can be written down beat fine-tuning.</p>
+    <p><strong>With wrong labels, it also wins</strong> (0.930 vs 0.855 from scratch, 0.930 vs 0.869 pretrained). For the six
+      mislabelled training images, its final weights predicted the true digit for five of six in both runs, where gradient
+      descent predicted it for two and three. Ridge, heavily regularised, did nearly as well on this (four and six of six), so
+      resisting bad labels is not unique to the agent; what the agent added was better accuracy on new images.</p>
+    <p><strong>It rewrote the hidden layer, not just the head.</strong> Given a pretrained hidden layer that had never seen these
+      digits, the agent replaced units with hand-written stroke detectors: its submitted weights differ from the pretrained
+      ones in 9 of 16 hidden units in two of the runs (3 of 16 in the noisy one). Look for the outlined units in the replay.</p>
+    <p><strong>What it cost.</strong> Twelve forward calls per run, but about 550,000 input tokens for the six runs, a few
+      minutes of wall-clock each. Gradient descent on this problem takes milliseconds. At this scale, weight-space programming
+      is not cheaper; it is a different source of information.</p>
+  </div>
+  <h3>Caveats</h3>
+  <ul class="small-list">
+    <li>Toy scale: three classes, 8×8 images, at most 1,091 weights. One agent run per setting; the agent and every baseline are
+      scored on the same 214 test images.</li>
+    <li>The agent knows what digits look like; gradient descent starts from nothing. Much of the 3-shot gain is that prior knowledge, not learning from three images.</li>
+    <li>The agent is told some labels may be wrong; gradient descent cannot be told. That is part of the point, but it is a
+      difference in information.</li>
+    <li>Ridge is a strong, cheap baseline: one closed-form fit of the last layer, choosing its penalty with 3 forward calls.</li>
+    <li>Token use for this page's runs: <span id="tokens"></span>.</li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p>Built from the replies of <code>gpt-6.2-astra</code>, cached in the repository so every number here can be re-derived.
+    Sources: Amparo et al., <a href="https://labs.roboflow.com/blog/weight-space-programming/">Weight-Space Programming shows promise
+    for recursive vision improvement</a> (Roboflow Labs, Dec 2026); Takehi, Teoh, Zhang and Khattab,
+    <a href="https://rikiyat.github.io/blog/weight-space-programming/">Sparks of Weight-Space Programming</a> (MIT, Nov 2026);
+    N. Barry, <a href="https://nathan.rs/posts/weight-space-lp/">Can a Linear Program Do Weight-Space Programming?</a> (Nov 2026).</p>
+  <p>Sustainability Lab · IIT Gandhinagar</p>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>

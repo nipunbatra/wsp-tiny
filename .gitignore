@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.DS_Store
+.jupyter_cfg/
+.claude/
+*.pyc

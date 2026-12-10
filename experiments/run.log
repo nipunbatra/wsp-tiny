@@ -1,0 +1,80 @@
+pretrained hidden layer: accuracy 1.000 on digits (0, 1, 2, 4, 6, 7, 9)
+[scratch-10-noisy] call  1 val 0.844 train 0.800 | I weighted stroke regions rather than individual images: upper-left gaps favor 3, a left s
+[scratch-10] call  1 val 0.911 train 0.967 | I weighted stroke contrasts: 3 favors an open left side, 5 favors a top bar and upper-left
+[scratch-3] call  1 val 0.878 train 1.000 | I weighted stroke regions rather than individual examples: 3 favors a right upper curve an
+[pre-10-noisy] call  1 val 0.922 train 0.800 | Replaced three weak units with stroke detectors: upper-left ink, the lower-left return of 
+[scratch-10] call  2 val 0.900 train 1.000 | I reduced the influence of the bottom row and emphasized the open lower-left side of 3 ver
+[pre-3] call  1 val 0.878 train 1.000 | I replaced two nearly inactive units with stroke contrasts against an 8 baseline. The 3 co
+[scratch-10-noisy] call  2 val 0.900 train 0.800 | The six disagreements look like label noise. I strengthened the top-right bar and upper-ri
+[pre-10] call  1 val 0.889 train 0.933 | I reused pretrained features 0, 6 and 15, and replaced three weak features with stroke con
+[scratch-3] call  2 val 0.900 train 1.000 | I strengthened the contrast at the upper-right tip and upper bowl, where a 5 often has a p
+[scratch-10] call  3 val 0.911 train 0.967 | I restored bottom-row evidence and tested stroke transitions rather than just ink density.
+[scratch-10-noisy] call  3 val 0.900 train 0.800 | I emphasized the lower-right bulge and leftward stroke endings of 3 relative to the narrow
+[pre-10] call  2 val 0.922 train 1.000 | Added a lower-arc detector for threes with a closed upper loop: it rewards a bottom stroke
+[pre-10-noisy] call  2 val 0.844 train 0.767 | Added two lower-loop detectors for different horizontal positions. Each looks for ink on b
+[scratch-3] call  3 val 0.933 train 1.000 | I shifted some of the 3-versus-8 contrast away from the middle bar, which both digits can 
+[pre-3] call  2 val 0.889 train 1.000 | Added two local gap detectors. The 3 detector compares the left openings with ink above an
+[scratch-10] call  4 val 0.922 train 1.000 | I tested local stroke contrasts: for 5, ink in the upper-right bar matters more when the s
+[scratch-10-noisy] call  4 val 0.878 train 0.800 | I raised only the 8 bias by four points to test whether faint or incomplete loops were bei
+[scratch-10-noisy] call  5 val 0.933 train 0.800 | Raising the 8 bias cost two validation predictions. I’ll test the opposite shift, four poi
+[pre-10] call  3 val 0.911 train 1.000 | Added a loop-closure detector in unit 8. It rewards ink on both sides of the upper bowl an
+[scratch-3] call  4 val 0.933 train 1.000 | I added contrast around the stroke ends: a broad cap and a low leftward tail favor 3 or 5 
+[scratch-10] call  5 val 0.900 train 1.000 | I kept the upper-stroke tests largely fixed and sharpened the lower-loop contrast: ink on 
+[scratch-10-noisy] call  6 val 0.911 train 0.767 | Lowered only the 8 bias from -10 to -13 to test whether the validation gain continues. The
+[pre-10-noisy] call  3 val 0.844 train 0.800 | Reduced the lower-loop detectors’ influence: an open 3 can activate them with its bottom a
+[pre-3] call  3 val 0.900 train 1.000 | Added an 8 detector that pools upper-right and lower-left ink, with a threshold so either 
+[scratch-3] call  5 val 0.933 train 1.000 | I kept the upper-bowl and loop tests fixed and changed only the lower half of the 5 templa
+[scratch-10] call  6 val 0.944 train 0.967 | I reduced the lower-loop weights and tested a different cue: the left edge of a 3 often re
+[scratch-10-noisy] call  7 val 0.900 train 0.800 | I restored the best-tested 8 bias and raised only the 5 bias relative to that baseline. Th
+[pre-10] call  4 val 0.922 train 1.000 | I reduced unit 8’s influence because it can reward a closed upper loop on a three. New uni
+[scratch-3] call  6 val 0.889 train 0.889 | I raised only the 8 bias by 1.8 to test whether the loop evidence threshold was too strict
+[scratch-10] call  7 val 0.944 train 1.000 | I tested whether the top bar of a 5 sits one row lower in some handwriting. Its right end 
+[scratch-10-noisy] call  8 val 0.922 train 0.800 | Raising the 5 bias reduced validation accuracy, so I’ll test a lower 5 bias. All stroke we
+[pre-3] call  4 val 0.856 train 0.889 | Added a detector for left-leaning 8s whose upper loop falls left of unit 7’s receptive reg
+[pre-10-noisy] call  4 val 0.856 train 0.800 | Replaced the lower-loop pair with two opening detectors. Unit 1 favors a 3 when ink above 
+[scratch-3] call  7 val 0.933 train 1.000 | I lowered only the 8 bias to −2.6, testing the opposite side of the best observed setting 
+[pre-10] call  5 val 0.911 train 1.000 | Added a second five detector in unit 7. It compares the rightward reach of the top bar wit
+[scratch-10] call  8 val 0.922 train 0.967 | I shifted some 3-versus-8 evidence from the second row to the top row. Ink at the upper le
+[scratch-10-noisy] call  9 val 0.889 train 0.800 | I moved the 5 bias back toward the best-tested setting. To distinguish 3 from 8, I emphasi
+[scratch-10] call  9 val 0.922 train 0.933 | I shifted cap evidence back to the second row and softened the penalty for a thick upper-l
+[scratch-3] call  8 val 0.944 train 1.000 | I lowered only the 5 bias by 1.5 to test whether broad top bars on 3s or strong upper-left
+[pre-3] call  5 val 0.911 train 1.000 | Revised unit 3 to require support for a lower-left return as well as upper-left ink. The c
+[scratch-10-noisy] call 10 val 0.911 train 0.800 | I reduced the influence of stroke endings, since emphasizing them lowered validation accur
+[pre-10-noisy] call  5 val 0.844 train 0.800 | Added two whole-digit contrasts to complement the local detectors. Both compare the cap an
+[scratch-3] call  9 val 0.933 train 1.000 | I sharpened the left-edge contrasts: at the upper bowl, an outer downstroke favors 5 while
+[scratch-10] call 10 val 0.944 train 1.000 | I restored a sharper contrast between the second and third rows on the left: an arc that s
+[pre-10] call  6 val 0.856 train 0.933 | I reduced unit 7’s vote for five after the last validation drop. Two new detectors look fo
+[scratch-10-noisy] call 11 val 0.922 train 0.800 | I strengthened the outer right curve as evidence for 3, especially below the waist. For 8,
+[scratch-3] call 10 val 0.944 train 1.000 | I softened the outer-versus-inset left-edge contrasts from call 9 and lowered the 5 bias a
+[scratch-10] call 11 val 0.944 train 1.000 | I tested a lower-arc cue for 3 while keeping the upper rows fixed. Ink at the far right of
+[pre-3] call  6 val 0.922 train 1.000 | Added a lower-bowl detector for 3s. It looks for a right-hand arc beside a left gap, with 
+[scratch-10-noisy] call 12 val 0.922 train 0.800 | I gave the central crossbar less influence on the 3-versus-8 decision: either digit can ha
+[scratch-3] call 11 val 0.944 train 1.000 | I strengthened the overhang test for 5: ink at the right end of the top bar earns more cre
+[pre-10-noisy] call  6 val 0.878 train 0.800 | Replaced the two whole-digit detectors with signed contrasts against 8: unit 7 compares th
+[scratch-10] call 12 val 0.944 train 1.000 | I kept the 3 and 5 templates fixed. For 8, I strengthened the upper-left stroke and centra
+[pre-3] call  7 val 0.867 train 1.000 | Added a 5 detector for a notch beneath the top bar: the upper-left downstroke stays dark w
+[pre-10] call  7 val 0.944 train 1.000 | Removed the two lower-loop votes that hurt validation. Replaced unit 7’s top-bar contrast 
+[scratch-3] call 12 val 0.944 train 1.000 | I emphasized the shape of the lower bowl for 3 versus 8: a rightward bulge above the basel
+[pre-3] call  8 val 0.933 train 1.000 | Removed the last 5 detector, which reduced validation accuracy. Reused unit 11 for a local
+[pre-10-noisy] call  7 val 0.889 train 0.800 | Added a contour cue for 8: the upper loop often widens below the cap, whereas a 3 or 5 oft
+[pre-3] call  9 val 0.922 train 1.000 | Added a lower-loop closure cue for 8: lower-left ink should recede at the baseline while t
+[pre-10] call  8 val 0.933 train 1.000 | Unit 10 now tests whether the lower-left edge curves inward at the base: it rewards ink on
+[pre-10-noisy] call  8 val 0.900 train 0.800 | Added a baseline contrast for 8: ink at the lower right supports a closed loop, while a ba
+[pre-3] call 10 val 0.944 train 1.000 | Replaced unit 10’s lower-loop cue with an upper-loop width cue for 8s. It favors ink on bo
+[pre-10] call  9 val 0.933 train 1.000 | Removed unit 10’s contour vote, returning to the best validation head as a baseline. Added
+[pre-3] call 11 val 0.944 train 1.000 | Added a crossing-stroke cue for 8s: it follows ink from the upper right through the waist 
+[pre-10-noisy] call  9 val 0.889 train 0.800 | Added opposing upper-stroke contrasts for 3 and 5. Each compares the left–right ink balanc
+[pre-10] call 10 val 0.933 train 1.000 | Units 1 and 10 look for two upper-loop strokes flanking a lighter pixel, with the gap at e
+[pre-3] call 12 val 0.933 train 1.000 | Reused unit 12 for 5s whose top bar sits on row 1 rather than row 0. It compares the right
+[pre-10] call 11 val 0.933 train 1.000 | Removed the upper-loop and whole-digit template votes to return toward the best validation
+[pre-10-noisy] call 10 val 0.867 train 0.800 | Added two broad pixel contrasts, each measured against the typical shape of 8. They compar
+[pre-10] call 12 val 0.944 train 1.000 | I removed unit 10’s extra five vote. Unit 1 now tests for a right-shifted upper loop: ink 
+[pre-10-noisy] call 11 val 0.800 train 0.800 | Replaced the broad contrasts with local gap detectors at two horizontal positions per side
+[pre-10-noisy] call 12 val 0.900 train 0.800 | Reduced the weight on narrow cap detectors. Two broader contrasts now compare each upper f
+scratch-10         test: start 0.341 | GD 0.953 | ridge 0.949 | agent 0.953 | full 0.967
+scratch-3          test: start 0.341 | GD 0.771 | ridge 0.766 | agent 0.944 | full 0.967
+scratch-10-noisy   test: start 0.341 | GD 0.855 | ridge 0.869 | agent 0.930 | full 0.967
+pre-10             test: start 0.341 | GD 0.930 | GD-head 0.874 | ridge 0.911 | agent 0.935 | full 0.963
+pre-3              test: start 0.341 | GD 0.743 | GD-head 0.720 | ridge 0.696 | agent 0.930 | full 0.963
+pre-10-noisy       test: start 0.341 | GD 0.869 | GD-head 0.757 | ridge 0.860 | agent 0.930 | full 0.963
+wrote /Users/nipun/git/wsp-tiny/docs/data/results.json (2.6 MB); tokens this run: {'in': 549326, 'out': 69835}
