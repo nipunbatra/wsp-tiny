@@ -13,3 +13,4 @@ experiments/more_*.log
 experiments/seed_*.log
 experiments/zoo_*.log
 experiments/plan_*.log
+experiments/hybrid.log

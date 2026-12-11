@@ -505,7 +505,7 @@ function costFig() {
 /* ================================================================ boot */
 loadData().then(() => {
   setupGuesses();
-  [heroFig, explainFig, padFig, gdFig, gameFig, rulesFig, notebookFig, wonFig, firstFig, templatesFig, beyondChart, seedsChart, beyondFig, labelsFig, shiftFig, costFig].forEach((f) => {
+  [heroFig, explainFig, padFig, gdFig, gameFig, rulesFig, notebookFig, wonFig, firstFig, templatesFig, beyondChart, seedsChart, beyondFig, labelsFig, shiftFig, approachesFig, modelsChart, costFig].forEach((f) => {
     try { f(); } catch (e) { console.error(f.name, e); }
   });
 });

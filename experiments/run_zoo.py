@@ -47,13 +47,13 @@ def baselines(sp):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--kind", choices=["proto", "cbm"])
+    ap.add_argument("--kind", choices=["proto", "cbm", "proto2"])
     ap.add_argument("--task", choices=["digits", "letters", "fashion", "edigits"], default="digits")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--baselines", action="store_true")
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--model", default="gpt-6.2-astra")
-    ap.add_argument("--variant", choices=["plan", "plancheck"], help="concept network with a separate planner call (and a concept check)")
+    ap.add_argument("--variant", choices=["plan", "plancheck", "v3"], help="concept network with a separate planner call (and a concept check)")
     ap.add_argument("--plan-only", action="store_true", help="just make (and print) the concept plan")
     a = ap.parse_args()
     if a.merge:
@@ -65,6 +65,37 @@ def main():
         (ROOT.parent / "docs" / "data" / "zoo.json").write_text(json.dumps(rows, separators=(",", ":")))
         return
     sp = setup(a.task, a.seed)
+    if a.variant == "v3":
+        import zoo_v3 as ZV
+        from openai import OpenAI
+        calls, tok, plans = ZV.run_v3(f"zoo-cbmv3-{a.task}-s{a.seed}", sp, a.model, 12, CACHE, OpenAI(), print)
+        base = json.loads((OUT / f"cbm-{a.task}-s{a.seed}.json").read_text())["baselines"]
+        best = max(calls, key=lambda c: c["val_acc"])
+        out = {"kind": "cbm_v3", "task": a.task, "seed": a.seed, "classes": [str(c) for c in L.NEW], "tokens": tok, "plans": plans,
+               "train_X": np.rint(sp.train[0] * 16).astype(int).tolist(), "train_y": sp.train[1].tolist(),
+               "agent": {"first": score(calls[0]["net"].predict, sp), "final": score(best["net"].predict, sp), "submitted": best["call"],
+                         "net": best["net"].to_json(), "first_net": calls[0]["net"].to_json(),
+                         "calls": [{"call": c["call"], "val": c["val_acc"], "notes": c["notes"], **score(c["net"].predict, sp)} for c in calls]},
+               "baselines": base}
+        (OUT / f"cbm_v3-{a.task}-s{a.seed}.json").write_text(json.dumps(out, indent=1))
+        print("DONE", out["kind"], a.task, a.seed, out["agent"]["final"], "first", out["agent"]["first"])
+        return
+    if a.kind == "proto2":
+        import zoo_kernel as ZK
+        from openai import OpenAI
+        base = json.loads((OUT / f"proto-{a.task}-s{a.seed}.json").read_text())["baselines"]
+        base["svm_rbf_shiftaug"] = score(ZK.svm_shift_aug(*sp.train, *sp.val).predict, sp)
+        calls, tok = ZK.run_agent(f"zoo-proto2-{a.task}-s{a.seed}", sp, a.model, 12, CACHE, OpenAI(), print)
+        best = max(calls, key=lambda c: c["val_acc"])
+        out = {"kind": "proto2", "task": a.task, "seed": a.seed, "classes": [str(c) for c in L.NEW], "tokens": tok,
+               "train_X": np.rint(sp.train[0] * 16).astype(int).tolist(), "train_y": sp.train[1].tolist(),
+               "agent": {"first": score(calls[0]["net"].predict, sp), "final": score(best["net"].predict, sp), "submitted": best["call"],
+                         "net": best["net"].to_json(), "first_net": calls[0]["net"].to_json(),
+                         "calls": [{"call": c["call"], "val": c["val_acc"], "notes": c["notes"], "shifts": c["net"].shifts, **score(c["net"].predict, sp)} for c in calls]},
+               "baselines": base}
+        (OUT / f"proto2-{a.task}-s{a.seed}.json").write_text(json.dumps(out, indent=1))
+        print("DONE", out["kind"], a.task, a.seed, out["agent"]["final"], "first", out["agent"]["first"], "svm-shiftaug", base["svm_rbf_shiftaug"])
+        return
     if a.variant or a.plan_only:
         import zoo_plan as ZP
         from openai import OpenAI

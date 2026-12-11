@@ -39,6 +39,20 @@ letters (`docs/data/seeds.json`). Language model minus gradient descent, test ac
 
 The head start comes from prior knowledge of digits; it does not carry over to letters or clothes at 8×8.
 
+### Other kinds of network (`experiments/run_zoo.py`, `docs/data/models.json`)
+
+Three examples per class, three draws, mean test accuracy on normal / one-pixel-shifted images:
+
+| network | digits 3, 5, 8 | letters a, b, c, d |
+|---|---|---|
+| weight grid: gradient descent / language model | 0.87 / 0.53, 0.95 / 0.58 | 0.75 / 0.55, 0.78 / 0.59 |
+| kernel machine: SVM, SVM on shifted copies | 0.86 / 0.55, 0.88 / 0.81 | 0.74 / 0.54, 0.78 / 0.72 |
+| kernel machine: language model draws prototypes | 0.96 / 0.59 | 0.79 / 0.60 |
+| ... and designs the kernel (pixel mask, allowed shifts, widths) | 0.95 / 0.83 | **0.85 / 0.79** |
+| concept network: tiny CNN, CNN on shifted copies | 0.87 / 0.62, 0.82 / 0.73 | 0.71 / 0.63, 0.72 / 0.68 |
+| concept network: language model picks and builds concepts | 0.75 / 0.72 | 0.73 / 0.68 |
+| ... with a separate planner that revises halfway (`zoo_v3.py`) | 0.87 / **0.81** | 0.75 / 0.70 |
+
 ## Layout
 - `docs/`: the interactive article (plain HTML/CSS/JS, no build step), served by GitHub Pages. `docs/data/results.json` holds every weight, call and note.
 - `experiments/`: `wsp_lib.py` (models, gradient descent, ridge, the agent loop) and `run_experiments.py`. Every LLM reply is cached in `experiments/cache/`, so `python run_experiments.py` reproduces the results without API calls.
