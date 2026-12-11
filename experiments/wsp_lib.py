@@ -23,6 +23,13 @@ K, D, H = 3, 64, 16
 _digits = load_digits()
 X_ALL = _digits.data / 16.0
 Y_ALL = _digits.target
+DESC = "digits"  # how the system prompt names the images
+
+
+def set_task(X, Y, classes, desc):
+    """Point every function below at another dataset (used for letters and clothing; the digits are the default)."""
+    global X_ALL, Y_ALL, NEW, K, DESC
+    X_ALL, Y_ALL, NEW, K, DESC = X, Y, tuple(classes), len(classes), desc
 
 
 # ----------------------------------------------------------------------------- data
@@ -169,7 +176,7 @@ f2 = lambda x: f"{x:+.2f}"
 def system_prompt(kind, n_val):
     common = (
         "You are doing weight-space programming: you change a neural network's weights directly, by reasoning, with no "
-        "gradients and no training loop. Images are 8x8 grayscale digits; pixels x are in [0, 1] (shown below scaled to "
+        f"gradients and no training loop. Images are 8x8 grayscale {DESC}; pixels x are in [0, 1] (shown below scaled to "
         f"integers 0..9). Classes, in order: {list(NEW)}. prediction = argmax_k logits[k].\n"
         "A forward service tests your weights: it returns predictions on every training image, but on a private, correctly "
         f"labelled validation set ({n_val} images) it returns ONLY the accuracy. You have a limited budget of forward calls: "

@@ -9,3 +9,5 @@ video/frames.txt
 video/out/
 video/audio/*_raw.wav
 video/audio/*.txt
+experiments/more_*.log
+experiments/seed_*.log

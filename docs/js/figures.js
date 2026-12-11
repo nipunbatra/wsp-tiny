@@ -12,7 +12,7 @@ const settingSeg = (el, ids, onPick, init, short = true) =>
   seg(el, ids.map((id) => [id, short ? `${SETTING_NAME[id][0].split(' ')[0]}, ${SETTING_NAME[id][1].replace(' per digit', '').replace('10 examples, 20% mislabelled', 'mislabelled')}` : SETTING_NAME[id].join(', ')]), onPick, init);
 
 /* ================================================================ hero */
-function paintTriple(cv, W2, { cell, gap, space, vmax, reveal }) {
+function paintTriple(cv, W2, { cell, gap, space, vmax, reveal, labels }) {
   const ctx = cv.getContext('2d'); const g = 8 * cell + 7 * gap; ctx.clearRect(0, 0, cv._w, cv._h);
   W2.forEach((w, k) => {
     for (let i = 0; i < 64; i++) {
@@ -21,34 +21,61 @@ function paintTriple(cv, W2, { cell, gap, space, vmax, reveal }) {
       const s = cell * (0.3 + 0.7 * Math.min(1, t)); ctx.globalAlpha = Math.min(1, t * 1.3); ctx.fillStyle = rgb(weightRGB(w[i], vmax));
       roundRect(ctx, x + (cell - s) / 2, y + (cell - s) / 2, s, s, r * s / cell); ctx.fill(); ctx.globalAlpha = 1;
     }
-    ctx.fillStyle = COL.ink3; ctx.font = '500 11px "IBM Plex Sans"'; ctx.textAlign = 'center'; ctx.fillText(`the ${DIGITS[k]} grid`, k * (g + space) + g / 2, g + 15);
+    ctx.fillStyle = COL.ink3; ctx.font = '500 11px "IBM Plex Sans"'; ctx.textAlign = 'center'; ctx.fillText(labels[k], k * (g + space) + g / 2, g + 15);
   });
 }
+/** Linear-model gradient descent for any number of classes (same maths as the Python). Returns snapshots up to `steps`. */
+function gdRun(X, y, K, steps, keep = 60) {
+  const net = { kind: 'linear', W2: Array.from({ length: K }, () => Array(64).fill(0)), b2: Array(K).fill(0) }; const out = [clone(net)]; const n = X.length;
+  for (let t = 1; t <= steps; t++) {
+    const gW = Array.from({ length: K }, () => Array(64).fill(0)); const gb = Array(K).fill(0);
+    for (let i = 0; i < n; i++) { const z = logits(net, X[i]); const m = Math.max(...z); const e = z.map((v) => Math.exp(v - m)); const Z = e.reduce((a, v) => a + v, 0);
+      for (let k = 0; k < K; k++) { const p = e[k] / Z - (k === y[i] ? 1 : 0); gb[k] += p / n; for (let q = 0; q < 64; q++) gW[k][q] += (p * X[i][q]) / n; } }
+    for (let k = 0; k < K; k++) { for (let q = 0; q < 64; q++) net.W2[k][q] -= gW[k][q]; net.b2[k] -= gb[k]; }
+    if (t === steps || t % Math.max(1, Math.ceil(steps / keep)) === 0) out.push(clone(net));
+  }
+  return out;
+}
 function heroFig() {
-  const s = S('scratch-3'); const Xt = norm16(s.test_X), yt = s.test_y;
-  const narrow = innerWidth < 560; const cell = narrow ? 10 : 15, gap = 2, space = narrow ? 12 : 16; const g = 8 * cell + 7 * gap; const w = 3 * g + 2 * space, h = g + 20;
-  const cvs = ['hero-gd', 'hero-agent'].map((id) => { const cv = $(`#${id}`); const dpr = Math.min(3, devicePixelRatio || 1); cv.width = w * dpr; cv.height = h * dpr; cv.style.width = `${w}px`; cv.style.height = `${h}px`; cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); cv._w = w; cv._h = h; return cv; });
-  const gd = M('scratch-3', 'gd'); const frames = gd.frames.filter((f) => f.step <= gd.best_step).map((f) => f.net);
-  const ag = M('scratch-3', 'agent').net; const vg = absMax(gd.net.W2), va = absMax(ag.W2);
-  const accG = accuracy(gd.net, Xt, yt), accA = accuracy(ag, Xt, yt);
-  let raf;
+  const narrow = innerWidth < 560; const space = narrow ? 12 : 16, gap = 2; const sideW = Math.min(narrow ? 330 : 434, $('#hero-gd').parentNode.clientWidth - 4);
+  const cache = {};
+  const dataFor = (ds) => {
+    if (cache[ds]) return cache[ds];
+    if (ds === 'digits') {
+      const s = S('scratch-3'); const gd = M('scratch-3', 'gd');
+      cache[ds] = { labels: DIGITS.map((d) => `the ${d} grid`), frames: gd.frames.filter((f) => f.step <= gd.best_step).map((f) => f.net), ag: M('scratch-3', 'agent').net, Xt: norm16(s.test_X), yt: s.test_y, word: 'digits' };
+    } else {
+      const id = `${ds}-3`; const s = MS(id); const cls = MCLS(id);
+      const fr = gdRun(norm16(s.train_X), s.train_y, cls.length, s.methods.gd.best_step); fr[fr.length - 1] = s.methods.gd.net; // end on the stored weights, so the score matches the rest of the page
+      cache[ds] = { labels: cls.map(clsWord), frames: fr, ag: s.methods.agent.net, Xt: norm16(s.test_X), yt: s.test_y, word: ds === 'letters' ? 'letters' : 'clothes' };
+    }
+    return cache[ds];
+  };
+  let ds = 'digits', raf;
   const run = () => {
-    cancelAnimationFrame(raf); const t0 = performance.now(); const T = REDUCED ? 1 : 3600;
+    cancelAnimationFrame(raf); const d = dataFor(ds); const K = d.ag.W2.length;
+    const cell = Math.floor(((sideW - (K - 1) * space) / K - 7 * gap) / 8); const g = 8 * cell + 7 * gap; const w = K * g + (K - 1) * space, h = g + 20;
+    const cvs = ['hero-gd', 'hero-agent'].map((id) => { const cv = $(`#${id}`); const dpr = Math.min(3, devicePixelRatio || 1); cv.width = w * dpr; cv.height = h * dpr; cv.style.width = `${w}px`; cv.style.height = `${h}px`; cv.getContext('2d').setTransform(dpr, 0, 0, dpr, 0, 0); cv._w = w; cv._h = h; return cv; });
+    const gdNet = d.frames[d.frames.length - 1]; const vg = absMax(gdNet.W2), va = absMax(d.ag.W2);
+    const accG = accuracy(gdNet, d.Xt, d.yt), accA = accuracy(d.ag, d.Xt, d.yt);
+    $$('.hero-word').forEach((e) => { e.textContent = d.word; });
+    const t0 = performance.now(); const T = REDUCED ? 1 : 3600;
     const tick = (now) => {
       const p = Math.max(0, Math.min(1, (now - t0) / T));
-      // gradient descent: glide through its real training frames
-      const fp = p * (frames.length - 1); const i0 = Math.floor(fp), i1 = Math.min(frames.length - 1, i0 + 1), f = fp - i0;
-      const Wg = frames[i0].W2.map((row, k) => row.map((v, q) => v + (frames[i1].W2[k][q] - v) * f));
-      paintTriple(cvs[0], Wg, { cell, gap, space, vmax: vg });
-      // the language model: written cell by cell, all three grids at once
-      paintTriple(cvs[1], ag.W2, { cell, gap, space, vmax: va, reveal: (k, q) => (p * 1.12 * 64 - q - k * 2) / 5 });
+      const fp = p * (d.frames.length - 1); const i0 = Math.floor(fp), i1 = Math.min(d.frames.length - 1, i0 + 1), f = fp - i0;
+      const Wg = d.frames[i0].W2.map((row, k) => row.map((v, q) => v + (d.frames[i1].W2[k][q] - v) * f));
+      paintTriple(cvs[0], Wg, { cell, gap, space, vmax: vg, labels: d.labels });
+      paintTriple(cvs[1], d.ag.W2, { cell, gap, space, vmax: va, labels: d.labels, reveal: (k, q) => (p * 1.12 * 64 - q - k * 2) / 5 });
       $('#hero-gd-acc').textContent = fmt(accG * Math.min(1, p * 1.05)); $('#hero-agent-acc').textContent = fmt(accA * Math.min(1, p * 1.05));
       if (p < 1) raf = requestAnimationFrame(tick); else { $('#hero-gd-acc').textContent = fmt(accG); $('#hero-agent-acc').textContent = fmt(accA); }
     };
     raf = requestAnimationFrame(tick);
   };
+  const sw = $('#hero-ds');
+  if (MORE) seg(sw, [['digits', '3, 5, 8'], ['letters', 'a, b, c, d'], ['fashion', 'clothes']], (v) => { ds = v; run(); }, 'digits');
+  else sw.parentNode.style.display = 'none';
   $('#hero-replay').addEventListener('click', run);
-  const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.4 }); io.observe(cvs[0]);
+  const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) { run(); io.disconnect(); } }, { threshold: 0.4 }); io.observe($('#hero-gd'));
 }
 
 /* ================================================================ scrollytelling: how the network scores a digit */
@@ -103,21 +130,30 @@ function explainFig() {
   $$('.scrolly .step').forEach((st) => io.observe(st));
 }
 
-/* ================================================================ draw a digit */
+/* ================================================================ draw a digit (or a letter, or a shoe) */
+const MS = (id) => MORE.settings[id];
+const MCLS = (id) => MORE.tasks[MS(id).task].classes;
+const CLASS_WORD = { top: 'T-shirt', trouser: 'trousers', sneaker: 'trainer', boot: 'ankle boot' };
+const clsWord = (c) => CLASS_WORD[c] || String(c);
 function padFig() {
-  const models = [['gradient descent, 10 examples', M('scratch-10', 'gd').net], ['gradient descent, 3 examples', M('scratch-3', 'gd').net],
-    ['ridge regression, 3 examples', M('scratch-3', 'ridge').net], ['the language model, 3 examples', M('scratch-3', 'agent').net]];
-  const sel = $('#pad-model'); models.forEach(([n], i) => { const o = document.createElement('option'); o.value = i; o.textContent = n; sel.appendChild(o); }); sel.value = 3;
-  const cv = gridCanvas($('#pad'), { cell: innerWidth < 620 ? 22 : 26, gap: 2 }); let x = Array(64).fill(0); let truth = null; const s = S('scratch-3');
+  const dig = (n, net) => ({ n, net, cls: DIGITS, set: S('scratch-3') });
+  const models = [dig('gradient descent, 10 examples', M('scratch-10', 'gd').net), dig('gradient descent, 3 examples', M('scratch-3', 'gd').net),
+    dig('ridge regression, 3 examples', M('scratch-3', 'ridge').net), dig('the language model, 3 examples', M('scratch-3', 'agent').net)];
+  if (MORE) [['letters-3', 'the language model, letters a to d'], ['fashion-3', 'the language model, clothes']].forEach(([id, n]) =>
+    models.push({ n, net: MS(id).methods.agent.net, cls: MCLS(id), set: MS(id) }));
+  const sel = $('#pad-model'); models.forEach((m, i) => { const o = document.createElement('option'); o.value = i; o.textContent = m.n; sel.appendChild(o); }); sel.value = 3;
+  const cv = gridCanvas($('#pad'), { cell: innerWidth < 620 ? 22 : 26, gap: 2 }); let x = Array(64).fill(0); let truth = null;
   const rows = $('#pad-rows');
   const draw = () => {
-    paintGrid(cv, x, { kind: 'digit' }); $('#pad-truth').textContent = truth == null ? 'your drawing' : `a test image of a ${truth}`;
-    const net = models[+sel.value][1]; const xs = x.map((v) => v / 16); const z = logits(net, xs); const m = Math.max(...z); const e = z.map((v) => Math.exp(v - m)); const Z = e.reduce((a, b) => a + b, 0);
+    const md = models[+sel.value];
+    paintGrid(cv, x, { kind: 'digit' }); $('#pad-truth').textContent = truth == null ? 'your drawing' : `a test image of ${typeof truth === 'number' ? 'a ' + truth : `“${clsWord(truth)}”`}`;
+    const net = md.net; const xs = x.map((v) => v / 16); const z = logits(net, xs); const m = Math.max(...z); const e = z.map((v) => Math.exp(v - m)); const Z = e.reduce((a, b) => a + b, 0);
     const vm = absMax(net.W2); const prods = net.W2.map((w) => w.map((wi, i) => wi * xs[i])); const pm = absMax(prods); const any = x.some((v) => v > 0); const win = argmax(z);
+    const big = md.cls.every((c) => String(c).length <= 1); const lw = big ? 28 : 64;
     rows.innerHTML = '';
     net.W2.forEach((w, k) => {
-      const row = document.createElement('div'); row.style.cssText = 'display:grid;grid-template-columns:28px auto auto 1fr;gap:14px;align-items:center;margin-bottom:12px';
-      row.innerHTML = `<div style="font:600 1.4rem/1 var(--serif);color:${any && k === win ? COL.ink : COL.ink3}">${DIGITS[k]}</div>`;
+      const row = document.createElement('div'); row.style.cssText = `display:grid;grid-template-columns:${lw}px auto auto 1fr;gap:14px;align-items:center;margin-bottom:${md.cls.length > 3 ? 8 : 12}px`;
+      row.innerHTML = `<div style="font:600 ${big ? '1.4rem' : '.8rem'}/1.1 var(--serif);color:${any && k === win ? COL.ink : COL.ink3}">${big ? md.cls[k] : clsWord(md.cls[k])}</div>`;
       const a = gridCanvas(null, { cell: 10, gap: 1.2 }); paintGrid(a, w, { vmax: vm }); const b = gridCanvas(null, { cell: 10, gap: 1.2 }); paintGrid(b, prods[k], { vmax: pm });
       row.appendChild(a); row.appendChild(b);
       const p = e[k] / Z; const bar = document.createElement('div');
@@ -125,7 +161,7 @@ function padFig() {
         <div class="num" style="font-size:.62rem;color:var(--ink-3);margin-top:4px">score ${fmt(z[k])}, probability ${any ? fmt(p) : '–'}</div>`;
       row.appendChild(bar); rows.appendChild(row);
     });
-    const h = document.createElement('div'); h.className = 'num'; h.style.cssText = 'font-size:.6rem;color:var(--ink-3);display:grid;grid-template-columns:28px 88px 88px 1fr;gap:14px;margin-top:-2px';
+    const h = document.createElement('div'); h.className = 'num'; h.style.cssText = `font-size:.6rem;color:var(--ink-3);display:grid;grid-template-columns:${lw}px 88px 88px 1fr;gap:14px;margin-top:-2px`;
     h.innerHTML = '<span></span><span>weights</span><span>pixel × weight</span><span></span>'; rows.appendChild(h);
   };
   let mode = 0;
@@ -135,9 +171,12 @@ function padFig() {
   cv.addEventListener('pointerdown', (ev) => { mode = ev.button === 2 || ev.shiftKey ? -1 : 1; cv.setPointerCapture(ev.pointerId); at(ev); });
   cv.addEventListener('pointermove', (ev) => { if (mode) at(ev); }); cv.addEventListener('pointerup', () => { mode = 0; }); cv.addEventListener('contextmenu', (e) => e.preventDefault());
   cv.style.cursor = 'crosshair'; cv.style.touchAction = 'none';
-  $('#pad-load').onclick = () => { const i = Math.floor(Math.random() * s.test_X.length); x = s.test_X[i].slice(); truth = DIGITS[s.test_y[i]]; draw(); };
+  const load = () => { const md = models[+sel.value]; const st = md.set; const i = Math.floor(Math.random() * st.test_X.length); x = st.test_X[i].slice(); truth = md.cls[st.test_y[i]]; draw(); };
+  $('#pad-load').onclick = load;
   $('#pad-shift').onclick = () => { x = shiftImg(x, 1, 0); draw(); }; $('#pad-clear').onclick = () => { x = Array(64).fill(0); truth = null; draw(); };
-  sel.onchange = draw; x = s.test_X[s.test_y.indexOf(1)].slice(); truth = 5; draw();
+  let lastCls = models[3].cls;
+  sel.onchange = () => { const md = models[+sel.value]; if (md.cls !== lastCls) { lastCls = md.cls; load(); } else draw(); };
+  const s = S('scratch-3'); x = s.test_X[s.test_y.indexOf(1)].slice(); truth = 5; draw();
 }
 
 /* ================================================================ gradient descent, live */
@@ -180,34 +219,6 @@ function gdFig() {
   $('#gd-play').onclick = () => { if (timer) { clearInterval(timer); timer = null; $('#gd-play').textContent = 'Train'; return; }
     $('#gd-play').textContent = 'Pause'; timer = setInterval(() => { if (st.n >= 300) { clearInterval(timer); timer = null; $('#gd-play').textContent = 'Train'; return; } step(); render(); }, 45); };
   $('#gd-step').onclick = () => { step(); render(); }; $('#gd-reset').onclick = reset; reset();
-}
-
-/* ================================================================ accuracy is a staircase */
-function stairFig() {
-  const s = S('scratch-10'); const base = M('scratch-10', 'gd').net; const Xv = norm16(s.val_X), yv = s.val_y; const vm = absMax(base.W2);
-  let sel = { k: 0, p: base.W2[0].reduce((bi, v, i, a) => (Math.abs(v) > Math.abs(a[bi]) ? i : bi), 0) }; let curve = [];
-  const ds = Array.from({ length: 161 }, (_, i) => -8 + i * 0.1);
-  const at = (d) => { const n = clone(base); n.W2[sel.k][sel.p] += d; return n; };
-  const compute = () => { curve = ds.map((d) => { const n = at(d); return [d, accuracy(n, Xv, yv), xent(n, Xv, yv)]; }); };
-  const cvs = [0, 1, 2].map((k) => { const d = document.createElement('div'); d.className = 'gcell'; const cv = gridCanvas(null, { cell: innerWidth < 620 ? 10 : 13, gap: 1.5 }); cv.style.cursor = 'pointer'; d.appendChild(cv);
-    const l = document.createElement('div'); l.className = 'lab'; l.innerHTML = `<span>the ${DIGITS[k]} grid</span>`; d.appendChild(l); $('#stair-grids').appendChild(d);
-    cv.addEventListener('click', (ev) => { const r = cv.getBoundingClientRect(); sel = { k, p: Math.min(7, Math.floor(((ev.clientY - r.top) / r.height) * 8)) * 8 + Math.min(7, Math.floor(((ev.clientX - r.left) / r.width) * 8)) }; $('#stair-d').value = 0; compute(); render(); });
-    return cv; });
-  $('#stair-grids').style.flexDirection = 'column'; $('#stair-grids').style.gap = '10px';
-  const render = () => {
-    const d = +$('#stair-d').value; $('#stair-v').textContent = (d >= 0 ? '+' : '−') + Math.abs(d).toFixed(2); const n = at(d);
-    cvs.forEach((cv, k) => paintGrid(cv, n.W2[k], { vmax: vm, outline: k === sel.k ? sel.p : null }));
-    const svg = $('#stair-chart'); svg.innerHTML = ''; const el = svgOf(svg);
-    const lo = Math.max(0, Math.floor((Math.min(...curve.map((c) => c[1])) - 0.02) * 20) / 20); const xs = lin(-8, 8, 40, 420), ys = lin(lo, 1, 186, 18);
-    const lmin = Math.min(...curve.map((c) => c[2])), lmax = Math.max(...curve.map((c) => c[2])); const yl = lin(lmin, lmax, 182, 22);
-    axes(el, { x0: 40, x1: 420, y0: 186, y1: 18, xs, ys, xticks: [-8, -4, 0, 4, 8], yticks: [lo, (lo + 1) / 2, 1], yfmt: (v) => v.toFixed(2), xfmt: (v) => (v > 0 ? `+${v}` : v), xlabel: `change to weight ${sel.p} of the ${DIGITS[sel.k]} grid` });
-    line(el, curve.map(([q, a]) => [xs(q), ys(a)]), { stroke: COL.neg, 'stroke-width': 2.6 });
-    line(el, curve.map(([q, , l]) => [xs(q), yl(l)]), { stroke: COL.gd, 'stroke-width': 2.2, 'stroke-dasharray': '1 0' });
-    el('line', { x1: xs(d), x2: xs(d), y1: 18, y2: 186, stroke: COL.ink, 'stroke-dasharray': '3 4', opacity: 0.5 });
-    el('text', { x: 48, y: 32, 'font-size': 11.5, fill: COL.neg, 'font-weight': 600 }, `accuracy ${fmt(accuracy(n, Xv, yv), 3)}`);
-    el('text', { x: 416, y: 32, 'text-anchor': 'end', 'font-size': 11.5, fill: COL.gd, 'font-weight': 600 }, `cross-entropy ${fmt(xent(n, Xv, yv), 3)}`);
-  };
-  $('#stair-d').oninput = render; compute(); render();
 }
 
 /* ================================================================ the game */
@@ -327,21 +338,21 @@ function notebookFig() {
 }
 
 /* ================================================================ dumbbell charts */
-function rowsChart(svg, { lo = 0.65, marks, delta, corner }) {
+function rowsChart(svg, { lo = 0.65, marks, delta, corner, groups = [['Blank network', ORDER.slice(0, 3)], ['Pretrained network', ORDER.slice(3)]], rowName = (id) => SETTING_NAME[id][1] }) {
   svg.innerHTML = ''; const el = svgOf(svg); const N = innerWidth < 700;
   const Wd = N ? 360 : 900; const xs = N ? lin(lo, 1, 14, 290) : lin(lo, 1, 300, 800); const rowH = N ? 54 : 40; let y = N ? 44 : 40;
   const body = []; // draw gridlines after measuring height
-  ['Blank network', 'Pretrained network'].forEach((grp, gi) => {
-    el('text', { x: N ? 0 : 10, y: y + 6, 'font-size': 13, 'font-weight': 600, fill: COL.ink }, grp); y += N ? 34 : 26;
-    ORDER.slice(gi * 3, gi * 3 + 3).forEach((id) => {
-      el('text', { x: N ? 14 : 24, y: N ? y - 14 : y + 4, 'font-size': 12.5, fill: COL.ink2 }, SETTING_NAME[id][1]); body.push([id, y]);
+  groups.forEach(([grp, ids]) => {
+    el('text', { x: N ? 0 : 10, y: y + 6, 'font-size': 13, 'font-weight': 600, fill: COL.ink }, grp); y += N ? 42 : 26;
+    ids.forEach((id) => {
+      el('text', { x: N ? 14 : 24, y: N ? y - 14 : y + 4, 'font-size': 12.5, fill: COL.ink2 }, rowName(id)); body.push([id, y]);
       if (delta) { const d = delta(id); el('text', { x: N ? 358 : 820, y: y + 4, 'text-anchor': N ? 'end' : 'start', 'font-size': 12.5, 'font-weight': 600, fill: Math.abs(d) < 0.001 ? COL.ink3 : d < 0 ? COL.gd : COL.agent, class: 'num' }, Math.abs(d) < 0.001 ? 'tie' : `${pts(d)}${N ? '' : ' pts'}`); }
       y += rowH;
     }); y += 10;
   });
   const H = y; svg.setAttribute('viewBox', `0 0 ${Wd} ${H}`);
   const grid = el('g'); svg.insertBefore(grid, svg.firstChild); const eg = svgOf(grid);
-  [0.7, 0.8, 0.9, 1].filter((v) => v >= lo).forEach((v) => { eg('line', { x1: xs(v), x2: xs(v), y1: 26, y2: H - 10, stroke: '#e3e9f0' }); eg('text', { x: xs(v), y: 18, 'text-anchor': 'middle', 'font-size': 11, fill: COL.ink3, class: 'num' }, v.toFixed(1)); });
+  [0.5, 0.6, 0.7, 0.8, 0.9, 1].filter((v) => v >= lo - 1e-9).forEach((v) => { eg('line', { x1: xs(v), x2: xs(v), y1: 26, y2: H - 10, stroke: '#e3e9f0' }); eg('text', { x: xs(v), y: 18, 'text-anchor': 'middle', 'font-size': 11, fill: COL.ink3, class: 'num' }, v.toFixed(1)); });
   if (corner) el('text', { x: N ? 358 : 820, y: N ? 36 : 18, 'text-anchor': N ? 'end' : 'start', 'font-size': 11, fill: COL.ink3 }, corner);
   body.forEach(([id, yy]) => marks(el, id, yy, xs, N));
 }
@@ -374,6 +385,55 @@ function templatesFig() {
   const note = (t) => { const d = document.createElement('div'); d.className = 'pencil'; d.style.cssText = `text-align:center;transform:rotate(-4deg);font-size:${sm ? '.72rem' : '1rem'};line-height:1.15`; d.innerHTML = t; return d; };
   box.appendChild(col(cols[0])); box.appendChild(note(`&larr; ${fmt(sim.gd_ridge)} &rarr;<br>nearly the same`)); box.appendChild(col(cols[1]));
   box.appendChild(note(`&larr; ${fmt(sim.ridge_agent)} &rarr;<br>different`)); box.appendChild(col(cols[2]));
+}
+
+/* ================================================================ letters and clothes */
+const BY_IDS = ['letters-3', 'letters-10', 'fashion-3', 'fashion-10'];
+const byName = (id) => `${MS(id).task === 'letters' ? 'Letters' : 'Clothes'}, ${MS(id).shots} examples`;
+function beyondChart() {
+  if (!MORE) return;
+  const all = BY_IDS.flatMap((id) => { const m = MS(id).methods; return [m.gd.final.test, m.agent.final.test, m.ridge.final.test, m.full.final.test, m.agent.calls[0].test]; });
+  const lo = Math.min(0.65, Math.floor((Math.min(...all) - 0.03) * 20) / 20);
+  rowsChart($('#beyond-chart'), { lo, groups: [['Letters a, b, c, d', ['letters-10', 'letters-3']], ['Clothes', ['fashion-10', 'fashion-3']]],
+    rowName: (id) => `${MS(id).shots} examples per class`, delta: (id) => MS(id).methods.agent.final.test - MS(id).methods.gd.final.test,
+    marks: (el, id, y, xs, N) => { const m = MS(id).methods; const g = m.gd.final.test, a = m.agent.final.test, r = m.ridge.final.test, f = m.full.final.test, f1 = m.agent.calls[0].test;
+      el('line', { x1: xs(g), x2: xs(a), y1: y, y2: y, stroke: '#c8d2de', 'stroke-width': 4, 'stroke-linecap': 'round' });
+      el('line', { x1: xs(f), x2: xs(f), y1: y - 11, y2: y + 11, stroke: COL.full, 'stroke-width': 2 });
+      el('path', { d: `M${xs(r)},${y - 6} L${xs(r) + 6},${y} L${xs(r)},${y + 6} L${xs(r) - 6},${y} Z`, fill: COL.ridge });
+      el('circle', { cx: xs(g), cy: y, r: 7, fill: COL.gd });
+      el('circle', { cx: xs(f1), cy: y, r: 6, fill: '#fff', stroke: COL.agent, 'stroke-width': 2 });
+      el('circle', { cx: xs(a), cy: y, r: 7, fill: COL.agent });
+    } });
+}
+function seedsChart() {
+  if (!SEEDS) { $('#seeds-fig').style.display = 'none'; return; }
+  const get = (id) => { const [t, sd] = id.split(':'); return SEEDS.find((r) => r.task === t && r.seed === +sd); };
+  const ids = (t) => SEEDS.filter((r) => r.task === t).sort((p, q) => p.seed - q.seed).map((r) => `${t}:${r.seed}`);
+  const all = SEEDS.flatMap((r) => [r.gd, r.agent, r.agent_first]); const lo = Math.min(0.65, Math.floor((Math.min(...all) - 0.03) * 20) / 20);
+  rowsChart($('#seeds-chart'), { lo, groups: [['Digits 3, 5, 8 (scikit-learn)', ids('digits')], ['Digits 3, 5, 8 (EMNIST, shrunk like the letters)', ids('edigits')], ['Letters a, b, c, d', ids('letters')], ['Clothes', ids('fashion')]].filter((g) => g[1].length),
+    rowName: (id) => `draw ${+id.split(':')[1] + 1}${id.endsWith(':0') && !id.startsWith('edigits') ? ' (the one above)' : ''}`, delta: (id) => get(id).agent - get(id).gd,
+    marks: (el, id, y, xs) => { const r = get(id);
+      el('line', { x1: xs(r.gd), x2: xs(r.agent), y1: y, y2: y, stroke: '#c8d2de', 'stroke-width': 4, 'stroke-linecap': 'round' });
+      el('circle', { cx: xs(r.gd), cy: y, r: 7, fill: COL.gd }); el('circle', { cx: xs(r.agent_first), cy: y, r: 6, fill: '#fff', stroke: COL.agent, 'stroke-width': 2 });
+      el('circle', { cx: xs(r.agent), cy: y, r: 7, fill: COL.agent }); } });
+}
+function beyondFig() {
+  if (!MORE) { $('#beyond-fig').style.display = 'none'; return; }
+  let id = 'letters-3'; const NN = innerWidth < 700;
+  const draw = () => {
+    const s = MS(id), cls = MCLS(id), m = s.methods;
+    const tr = $('#by-train'); tr.innerHTML = '';
+    cls.forEach((c, k) => { const row = document.createElement('div'); row.className = 'by-row'; row.innerHTML = `<span class="by-c">${clsWord(c)}</span>`;
+      s.train_y.forEach((y, i) => { if (y === k) row.appendChild(thumb(s.train_X[i], { cell: s.shots > 3 ? (NN ? 2.6 : 3.2) : 4.6 })); }); tr.appendChild(row); });
+    const wv = $('#by-w'); wv.innerHTML = '';
+    [['gd', 'gradient descent', COL.gd], ['agent', 'the language model', COL.agent]].forEach(([k, n, c]) => {
+      const net = m[k].net; const vm = absMax(net.W2); const row = document.createElement('div'); row.className = 'by-wrow';
+      row.innerHTML = `<div class="k" style="color:${c}">${n}<div class="num">${fmt(m[k].final.test)} right on test</div></div>`;
+      const g = document.createElement('div'); g.className = 'gridset'; g.style.gap = NN ? '10px' : '18px';
+      net.W2.forEach((w, j) => g.appendChild(gridEl(w, { vmax: vm, cell: NN ? 7 : 11, gap: 1.2, label: clsWord(cls[j]) }))); row.appendChild(g); wv.appendChild(row); });
+    $('#by-note').innerHTML = `“${m.agent.calls[0].notes}”<span>Its first note, written before any feedback.</span>`;
+  };
+  seg($('#by-set'), BY_IDS.map((v) => [v, byName(v)]), (v) => { id = v; draw(); }, id); draw();
 }
 
 /* ================================================================ wrong labels */
@@ -445,7 +505,7 @@ function costFig() {
 /* ================================================================ boot */
 loadData().then(() => {
   setupGuesses();
-  [heroFig, explainFig, padFig, gdFig, stairFig, gameFig, rulesFig, notebookFig, wonFig, firstFig, templatesFig, labelsFig, shiftFig, unitsFig, costFig].forEach((f) => {
+  [heroFig, explainFig, padFig, gdFig, gameFig, rulesFig, notebookFig, wonFig, firstFig, templatesFig, beyondChart, seedsChart, beyondFig, labelsFig, shiftFig, costFig].forEach((f) => {
     try { f(); } catch (e) { console.error(f.name, e); }
   });
 });

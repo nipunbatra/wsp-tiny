@@ -16,20 +16,42 @@ descent and a closed-form ridge fit on 8×8 handwritten digits (classes 3, 5, 8)
 | pretrained, 10 shots, 20% wrong labels | 0.869 | 0.860 | **0.930** |
 
 Held-out test accuracy (214 images), one agent run per setting, 12 forward calls each. The agent sees training predictions
-but only validation *accuracy*, as in Roboflow Labs' study. Much of its few-shot advantage is prior knowledge of what digits
-look like, written into the weights.
+but only validation *accuracy*, as in Roboflow Labs' study.
+
+The same contest on two more datasets, shrunk to 8×8, four classes each (linear model from zeros, 288 test images):
+
+| setting | gradient descent | ridge | language model |
+|---|---|---|---|
+| handwritten lowercase a, b, c, d (EMNIST), 10 shots | 0.847 | 0.854 | 0.851 |
+| a, b, c, d, 3 shots | 0.757 | 0.771 | 0.757 |
+| clothes: T-shirt, trousers, trainer, ankle boot (Fashion-MNIST), 10 shots | 0.910 | 0.913 | 0.917 |
+| clothes, 3 shots | 0.872 | 0.899 | 0.903 |
+
+`run_seeds.py` repeats the 3-shot runs on three random draws of training images, and adds EMNIST digits 3, 5, 8 prepared like the
+letters (`docs/data/seeds.json`). Language model minus gradient descent, test accuracy points, per draw:
+
+| 3 shots | draw 1 | draw 2 | draw 3 | first reply beats GD |
+|---|---|---|---|---|
+| digits 3, 5, 8 (scikit-learn) | +17.3 | +3.7 | +2.3 | 3 of 3 |
+| digits 3, 5, 8 (EMNIST) | +15.7 | +17.6 | +13.0 | 3 of 3 |
+| letters a, b, c, d | 0.0 | −0.3 | +8.7 | 0 of 3 |
+| clothes | +3.1 | +4.9 | −1.4 | 0 of 3 |
+
+The head start comes from prior knowledge of digits; it does not carry over to letters or clothes at 8×8.
 
 ## Layout
 - `docs/`: the interactive article (plain HTML/CSS/JS, no build step), served by GitHub Pages. `docs/data/results.json` holds every weight, call and note.
 - `experiments/`: `wsp_lib.py` (models, gradient descent, ridge, the agent loop) and `run_experiments.py`. Every LLM reply is cached in `experiments/cache/`, so `python run_experiments.py` reproduces the results without API calls.
 - `notebook/`: the first, single-setting Jupyter notebook (`wsp_tiny.ipynb`, built by `build_notebook.py`).
 - `video/`: a 3-minute narrated walkthrough of the article. `beats.json` (script) → `gai tts` per beat → `record.py` (drives the page in headless Chromium, captures DevTools screencast frames) → `assemble.py` (1080p30 MP4, music ducked under the voice, SRT captions).
+- `experiments/datasets.py`: builds the 8×8 letter and clothing sets (saved in `experiments/data/`); `run_more.py` runs them.
 - `experiments/analysis.py`: robustness to one-pixel shifts and pixel noise, weight sparsity, first-call vs final scores (`docs/data/analysis.json`).
 
 ## Reproduce
 ```bash
 pip install -r requirements.txt
 cd experiments && python run_experiments.py          # replays the cache; set OPENAI_API_KEY and change the model to run fresh
+python run_more.py && python run_seeds.py --merge     # letters, clothes and the extra draws, also cached
 cd ../docs && python -m http.server 8000              # open http://localhost:8000
 ```
 

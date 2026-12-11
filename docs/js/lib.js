@@ -106,8 +106,9 @@ function setupGuesses() {
 }
 
 /* ---------------- data ---------------- */
-let R, A;
+let R, A, MORE, SEEDS;
 async function loadData() {
-  const [r, a] = await Promise.all([fetch('data/results.json').then((x) => x.json()), fetch('data/analysis.json').then((x) => x.json())]);
-  R = r; A = a; return [R, A];
+  const get = (f) => fetch(`data/${f}?v=4.1`).then((x) => x.json());
+  const [r, a, m, sd] = await Promise.all([get('results.json'), get('analysis.json'), get('more.json').catch(() => null), get('seeds.json').catch(() => null)]);
+  R = r; A = a; MORE = m; SEEDS = sd; return [R, A, MORE];
 }
