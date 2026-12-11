@@ -338,7 +338,7 @@ function notebookFig() {
 }
 
 /* ================================================================ dumbbell charts */
-function rowsChart(svg, { lo = 0.65, marks, delta, corner, groups = [['Blank network', ORDER.slice(0, 3)], ['Pretrained network', ORDER.slice(3)]], rowName = (id) => SETTING_NAME[id][1] }) {
+function rowsChart(svg, { lo = 0.65, marks, delta, corner, groups = [['Blank network', ORDER.slice(0, 3)], ['Pretrained network', ORDER.slice(3)]], rowName = (id) => SETTING_NAME[id][1], tip }) {
   svg.innerHTML = ''; const el = svgOf(svg); const N = innerWidth < 700;
   const Wd = N ? 360 : 900; const xs = N ? lin(lo, 1, 14, 290) : lin(lo, 1, 300, 800); const rowH = N ? 54 : 40; let y = N ? 44 : 40;
   const body = []; // draw gridlines after measuring height
@@ -355,9 +355,11 @@ function rowsChart(svg, { lo = 0.65, marks, delta, corner, groups = [['Blank net
   [0.5, 0.6, 0.7, 0.8, 0.9, 1].filter((v) => v >= lo - 1e-9).forEach((v) => { eg('line', { x1: xs(v), x2: xs(v), y1: 26, y2: H - 10, stroke: '#e3e9f0' }); eg('text', { x: xs(v), y: 18, 'text-anchor': 'middle', 'font-size': 11, fill: COL.ink3, class: 'num' }, v.toFixed(1)); });
   if (corner) el('text', { x: N ? 358 : 820, y: N ? 36 : 18, 'text-anchor': N ? 'end' : 'start', 'font-size': 11, fill: COL.ink3 }, corner);
   body.forEach(([id, yy]) => marks(el, id, yy, xs, N));
+  if (tip && typeof hoverRows === 'function') hoverRows(svg, body.map(([id, yy]) => ({ y: N ? yy - 8 : yy, h: rowH, html: tip(id) })));
 }
 function wonFig() {
   rowsChart($('#won-chart'), { lo: 0.65, delta: (id) => M(id, 'agent').final.test - M(id, 'gd').final.test,
+    tip: (id) => `<p class="tt">${SETTING_NAME[id].join(', ')}</p>` + [['the language model', M(id, 'agent').final.test, COL.agent], ['gradient descent', M(id, 'gd').final.test, COL.gd], ['ridge regression', M(id, 'ridge').final.test, COL.ridge], ['gradient descent, all 235 images', M(id, 'full').final.test, COL.full]].map(([n, v, c]) => `<div><i style="background:${c}"></i>${n} <b>${fmt(v, 3)}</b></div>`).join(''),
     marks: (el, id, y, xs, N) => { const g = M(id, 'gd').final.test, a = M(id, 'agent').final.test, r = M(id, 'ridge').final.test, f = M(id, 'full').final.test;
       el('line', { x1: xs(g), x2: xs(a), y1: y, y2: y, stroke: '#c8d2de', 'stroke-width': 4, 'stroke-linecap': 'round' });
       el('line', { x1: xs(f), x2: xs(f), y1: y - 11, y2: y + 11, stroke: COL.full, 'stroke-width': 2 });
@@ -368,6 +370,7 @@ function wonFig() {
 }
 function firstFig() {
   rowsChart($('#first-chart'), { lo: 0.65, corner: 'first reply vs GD', delta: (id) => M(id, 'agent').calls[0].test - M(id, 'gd').final.test,
+    tip: (id) => `<p class="tt">${SETTING_NAME[id].join(', ')}</p>` + [['first reply, before any feedback', M(id, 'agent').calls[0].test, COL.agent], ['weights it handed in', M(id, 'agent').final.test, COL.agent], ['gradient descent', M(id, 'gd').final.test, COL.gd]].map(([n, v, c]) => `<div><i style="background:${c}"></i>${n} <b>${fmt(v, 3)}</b></div>`).join(''),
     marks: (el, id, y, xs, N) => { const g = M(id, 'gd').final.test, f1 = M(id, 'agent').calls[0].test, a = M(id, 'agent').final.test;
       el('line', { x1: xs(f1), x2: xs(a), y1: y, y2: y, stroke: COL.agentLight, 'stroke-width': 3 });
       el('circle', { cx: xs(g), cy: y, r: 7, fill: COL.gd }); el('circle', { cx: xs(f1), cy: y, r: 6.5, fill: '#fff', stroke: COL.agent, 'stroke-width': 2.2 }); el('circle', { cx: xs(a), cy: y, r: 7, fill: COL.agent });
@@ -412,6 +415,7 @@ function seedsChart() {
   const all = SEEDS.flatMap((r) => [r.gd, r.agent, r.agent_first]); const lo = Math.min(0.65, Math.floor((Math.min(...all) - 0.03) * 20) / 20);
   rowsChart($('#seeds-chart'), { lo, groups: [['Digits 3, 5, 8 (scikit-learn)', ids('digits')], ['Digits 3, 5, 8 (EMNIST, shrunk like the letters)', ids('edigits')], ['Letters a, b, c, d', ids('letters')], ['Clothes', ids('fashion')]].filter((g) => g[1].length),
     rowName: (id) => `draw ${+id.split(':')[1] + 1}${id === 'digits:0' ? ' (the one above)' : ''}`, delta: (id) => get(id).agent - get(id).gd,
+    tip: (id) => { const r = get(id); const nm = { digits: 'Digits, scikit-learn', edigits: 'Digits, EMNIST', letters: 'Letters', fashion: 'Clothes' }[id.split(':')[0]]; return `<p class="tt">${nm}, draw ${+id.split(':')[1] + 1}</p>` + [['first reply', r.agent_first, COL.agent], ['weights it handed in', r.agent, COL.agent], ['gradient descent', r.gd, COL.gd], ['ridge regression', r.ridge, COL.ridge]].map(([n, v, c]) => `<div><i style="background:${c}"></i>${n} <b>${fmt(v, 3)}</b></div>`).join(''); },
     marks: (el, id, y, xs) => { const r = get(id);
       el('line', { x1: xs(r.gd), x2: xs(r.agent), y1: y, y2: y, stroke: '#c8d2de', 'stroke-width': 4, 'stroke-linecap': 'round' });
       el('circle', { cx: xs(r.gd), cy: y, r: 7, fill: COL.gd }); el('circle', { cx: xs(r.agent_first), cy: y, r: 6, fill: '#fff', stroke: COL.agent, 'stroke-width': 2 });
@@ -505,7 +509,7 @@ function costFig() {
 /* ================================================================ boot */
 loadData().then(() => {
   setupGuesses();
-  [heroFig, explainFig, padFig, gdFig, gameFig, rulesFig, notebookFig, wonFig, firstFig, seedsChart, approachesFig, modelsChart].forEach((f) => {
+  [heroFig, waysFig, explainFig, padFig, gdFig, gameFig, rulesFig2, notebookFig, wonFig, firstFig, seedsChart, approachesFig, modelsChart].forEach((f) => {
     try { f(); } catch (e) { console.error(f.name, e); }
   });
 });

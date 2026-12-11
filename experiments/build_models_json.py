@@ -44,6 +44,20 @@ for t in ("digits", "letters"):
                       "cbm_v3": c3["agent"]["net"], "plans": c3["plans"],
                       "notes": {"proto2": k2["agent"]["calls"][k2["agent"]["submitted"] - 1]["notes"],
                                 "cbm_v3": c3["agent"]["calls"][c3["agent"]["submitted"] - 1]["notes"]}}
+# the usual-way artifacts for the overview diagrams (first draw): which training images the SVM keeps, and the CNN's filters
+from sklearn.svm import SVC
+import zoo as ZZ
+import hybrid_lr
+for t in ("digits", "letters"):
+    sp = run_zoo.setup(t, 0)
+    hp = Z("proto", t, 0)["baselines"]["svm_params"]
+    svm = SVC(C=hp["rbf_C"], gamma=hp["rbf_gamma"]).fit(*sp.train)
+    coef = np.abs(svm.dual_coef_).sum(0)
+    out["show"][t]["svm_sv"] = [int(i) for i in svm.support_]
+    out["show"][t]["svm_w"] = [round(float(c), 3) for c in coef]
+    cnn = hybrid_lr.best_cnn(sp)
+    out["show"][t]["cnn"] = cnn.to_json()
+
 for kind in ("proto", "proto2", "cbm", "cbm_plancheck", "cbm_v3"):
     tok = [Z(kind, t, s)["tokens"] for t in ("digits", "letters") for s in (0, 1, 2)]
     out["tokens"][kind] = {"in": sum(x["in"] for x in tok), "out": sum(x["out"] for x in tok)}

@@ -170,4 +170,9 @@ function modelsChart() {
       el('text', { x: x0 + pw + 6, y: yy + 4, 'font-size': 11, fill: c, 'font-weight': 600, class: 'num' }, fmt(m));
     });
   });
+  if (typeof hoverRows === 'function') {
+    const tipOf = (r) => `<p class="tt">${r.family}: ${r.label}</p>` + tasks.map(([t, title]) => `<div><i style="background:${r.who === 'lm' ? COL.agent : COL.gd}"></i>${title} <b>${fmt(mean(r[t].test), 3)}</b><span class="dr">draws ${r[t].test.map((v) => fmt(v, 2)).join(', ')}</span></div>`).join('');
+    const bands = []; layout.forEach((L) => { if (L.r) { if (N) tasks.forEach((_, pi) => bands.push({ y: pi * (H1 + 40) + L.y - 2, h: rowH + 10, html: tipOf(L.r) })); else bands.push({ y: L.y + 6, h: rowH, html: tipOf(L.r) }); } });
+    hoverRows(svg, bands);
+  }
 }

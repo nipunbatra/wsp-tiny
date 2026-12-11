@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&family=Kalam:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,650;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css?v=6.0">
+<link rel="stylesheet" href="css/main.css?v=7.0">
 </head>
 <body>
 <div class="page">
@@ -57,7 +57,28 @@
   <p>We built the smallest version we could, so that every weight and every attempt fits on the screen. You'll guess each result before
     you see it.</p>
 
+  <h2 id="ways">Three networks, two ways to fill them in</h2>
+  <p>Every network here is a set of numbers. The usual way finds them with an optimiser that sees only the training examples.
+    Weight-space programming asks a language model to write them, using the examples and everything it already knows. We compare
+    the two on three kinds of network, from the simplest up. Hover over a card to see its partner; each one links to its part of the
+    article.</p>
+</div>
+
+<figure class="bleed" id="ways-fig">
+  <div class="waysplate">
+    <div class="controls"><div class="seg" id="ways-task"></div></div>
+    <div class="ways" id="ways-grid"></div>
+  </div>
+  <figcaption><b>Three networks, two ways.</b> Each card is drawn from the real weights in this article, for the first draw of training
+    images. The number is average test accuracy over three draws, with three examples per class.</figcaption>
+</figure>
+
+<div class="col">
+  <p>The rest of the article takes the weight grid apart first, because you can read every number in it, and comes back to the other
+    two at the end.</p>
+
   <ul class="toc">
+    <li><a href="#ways">Three networks, two ways</a></li>
     <li><a href="#read">A network you can read</a></li>
     <li><a href="#gd">Gradient descent</a></li>
     <li><a href="#you">Your turn</a></li>
@@ -287,15 +308,10 @@ Reply with JSON only: {"notes": "...", "W": {"3": [[8 numbers] x 8 rows], ...}, 
   <p>So the head start is knowledge of digits. Its notes on letters say the right things ("left and right ascenders distinguish b and
     d"), but written as a grid of pixel weights, that knowledge doesn't beat twelve examples.</p>
 
-  <h2 id="models">Other kinds of network</h2>
-  <p>A grid of pixel weights is only one place to put knowledge. We tried two more, under the same rules: three examples per class,
-    twelve forward calls, three draws each, on digits and letters.</p>
-  <p><b>A kernel machine</b>, the idea behind support vector machines, keeps a few prototype pictures and scores a new image by how close
-    it is to each. An SVM solver may only use training images as prototypes. The language model draws its own, and in a second version
-    also designs the comparison: which pixels matter, how loosely each prototype matches, and which one-pixel nudges still count.</p>
-  <p><b>A concept network</b>, a kind of concept bottleneck model, first answers a few named questions, such as "is there a closed loop?",
-    each checked by a 5 by 5 stencil slid over the image, and then decides from the answers. Fitted by gradient descent, the same
-    network is a tiny convolutional network. Here one call plans the concepts and another writes the stencils.</p>
+  <h2 id="models">Back to the other two networks</h2>
+  <p>The weight grid stores knowledge in the least natural form: a number per pixel. The kernel machine and the concept network from the
+    start of the article store it as pictures and as named questions. Same rules: three examples per class, twelve forward calls, three
+    draws each, on digits and letters.</p>
   <p>Each diagram follows one real test image through what the language model wrote.</p>
 </div>
 
@@ -367,8 +383,9 @@ cd ../docs && python -m http.server 8000       # this page</code></pre></details
     solver could match one of the MIT edits with eight times fewer changed weights.</p>
 </footer>
 </div>
-<script src="js/lib.js?v=6.0"></script>
-<script src="js/figures.js?v=6.0"></script>
-<script src="js/models.js?v=6.0"></script>
+<script src="js/lib.js?v=7.0"></script>
+<script src="js/figures.js?v=7.0"></script>
+<script src="js/models.js?v=7.0"></script>
+<script src="js/ways.js?v=7.0"></script>
 </body>
 </html>

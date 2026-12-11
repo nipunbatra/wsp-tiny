@@ -21,7 +21,11 @@ LAMS = (0.1, 1.0, 10.0)
 
 
 def setup(task, seed):
-    if task != "digits":
+    if task == "digits":  # restore scikit-learn's digits, in case another task was loaded earlier in this process
+        from sklearn.datasets import load_digits
+        dg = load_digits()
+        L.set_task(dg.data / 16.0, dg.target, (3, 5, 8), "digits")
+    else:
         import run_more
         run_more.use(task)
     return L.make_split(3, seed=seed)
