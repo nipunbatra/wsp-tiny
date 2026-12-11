@@ -1,0 +1,110 @@
+{
+ "1": {
+  "sha": "21d1337b468e",
+  "reply": "{\n  \"notes\": \"Contrast upper bowls open on the left or right with closed bowls. Include a waist-to-lower-loop detector for eights and an open lower sweep shared by threes and fives. Negative stencil entries test for gaps rather than just rewarding ink density.\",\n  \"concepts\": [\n    {\"name\":\"open-right upper shelf\",\"stencil\":[[0,1,1,1,1],[0,1,0,0,0],[1,2,-1,-2,-2],[0,1,1,1,0],[0,0,0,1,1]],\"bias\":-3},\n    {\"name\":\"left stem under long cap\",\"stencil\":[[1,1,1,1,1],[2,0,0,-1,-1],[2,0,-1,-2,-1],[1,1,1,0,0],[0,0,1,1,0]],\"bias\":-3},\n    {\"name\":\"open-left upper hook\",\"stencil\":[[0,1,1,1,0],[1,0,0,1,1],[-1,-2,-1,2,0],[-1,-1,1,1,0],[0,0,1,1,1]],\"bias\":-3},\n    {\"name\":\"rightward lower sweep\",\"stencil\":[[-1,1,1,0,0],[-1,-1,0,1,1],[-1,-2,-1,0,2],[0,0,0,1,1],[1,1,1,1,0]],\"bias\":-3},\n    {\"name\":\"closed upper eye\",\"stencil\":[[0,1,1,1,0],[1,1,0,0,1],[1,1,-2,-1,2],[0,1,1,1,1],[0,0,1,1,0]],\"bias\":-5},\n    {\"name\":\"lower eye after waist\",\"stencil\":[[0,1,1,0,0],[0,1,1,1,0],[1,1,-2,1,1],[1,1,-2,0,1],[0,1,1,1,1]],\"bias\":-5},\n    {\"name\":\"crossed double bowl\",\"stencil\":[[1,0,-1,1,1],[1,1,0,1,0],[0,1,2,0,0],[0,1,0,1,0],[1,1,-2,1,1]],\"bias\":-4}\n  ],\n  \"U\":{\"3\":[-0.35,-0.25,1.25,0.65,-0.25,-0.3,-0.35],\"5\":[1.15,0.85,-0.35,0.35,-0.25,-0.25,-0.2],\"8\":[-0.25,-0.25,-0.3,-0.25,0.8,0.9,0.9]},\n  \"b\":{\"3\":0,\"5\":-0.7,\"8\":-0.4}\n}",
+  "usage": {
+   "in": 1634,
+   "out": 725
+  },
+  "secs": 21.3
+ },
+ "2": {
+  "sha": "b0b299a44cf5",
+  "reply": "{\n  \"notes\": \"Added a lower-bowl gap detector shared by threes and fives. Reduced reliance on isolated eyes for eights, favoring the crossed waist, and raised the evidence required for a five so a partial shelf need not outweigh a strong upper hook.\",\n  \"concepts\": [\n    {\"name\":\"open-right upper shelf\",\"stencil\":[[0,1,1,1,1],[0,1,0,0,0],[1,2,-1,-2,-2],[0,1,1,1,0],[0,0,0,1,1]],\"bias\":-3},\n    {\"name\":\"left stem under long cap\",\"stencil\":[[1,1,1,1,1],[2,0,0,-1,-1],[2,0,-1,-2,-1],[1,1,1,0,0],[0,0,1,1,0]],\"bias\":-3},\n    {\"name\":\"open-left upper hook\",\"stencil\":[[0,1,1,1,0],[1,0,0,1,1],[-1,-2,-1,2,0],[-1,-1,1,1,0],[0,0,1,1,1]],\"bias\":-3},\n    {\"name\":\"rightward lower sweep\",\"stencil\":[[-1,1,1,0,0],[-1,-1,0,1,1],[-1,-2,-1,0,2],[0,0,0,1,1],[1,1,1,1,0]],\"bias\":-3},\n    {\"name\":\"closed upper eye\",\"stencil\":[[0,1,1,1,0],[1,1,0,0,1],[1,1,-2,-1,2],[0,1,1,1,1],[0,0,1,1,0]],\"bias\":-5},\n    {\"name\":\"lower eye after waist\",\"stencil\":[[0,1,1,0,0],[0,1,1,1,0],[1,1,-2,1,1],[1,1,-2,0,1],[0,1,1,1,1]],\"bias\":-5},\n    {\"name\":\"crossed double bowl\",\"stencil\":[[1,0,-1,1,1],[1,1,0,1,0],[0,1,2,0,0],[0,1,0,1,0],[1,1,-2,1,1]],\"bias\":-4},\n    {\"name\":\"broken left wall of lower bowl\",\"stencil\":[[0,1,1,1,0],[-2,-1,0,2,0],[-2,-2,-1,2,1],[0,0,-1,1,1],[0,1,1,1,0]],\"bias\":-4}\n  ],\n  \"U\":{\"3\":[0,0,0.8,0.45,0,0,0,0.55],\"5\":[0.8,0.9,0,0,0,0,0,0.3],\"8\":[0,0,0,0,0.45,0.35,1.2,0]},\n  \"b\":{\"3\":0.8,\"5\":-1.8,\"8\":-1.5}\n}",
+  "usage": {
+   "in": 3114,
+   "out": 1401
+  },
+  "secs": 39.1
+ },
+ "3": {
+  "sha": "ac3c9a78294d",
+  "reply": "{\"notes\":\"Test a cap-tip detector that emphasizes the unsupported right end of a five\u2019s top bar. Refine the lower-eye detector to reward a left branch descending from the waist, not just ink around a gap. Keep the crossed-waist and open-hook detectors as complementary evidence.\",\"concepts\":[{\"name\":\"overhanging cap tip\",\"stencil\":[[0,1,1,2,2],[1,1,0,0,0],[2,0,-1,-2,-3],[1,1,0,-1,-1],[0,1,1,0,0]],\"bias\":-3},{\"name\":\"left stem under long cap\",\"stencil\":[[1,1,1,1,1],[2,0,0,-1,-1],[2,0,-1,-2,-1],[1,1,1,0,0],[0,0,1,1,0]],\"bias\":-3},{\"name\":\"open-left upper hook\",\"stencil\":[[0,1,1,1,0],[1,0,0,1,1],[-1,-2,-1,2,0],[-1,-1,1,1,0],[0,0,1,1,1]],\"bias\":-3},{\"name\":\"rightward lower sweep\",\"stencil\":[[-1,1,1,0,0],[-1,-1,0,1,1],[-1,-2,-1,0,2],[0,0,0,1,1],[1,1,1,1,0]],\"bias\":-3},{\"name\":\"closed upper eye\",\"stencil\":[[0,1,1,1,0],[1,1,0,0,1],[1,1,-2,-1,2],[0,1,1,1,1],[0,0,1,1,0]],\"bias\":-5},{\"name\":\"fork into lower loop\",\"stencil\":[[0,0,1,1,-1],[-1,1,2,1,0],[0,2,-1,0,1],[1,2,-2,-1,2],[0,1,1,1,1]],\"bias\":-5},{\"name\":\"crossed double bowl\",\"stencil\":[[1,0,-1,1,1],[1,1,0,1,0],[0,1,2,0,0],[0,1,0,1,0],[1,1,-2,1,1]],\"bias\":-4},{\"name\":\"broken left wall of lower bowl\",\"stencil\":[[0,1,1,1,0],[-2,-1,0,2,0],[-2,-2,-1,2,1],[0,0,-1,1,1],[0,1,1,1,0]],\"bias\":-4}],\"U\":{\"3\":[0,0,0.8,0.45,0,0,0,0.55],\"5\":[0.85,0.85,0,0,0,0,0,0.3],\"8\":[0,0,0,0,0.4,0.55,1.05,0]},\"b\":{\"3\":0.8,\"5\":-1.6,\"8\":-1.5}}",
+  "usage": {
+   "in": 3340,
+   "out": 1059
+  },
+  "secs": 28.3
+ },
+ "4": {
+  "sha": "ad8f7240d129",
+  "reply": "{\n  \"notes\": \"Test a paired-lobe detector for threes: two rightward bulges separated by an inset waist, with little ink opposite the bulges. This complements the upper hook without counting the same lower gap twice. For fives, give more weight to the continuous left stem than to the cap tip alone.\",\n  \"concepts\": [\n    {\"name\":\"overhanging cap tip\",\"stencil\":[[0,1,1,2,2],[1,1,0,0,0],[2,0,-1,-2,-3],[1,1,0,-1,-1],[0,1,1,0,0]],\"bias\":-3},\n    {\"name\":\"left stem under long cap\",\"stencil\":[[1,1,1,1,1],[2,0,0,-1,-1],[2,0,-1,-2,-1],[1,1,1,0,0],[0,0,1,1,0]],\"bias\":-3},\n    {\"name\":\"open-left upper hook\",\"stencil\":[[0,1,1,1,0],[1,0,0,1,1],[-1,-2,-1,2,0],[-1,-1,1,1,0],[0,0,1,1,1]],\"bias\":-3},\n    {\"name\":\"rightward lower sweep\",\"stencil\":[[-1,1,1,0,0],[-1,-1,0,1,1],[-1,-2,-1,0,2],[0,0,0,1,1],[1,1,1,1,0]],\"bias\":-3},\n    {\"name\":\"closed upper eye\",\"stencil\":[[0,1,1,1,0],[1,1,0,0,1],[1,1,-2,-1,2],[0,1,1,1,1],[0,0,1,1,0]],\"bias\":-5},\n    {\"name\":\"fork into lower loop\",\"stencil\":[[0,0,1,1,-1],[-1,1,2,1,0],[0,2,-1,0,1],[1,2,-2,-1,2],[0,1,1,1,1]],\"bias\":-5},\n    {\"name\":\"crossed double bowl\",\"stencil\":[[1,0,-1,1,1],[1,1,0,1,0],[0,1,2,0,0],[0,1,0,1,0],[1,1,-2,1,1]],\"bias\":-4},\n    {\"name\":\"paired right lobes\",\"stencil\":[[0,0,1,2,1],[-2,-1,0,2,1],[0,1,2,0,-2],[-1,0,1,2,0],[-2,-1,-1,1,2]],\"bias\":-3}\n  ],\n  \"U\":{\"3\":[0,0,0.75,0.55,0,0,0,0.56],\"5\":[0.68,1.02,0,0.32,0,0,0,0],\"8\":[0,0,0,0,0.4,0.55,1.05,0]},\n  \"b\":{\"3\":0.45,\"5\":-1.7,\"8\":-1.5}\n}",
+  "usage": {
+   "in": 3402,
+   "out": 894
+  },
+  "secs": 21.0
+ },
+ "5": {
+  "sha": "98151583d382",
+  "reply": "{\"notes\":\"Replace the paired-lobe detector, which fired strongly on fives and eights too, with an inset left waist: ink on the left above and below a rightward bend, but not beside the bend. Let this support the eight alongside crossed-bowl evidence; return three scoring to the open hooks.\",\"concepts\":[{\"name\":\"overhanging cap tip\",\"stencil\":[[0,1,1,2,2],[1,1,0,0,0],[2,0,-1,-2,-3],[1,1,0,-1,-1],[0,1,1,0,0]],\"bias\":-3},{\"name\":\"left stem under long cap\",\"stencil\":[[1,1,1,1,1],[2,0,0,-1,-1],[2,0,-1,-2,-1],[1,1,1,0,0],[0,0,1,1,0]],\"bias\":-3},{\"name\":\"open-left upper hook\",\"stencil\":[[0,1,1,1,0],[1,0,0,1,1],[-1,-2,-1,2,0],[-1,-1,1,1,0],[0,0,1,1,1]],\"bias\":-3},{\"name\":\"rightward lower sweep\",\"stencil\":[[-1,1,1,0,0],[-1,-1,0,1,1],[-1,-2,-1,0,2],[0,0,0,1,1],[1,1,1,1,0]],\"bias\":-3},{\"name\":\"closed upper eye\",\"stencil\":[[0,1,1,1,0],[1,1,0,0,1],[1,1,-2,-1,2],[0,1,1,1,1],[0,0,1,1,0]],\"bias\":-5},{\"name\":\"fork into lower loop\",\"stencil\":[[0,0,1,1,-1],[-1,1,2,1,0],[0,2,-1,0,1],[1,2,-2,-1,2],[0,1,1,1,1]],\"bias\":-5},{\"name\":\"crossed double bowl\",\"stencil\":[[1,0,-1,1,1],[1,1,0,1,0],[0,1,2,0,0],[0,1,0,1,0],[1,1,-2,1,1]],\"bias\":-4},{\"name\":\"inset left waist\",\"stencil\":[[1,2,-1,0,1],[0,1,1,1,0],[-2,-2,2,1,0],[-1,1,1,0,1],[1,2,-1,-1,1]],\"bias\":-4}],\"U\":{\"3\":[0,0,1.12,0.95,0,0,0,0],\"5\":[0.7,0.95,0,0.32,0,0,0,0],\"8\":[0,0,0,0,0.4,0.47,0.88,0.37]},\"b\":{\"3\":0.15,\"5\":-2,\"8\":-2.6}}",
+  "usage": {
+   "in": 3477,
+   "out": 954
+  },
+  "secs": 25.2
+ },
+ "6": {
+  "sha": "6fd1dde8debc",
+  "reply": "{\n  \"notes\": \"Test continuity around the waist rather than the inset alone: a three can have blank space on the left both above and below its middle bar, whereas an eight usually has a left branch at one or both heights. Sharpen the five\u2019s cap-tip test with a penalty directly below the overhang.\",\n  \"concepts\": [\n    {\"name\":\"unsupported cap tip\",\"stencil\":[[0,1,1,2,3],[1,1,0,0,0],[2,0,-1,-3,-3],[1,1,0,-1,-1],[0,0,1,0,0]],\"bias\":-3},\n    {\"name\":\"left stem under long cap\",\"stencil\":[[1,1,1,1,1],[2,0,0,-1,-1],[2,0,-1,-2,-1],[1,1,1,0,0],[0,0,1,1,0]],\"bias\":-3},\n    {\"name\":\"open-left upper hook\",\"stencil\":[[0,1,1,1,0],[1,0,0,1,1],[-1,-2,-1,2,0],[-1,-1,1,1,0],[0,0,1,1,1]],\"bias\":-3},\n    {\"name\":\"rightward lower sweep\",\"stencil\":[[-1,1,1,0,0],[-1,-1,0,1,1],[-1,-2,-1,0,2],[0,0,0,1,1],[1,1,1,1,0]],\"bias\":-3},\n    {\"name\":\"closed upper eye\",\"stencil\":[[0,1,1,1,0],[1,1,0,0,1],[1,1,-2,-1,2],[0,1,1,1,1],[0,0,1,1,0]],\"bias\":-5},\n    {\"name\":\"fork into lower loop\",\"stencil\":[[0,0,1,1,-1],[-1,1,2,1,0],[0,2,-1,0,1],[1,2,-2,-1,2],[0,1,1,1,1]],\"bias\":-5},\n    {\"name\":\"crossed double bowl\",\"stencil\":[[1,0,-1,1,1],[1,1,0,1,0],[0,1,2,0,0],[0,1,0,1,0],[1,1,-2,1,1]],\"bias\":-4},\n    {\"name\":\"open flanks of middle bar\",\"stencil\":[[-2,-2,0,2,1],[-1,0,1,2,0],[0,1,2,1,0],[-1,-1,0,1,1],[-2,-2,-1,1,2]],\"bias\":-4}\n  ],\n  \"U\":{\"3\":[0,0,0.94,0.78,0,0,0,0.56],\"5\":[0.76,1,0,0.32,0,0,0,0],\"8\":[0,0,0,0,0.5,0.65,1.04,0]},\n  \"b\":{\"3\":-0.5,\"5\":-1.9,\"8\":-2}\n}",
+  "usage": {
+   "in": 3536,
+   "out": 1091
+  },
+  "secs": 31.2
+ },
+ "7": {
+  "sha": "a4f743fe21b0",
+  "reply": "{\n  \"notes\": \"Remove the open-flanks vote for three: it activated more strongly on two eights than on any three. Let the upper hook and lower sweep carry the three score. Test a compact eye with a dark central channel as secondary evidence for tightly looped eights.\",\n  \"concepts\": [\n    {\"name\":\"unsupported cap tip\",\"stencil\":[[0,1,1,2,3],[1,1,0,0,0],[2,0,-1,-3,-3],[1,1,0,-1,-1],[0,0,1,0,0]],\"bias\":-3},\n    {\"name\":\"left stem under long cap\",\"stencil\":[[1,1,1,1,1],[2,0,0,-1,-1],[2,0,-1,-2,-1],[1,1,1,0,0],[0,0,1,1,0]],\"bias\":-3},\n    {\"name\":\"open-left upper hook\",\"stencil\":[[0,1,1,1,0],[1,0,0,1,1],[-1,-2,-1,2,0],[-1,-1,1,1,0],[0,0,1,1,1]],\"bias\":-3},\n    {\"name\":\"rightward lower sweep\",\"stencil\":[[-1,1,1,0,0],[-1,-1,0,1,1],[-1,-2,-1,0,2],[0,0,0,1,1],[1,1,1,1,0]],\"bias\":-3},\n    {\"name\":\"closed upper eye\",\"stencil\":[[0,1,1,1,0],[1,1,0,0,1],[1,1,-2,-1,2],[0,1,1,1,1],[0,0,1,1,0]],\"bias\":-5},\n    {\"name\":\"fork into lower loop\",\"stencil\":[[0,0,1,1,-1],[-1,1,2,1,0],[0,2,-1,0,1],[1,2,-2,-1,2],[0,1,1,1,1]],\"bias\":-5},\n    {\"name\":\"crossed double bowl\",\"stencil\":[[1,0,-1,1,1],[1,1,0,1,0],[0,1,2,0,0],[0,1,0,1,0],[1,1,-2,1,1]],\"bias\":-4},\n    {\"name\":\"narrow closed eye\",\"stencil\":[[0,0,2,1,0],[0,2,-2,2,0],[0,2,-3,2,0],[0,1,2,1,0],[0,0,0,0,0]],\"bias\":-5}\n  ],\n  \"U\":{\"3\":[0,0,1.1,1.05,0,0,0,0],\"5\":[0.78,0.94,0,0.30,0,0,0,0],\"8\":[0,0,0,0,0.38,0.52,1,0.24]},\n  \"b\":{\"3\":0,\"5\":-1.25,\"8\":-1.55}\n}",
+  "usage": {
+   "in": 3610,
+   "out": 1286
+  },
+  "secs": 37.7
+ },
+ "8": {
+  "sha": "de50e9bc22e8",
+  "reply": "{\"notes\":\"Test a rising cap for fives alongside the existing flat-cap detector. The stencil rewards a high right tip joined diagonally to a lower left stem and penalizes ink beneath the tip. Keep the three and eight scores fixed to isolate the effect.\",\"concepts\":[{\"name\":\"rising cap with free tip\",\"stencil\":[[0,0,0,1,2],[0,1,2,1,0],[1,2,0,-2,-2],[1,1,0,-2,-1],[0,1,1,0,0]],\"bias\":-3},{\"name\":\"left stem under long cap\",\"stencil\":[[1,1,1,1,1],[2,0,0,-1,-1],[2,0,-1,-2,-1],[1,1,1,0,0],[0,0,1,1,0]],\"bias\":-3},{\"name\":\"open-left upper hook\",\"stencil\":[[0,1,1,1,0],[1,0,0,1,1],[-1,-2,-1,2,0],[-1,-1,1,1,0],[0,0,1,1,1]],\"bias\":-3},{\"name\":\"rightward lower sweep\",\"stencil\":[[-1,1,1,0,0],[-1,-1,0,1,1],[-1,-2,-1,0,2],[0,0,0,1,1],[1,1,1,1,0]],\"bias\":-3},{\"name\":\"closed upper eye\",\"stencil\":[[0,1,1,1,0],[1,1,0,0,1],[1,1,-2,-1,2],[0,1,1,1,1],[0,0,1,1,0]],\"bias\":-5},{\"name\":\"fork into lower loop\",\"stencil\":[[0,0,1,1,-1],[-1,1,2,1,0],[0,2,-1,0,1],[1,2,-2,-1,2],[0,1,1,1,1]],\"bias\":-5},{\"name\":\"crossed double bowl\",\"stencil\":[[1,0,-1,1,1],[1,1,0,1,0],[0,1,2,0,0],[0,1,0,1,0],[1,1,-2,1,1]],\"bias\":-4},{\"name\":\"narrow closed eye\",\"stencil\":[[0,0,2,1,0],[0,2,-2,2,0],[0,2,-3,2,0],[0,1,2,1,0],[0,0,0,0,0]],\"bias\":-5}],\"U\":{\"3\":[0,0,1.1,1.05,0,0,0,0],\"5\":[0.85,0.94,0,0.3,0,0,0,0],\"8\":[0,0,0,0,0.38,0.52,1,0.24]},\"b\":{\"3\":0,\"5\":-1.25,\"8\":-1.55}}",
+  "usage": {
+   "in": 3660,
+   "out": 841
+  },
+  "secs": 18.8
+ },
+ "9": {
+  "sha": "ebba72c64421",
+  "reply": "{\n  \"notes\": \"Replace the rising-cap detector with a horizontal overhang test. It rewards ink at the right tip of a five\u2019s cap only insofar as it exceeds ink directly beneath it. Keep the left-stem detector and the three and eight scores unchanged to isolate this contrast.\",\n  \"concepts\": [\n    {\"name\":\"horizontal cap over empty tip\",\"stencil\":[[0,1,1,2,2],[1,1,0,0,0],[1,1,-1,-2,-2],[0,1,1,0,-1],[-1,0,1,1,0]],\"bias\":-3},\n    {\"name\":\"left stem under long cap\",\"stencil\":[[1,1,1,1,1],[2,0,0,-1,-1],[2,0,-1,-2,-1],[1,1,1,0,0],[0,0,1,1,0]],\"bias\":-3},\n    {\"name\":\"open-left upper hook\",\"stencil\":[[0,1,1,1,0],[1,0,0,1,1],[-1,-2,-1,2,0],[-1,-1,1,1,0],[0,0,1,1,1]],\"bias\":-3},\n    {\"name\":\"rightward lower sweep\",\"stencil\":[[-1,1,1,0,0],[-1,-1,0,1,1],[-1,-2,-1,0,2],[0,0,0,1,1],[1,1,1,1,0]],\"bias\":-3},\n    {\"name\":\"closed upper eye\",\"stencil\":[[0,1,1,1,0],[1,1,0,0,1],[1,1,-2,-1,2],[0,1,1,1,1],[0,0,1,1,0]],\"bias\":-5},\n    {\"name\":\"fork into lower loop\",\"stencil\":[[0,0,1,1,-1],[-1,1,2,1,0],[0,2,-1,0,1],[1,2,-2,-1,2],[0,1,1,1,1]],\"bias\":-5},\n    {\"name\":\"crossed double bowl\",\"stencil\":[[1,0,-1,1,1],[1,1,0,1,0],[0,1,2,0,0],[0,1,0,1,0],[1,1,-2,1,1]],\"bias\":-4},\n    {\"name\":\"narrow closed eye\",\"stencil\":[[0,0,2,1,0],[0,2,-2,2,0],[0,2,-3,2,0],[0,1,2,1,0],[0,0,0,0,0]],\"bias\":-5}\n  ],\n  \"U\":{\"3\":[0,0,1.1,1.05,0,0,0,0],\"5\":[0.85,0.94,0,0.30,0,0,0,0],\"8\":[0,0,0,0,0.38,0.52,1,0.24]},\n  \"b\":{\"3\":0,\"5\":-1.25,\"8\":-1.55}\n}",
+  "usage": {
+   "in": 3719,
+   "out": 1076
+  },
+  "secs": 28.9
+ },
+ "10": {
+  "sha": "5a96a5b6989b",
+  "reply": "{\n  \"notes\": \"Replace one of the two cap detectors with a descending elbow: a five often has a left stem above its middle bar and a right stroke below, with gaps on opposite sides. This tests for a five without requiring its cap to be flat or even inside the window.\",\n  \"concepts\": [\n    {\"name\":\"descending elbow with opposite gaps\",\"stencil\":[[1,2,0,-1,-1],[1,2,0,-2,-1],[0,1,2,1,0],[-1,-1,0,2,1],[-1,-2,0,1,2]],\"bias\":-3},\n    {\"name\":\"left stem under long cap\",\"stencil\":[[1,1,1,1,1],[2,0,0,-1,-1],[2,0,-1,-2,-1],[1,1,1,0,0],[0,0,1,1,0]],\"bias\":-3},\n    {\"name\":\"open-left upper hook\",\"stencil\":[[0,1,1,1,0],[1,0,0,1,1],[-1,-2,-1,2,0],[-1,-1,1,1,0],[0,0,1,1,1]],\"bias\":-3},\n    {\"name\":\"rightward lower sweep\",\"stencil\":[[-1,1,1,0,0],[-1,-1,0,1,1],[-1,-2,-1,0,2],[0,0,0,1,1],[1,1,1,1,0]],\"bias\":-3},\n    {\"name\":\"closed upper eye\",\"stencil\":[[0,1,1,1,0],[1,1,0,0,1],[1,1,-2,-1,2],[0,1,1,1,1],[0,0,1,1,0]],\"bias\":-5},\n    {\"name\":\"fork into lower loop\",\"stencil\":[[0,0,1,1,-1],[-1,1,2,1,0],[0,2,-1,0,1],[1,2,-2,-1,2],[0,1,1,1,1]],\"bias\":-5},\n    {\"name\":\"crossed double bowl\",\"stencil\":[[1,0,-1,1,1],[1,1,0,1,0],[0,1,2,0,0],[0,1,0,1,0],[1,1,-2,1,1]],\"bias\":-4},\n    {\"name\":\"narrow closed eye\",\"stencil\":[[0,0,2,1,0],[0,2,-2,2,0],[0,2,-3,2,0],[0,1,2,1,0],[0,0,0,0,0]],\"bias\":-5}\n  ],\n  \"U\":{\"3\":[0,0,1.1,1.05,0,0,0,0],\"5\":[0.68,1.08,0,0.30,0,0,0,0],\"8\":[0,0,0,0,0.38,0.52,1,0.24]},\n  \"b\":{\"3\":0,\"5\":-1.25,\"8\":-1.55}\n}",
+  "usage": {
+   "in": 3778,
+   "out": 1248
+  },
+  "secs": 33.8
+ },
+ "11": {
+  "sha": "4b3216595b6a",
+  "reply": "{\n  \"notes\":\"Test a right-stroke junction for threes: an upper stroke reaches the middle bar, then bends outward above a left gap. Unlike the open hook, this does not require the upper bowl to be open. For fives, emphasize the gap under the cap rather than the descending elbow shared with other digits.\",\n  \"concepts\":[\n    {\"name\":\"cap over a right notch\",\"stencil\":[[0,0,1,2,2],[1,0,0,0,0],[2,0,-1,-2,-2],[1,1,0,-1,-1],[0,1,1,1,0]],\"bias\":-2},\n    {\"name\":\"left stem under long cap\",\"stencil\":[[1,1,1,1,1],[2,0,0,-1,-1],[2,0,-1,-2,-1],[1,1,1,0,0],[0,0,1,1,0]],\"bias\":-3},\n    {\"name\":\"open-left upper hook\",\"stencil\":[[0,1,1,1,0],[1,0,0,1,1],[-1,-2,-1,2,0],[-1,-1,1,1,0],[0,0,1,1,1]],\"bias\":-3},\n    {\"name\":\"rightward lower sweep\",\"stencil\":[[-1,1,1,0,0],[-1,-1,0,1,1],[-1,-2,-1,0,2],[0,0,0,1,1],[1,1,1,1,0]],\"bias\":-3},\n    {\"name\":\"closed upper eye\",\"stencil\":[[0,1,1,1,0],[1,1,0,0,1],[1,1,-2,-1,2],[0,1,1,1,1],[0,0,1,1,0]],\"bias\":-5},\n    {\"name\":\"fork into lower loop\",\"stencil\":[[0,0,1,1,-1],[-1,1,2,1,0],[0,2,-1,0,1],[1,2,-2,-1,2],[0,1,1,1,1]],\"bias\":-5},\n    {\"name\":\"crossed double bowl\",\"stencil\":[[1,0,-1,1,1],[1,1,0,1,0],[0,1,2,0,0],[0,1,0,1,0],[1,1,-2,1,1]],\"bias\":-4},\n    {\"name\":\"right stroke at middle junction\",\"stencil\":[[0,0,2,1,-1],[0,0,2,0,-1],[1,2,2,0,-1],[-1,0,1,2,0],[-2,-2,-1,2,1]],\"bias\":-3}\n  ],\n  \"U\":{\"3\":[0,0,0.87,0.87,0,0,0,0.34],\"5\":[0.65,1.08,0,0.30,0,0,0,0],\"8\":[0,0,0,0,0.43,0.59,1.05,0]},\n  \"b\":{\"3\":0,\"5\":-1.2,\"8\":-1.45}\n}",
+  "usage": {
+   "in": 3847,
+   "out": 1456
+  },
+  "secs": 46.0
+ },
+ "12": {
+  "sha": "5369ecfa6b02",
+  "reply": "{\"notes\":\"Return the three score to the open hook and lower sweep. Replace the right-junction detector with a compact eye that tests for opposing side strokes around a narrow gap. Give it a secondary eight vote alongside the broader loop and waist detectors. For fives, retain the cap-overhang and left-stem tests.\",\"concepts\":[{\"name\":\"cap over a right notch\",\"stencil\":[[0,0,1,2,2],[1,0,0,0,0],[2,0,-1,-2,-2],[1,1,0,-1,-1],[0,1,1,1,0]],\"bias\":-2},{\"name\":\"left stem under long cap\",\"stencil\":[[1,1,1,1,1],[2,0,0,-1,-1],[2,0,-1,-2,-1],[1,1,1,0,0],[0,0,1,1,0]],\"bias\":-3},{\"name\":\"open-left upper hook\",\"stencil\":[[0,1,1,1,0],[1,0,0,1,1],[-1,-2,-1,2,0],[-1,-1,1,1,0],[0,0,1,1,1]],\"bias\":-3},{\"name\":\"rightward lower sweep\",\"stencil\":[[-1,1,1,0,0],[-1,-1,0,1,1],[-1,-2,-1,0,2],[0,0,0,1,1],[1,1,1,1,0]],\"bias\":-3},{\"name\":\"closed upper eye\",\"stencil\":[[0,1,1,1,0],[1,1,0,0,1],[1,1,-2,-1,2],[0,1,1,1,1],[0,0,1,1,0]],\"bias\":-5},{\"name\":\"fork into lower loop\",\"stencil\":[[0,0,1,1,-1],[-1,1,2,1,0],[0,2,-1,0,1],[1,2,-2,-1,2],[0,1,1,1,1]],\"bias\":-5},{\"name\":\"crossed double bowl\",\"stencil\":[[1,0,-1,1,1],[1,1,0,1,0],[0,1,2,0,0],[0,1,0,1,0],[1,1,-2,1,1]],\"bias\":-4},{\"name\":\"compact narrow eye\",\"stencil\":[[0,1,2,1,0],[0,2,-1,2,0],[0,2,-3,2,0],[0,1,2,1,0],[0,0,0,0,0]],\"bias\":-4}],\"U\":{\"3\":[0,0,0.98,0.98,0,0,0,0],\"5\":[0.75,0.93,0,0.2,0,0,0,0],\"8\":[0,0,0,0,0.38,0.48,0.85,0.32]},\"b\":{\"3\":0.35,\"5\":-1.25,\"8\":-1.65}}",
+  "usage": {
+   "in": 3908,
+   "out": 1232
+  },
+  "secs": 34.8
+ }
+}
