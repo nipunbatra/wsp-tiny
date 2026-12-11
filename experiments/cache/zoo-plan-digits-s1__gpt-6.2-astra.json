@@ -1,0 +1,9 @@
+{
+ "sha": "6cba20a3666d",
+ "reply": "{\n  \"notes\": \"A left-open bowl is common to 3 and 5; the squared, right-open bend distinguishes 5. A compact loop favors 8 but also occurs in one 3, so a four-armed waist is a useful second cue for 8.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-open shelf\",\n      \"description\": \"A flat bar extends right from a descending left stem that bends right again, framing a dark notch open to the right.\",\n      \"present\": {\"3\": 0, \"5\": 1, \"8\": 0}\n    },\n    {\n      \"name\": \"Left-open bowl\",\n      \"description\": \"Two leftward tips join through a rounded right flank, with a dark channel entering between the tips from the left.\",\n      \"present\": {\"3\": 1, \"5\": 1, \"8\": 0}\n    },\n    {\n      \"name\": \"Right-facing cusp\",\n      \"description\": \"A stroke descends diagonally left into a tight bend and leaves diagonally down-right, with dark space immediately left of the bend.\",\n      \"present\": {\"3\": 1, \"5\": 0, \"8\": 0}\n    },\n    {\n      \"name\": \"Compact eye\",\n      \"description\": \"A small bright ring encloses a dim pocket with no gap through either sidewall.\",\n      \"present\": {\"3\": 0.5, \"5\": 0, \"8\": 1}\n    },\n    {\n      \"name\": \"Four-armed waist\",\n      \"description\": \"Two flanks converge into a bright pinch and then separate again, leaving a dim cleft between the arms both above and below the pinch.\",\n      \"present\": {\"3\": 0, \"5\": 0, \"8\": 1}\n    }\n  ]\n}",
+ "usage": {
+  "in": 1510,
+  "out": 394
+ },
+ "secs": 13.2
+}

@@ -1,0 +1,110 @@
+{
+ "1": {
+  "sha": "cd6f3cab4a64",
+  "reply": "{\n  \"notes\": \"The shoulder stencils follow a slightly slanted ascender into opposite sides of a bowl. The tail stencil rewards a descending junction with ink continuing rightward, while the bay stencil rewards a curved left wall and foot separated from the upper arc by background.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"stencil\": [\n        [-0.8, -0.3, 1.1, 0.6, -1.2],\n        [-0.8, 0.4, 1.4, -0.6, -1.2],\n        [-0.6, 1.1, 0.8, -0.2, -0.6],\n        [0, 1, 1, 1.3, 0.5],\n        [0.5, 0.9, -1.1, 0.2, 1.1]\n      ],\n      \"bias\": -2.4\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"stencil\": [\n        [-1, -1, -0.8, 0.3, 1.4],\n        [-1, -1, -0.6, 0.8, 1.1],\n        [-0.7, -0.6, 0, 1.4, 0.5],\n        [0.4, 1.1, 1.2, 1.1, 0],\n        [1, 0.1, -0.6, 1, -0.5]\n      ],\n      \"bias\": -2.3\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"stencil\": [\n        [0, 0, 0.8, 0.5, -0.6],\n        [-0.3, -0.3, 1.2, 0.3, -0.9],\n        [-0.3, -0.2, 1.4, -0.3, -1],\n        [0.9, 1.1, 1.3, 1.1, 1.2],\n        [0.3, 0.1, -0.3, 0.4, 0.8]\n      ],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"stencil\": [\n        [0, 0, 0.4, 0.7, 0.5],\n        [0, 0.8, 1, 0.8, 0.1],\n        [1, 1, -0.4, -1.2, -1.2],\n        [1.2, 0.5, -0.7, -1.3, -1.3],\n        [0.4, 1, 1, 1, 1]\n      ],\n      \"bias\": -2.5\n    }\n  ],\n  \"U\": {\n    \"a\": [0, 0, 1, 0],\n    \"b\": [1, 0, 0, 0],\n    \"c\": [0, 0, 0, 1],\n    \"d\": [0, 1, 0, 0]\n  },\n  \"b\": {\"a\": 0, \"b\": 0, \"c\": 0, \"d\": 0}\n}",
+  "usage": {
+   "in": 2347,
+   "out": 1142
+  },
+  "secs": 26.6
+ },
+ "2": {
+  "sha": "2efdcea65c35",
+  "reply": "{\n  \"notes\": \"I shifted shoulder evidence toward the isolated stroke above each junction. The tail detector now accommodates a slanted descent and puts more weight on ink beyond the junction. The bay detector emphasizes the clear channel above the foot. Small cross-concept penalties discount competing explanations.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"stencil\": [\n        [-1,-0.2,1.6,1,-1.4],\n        [-1,0.5,1.7,-0.4,-1.4],\n        [-0.8,1.3,0.9,-0.5,-1],\n        [-0.3,0.8,1,1.2,0.6],\n        [0.4,0.8,-1.2,0.1,1]\n      ],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"stencil\": [\n        [-1.3,-1.3,-1,0.6,1.9],\n        [-1.2,-1.2,-0.8,1,1.5],\n        [-0.9,-0.9,-0.2,1.5,0.5],\n        [0.4,1,1,1,0],\n        [0.9,0,-0.8,0.9,-0.5]\n      ],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"stencil\": [\n        [-0.1,0,0.9,0.8,-0.5],\n        [-0.4,-0.2,1.2,0.5,-0.9],\n        [-0.2,0.2,1.3,-0.5,-1.2],\n        [0.7,1.1,1.2,1.2,1.5],\n        [0.2,-0.2,-0.4,0.4,1]\n      ],\n      \"bias\": -2.6\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"stencil\": [\n        [0,0.1,0.5,0.7,0.5],\n        [0,0.8,1,0.7,0],\n        [1,1,-0.4,-1.3,-1.6],\n        [1.2,0.5,-0.8,-1.4,-1.7],\n        [0.4,1,1,1.1,1.1]\n      ],\n      \"bias\": -2.6\n    }\n  ],\n  \"U\": {\n    \"a\": [0,0,1.12,-0.08],\n    \"b\": [1,-0.06,-0.12,0],\n    \"c\": [-0.08,0,-0.08,1],\n    \"d\": [-0.06,1,-0.17,0]\n  },\n  \"b\": {\"a\":-0.3,\"b\":0.4,\"c\":0.2,\"d\":0.45}\n}",
+  "usage": {
+   "in": 3349,
+   "out": 826
+  },
+  "secs": 17.8
+ },
+ "3": {
+  "sha": "bdab56144ac1",
+  "reply": "{\n  \"notes\": \"I moved the shoulder junctions up one row to capture both the bend and the pocket beneath it. The tail stencil rewards ink on both sides of the descending stroke, with clearance above the free end. The bay stencil favors an extended open channel rather than just a strong horizontal foot.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"stencil\": [\n        [-1.1, 0.4, 1.7, -0.9, -1.5],\n        [-1.0, 1.0, 1.2, -1.1, -1.4],\n        [-0.8, 1.2, 1.2, 0.9, 0.3],\n        [-0.3, 1.3, -0.4, 0.4, 1.2],\n        [0.4, 0.9, -1.2, 0.4, 1.0]\n      ],\n      \"bias\": -2.5\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"stencil\": [\n        [-1.5, -1.3, -1.0, 0.7, 1.8],\n        [-1.4, -1.0, -0.6, 1.3, 1.2],\n        [0.4, 1.1, 1.1, 1.3, 0.3],\n        [1.1, 0.3, -0.7, 1.3, -0.4],\n        [0.8, -0.8, 0.1, 1.1, -0.8]\n      ],\n      \"bias\": -2.5\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"stencil\": [\n        [-0.2, -0.5, 0.7, 0.8, -1.0],\n        [-0.3, -0.4, 1.3, 0.4, -1.4],\n        [0.2, 0.2, 1.5, -0.4, -1.4],\n        [1.2, 1.2, 1.1, 1.2, 1.6],\n        [0.1, -0.3, -0.5, 0.2, 0.5]\n      ],\n      \"bias\": -2.9\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"stencil\": [\n        [0, 0.3, 0.8, 0.9, 0.6],\n        [0.3, 1.1, 0.7, 0.3, -0.3],\n        [1.2, 0.9, -0.6, -1.3, -1.4],\n        [1.2, 0.5, -0.6, -1.3, -1.4],\n        [0.5, 1.1, 1.1, 1.0, 0.9]\n      ],\n      \"bias\": -2.7\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.1, -0.08, 1.08, -0.05],\n    \"b\": [1.05, -0.06, -0.12, -0.07],\n    \"c\": [-0.08, -0.08, -0.08, 1.0],\n    \"d\": [-0.05, 1.06, -0.16, -0.04]\n  },\n  \"b\": {\"a\": 0, \"b\": 0.45, \"c\": 0.2, \"d\": 0.35}\n}",
+  "usage": {
+   "in": 3406,
+   "out": 1060
+  },
+  "secs": 21.6
+ },
+ "4": {
+  "sha": "bbfc8c773398",
+  "reply": "{\n  \"notes\": \"The tail junction sits left of center so three columns test whether its free end continues into clear space. The shoulder stencils test for an isolated ascender above the branch. The bay stencil emphasizes the open channel just above the foot, and the readout discounts shoulder evidence when a tail is strong.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"stencil\": [\n        [-0.9, 0.3, 1.9, -0.8, -1.7],\n        [-1.0, 0.9, 1.6, -1.2, -1.6],\n        [-1.1, 1.4, 0.7, -0.4, -0.7],\n        [-0.7, 1.4, 1.1, 1.3, 0.7],\n        [0.3, 1.0, -1.2, 0.2, 1.5]\n      ],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"stencil\": [\n        [-1.6, -1.3, -1.0, 0.5, 1.9],\n        [-1.3, -1.2, -0.8, 1.1, 1.4],\n        [-0.6, -0.5, 0.0, 1.6, 0.7],\n        [0.7, 1.3, 1.2, 1.4, -0.4],\n        [1.3, 0.1, -1.0, 1.3, -1.2]\n      ],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"stencil\": [\n        [-0.6, 0.5, 0.9, -0.6, -1.0],\n        [-0.6, 1.0, 0.8, -1.1, -1.4],\n        [0.0, 1.7, 0.1, -1.2, -1.5],\n        [1.4, 1.5, 1.3, 1.3, 1.6],\n        [0.3, -0.3, -0.2, 0.1, 0.3]\n      ],\n      \"bias\": -2.6\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"stencil\": [\n        [-0.2, 0.3, 0.9, 1.0, 0.6],\n        [0.4, 1.2, 0.6, 0.1, -0.3],\n        [1.3, 0.8, -0.6, -1.1, -1.2],\n        [1.3, 0.4, -0.8, -1.5, -1.7],\n        [0.6, 1.1, 1.1, 1.1, 1.0]\n      ],\n      \"bias\": -2.7\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.1, -0.04, 1.14, -0.09],\n    \"b\": [1.06, -0.04, -0.22, -0.08],\n    \"c\": [-0.09, -0.05, -0.16, 1.03],\n    \"d\": [-0.04, 1.08, -0.29, -0.1]\n  },\n  \"b\": {\n    \"a\": 0.05,\n    \"b\": 0.55,\n    \"c\": 0.18,\n    \"d\": 0.47\n  }\n}",
+  "usage": {
+   "in": 3470,
+   "out": 998
+  },
+  "secs": 20.0
+ },
+ "5": {
+  "sha": "e666b515779a",
+  "reply": "{\n  \"notes\": \"The tail detector now tests for bowl ink left of the junction and a free end over background to its right. The shoulder detectors give more weight to the rims beside their pockets. The bay detector tolerates a shorter upper arc while retaining the open-channel test.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"stencil\": [\n        [-1.1,0.8,1.6,-0.9,-1.4],\n        [-1.0,1.3,1.1,-1.2,-1.4],\n        [-0.8,1.6,1.0,0.1,-0.6],\n        [-0.3,1.4,0.9,1.4,1.0],\n        [0.6,0.9,-1.6,0.1,1.9]\n      ],\n      \"bias\": -2.8\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"stencil\": [\n        [-1.5,-1.3,-0.9,0.8,1.8],\n        [-1.3,-1.2,-0.6,1.2,1.4],\n        [-0.5,-0.4,0.3,1.6,0.7],\n        [0.8,1.4,1.2,1.4,-0.5],\n        [1.7,0.2,-1.4,1.3,-1.2]\n      ],\n      \"bias\": -2.8\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"stencil\": [\n        [-0.5,0.1,1.1,0.1,-1.2],\n        [-0.8,0.6,1.3,-0.7,-1.4],\n        [-0.2,1.4,1.0,-1.1,-1.6],\n        [1.5,1.7,1.4,1.3,1.8],\n        [0.6,-0.3,-0.9,-0.5,0.2]\n      ],\n      \"bias\": -2.6\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"stencil\": [\n        [-0.2,0.6,1,0.9,0.4],\n        [0.6,1.3,0.7,0,-0.3],\n        [1.3,0.9,-0.6,-1,-1.1],\n        [1.3,0.5,-0.9,-1.6,-1.7],\n        [0.7,1.2,1.2,1,0.9]\n      ],\n      \"bias\": -2.8\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.15,-0.09,1.14,-0.1],\n    \"b\": [1.08,-0.06,-0.19,-0.08],\n    \"c\": [-0.1,-0.06,-0.17,1.04],\n    \"d\": [-0.06,1.05,-0.25,-0.11]\n  },\n  \"b\": {\"a\":0.16,\"b\":0.52,\"c\":0.17,\"d\":0.45}\n}",
+  "usage": {
+   "in": 3529,
+   "out": 1064
+  },
+  "secs": 23.7
+ },
+ "6": {
+  "sha": "6f2d36dffd8d",
+  "reply": "{\n  \"notes\": \"I made the shoulder tests more asymmetric: each looks for a clear flank above the branch and a dark rim beside the pocket below. The tail test places the junction left of center and allows the free end to drop one row. The bay test emphasizes clearance immediately above the foot.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"stencil\": [\n        [-1, 0.6, 2, -1.5, -1.6],\n        [-1.2, 1.6, 1.2, -1.7, -1.5],\n        [-0.8, 1.8, 0.8, -0.3, -0.9],\n        [0.1, 1.5, 1.3, 1.4, 0.7],\n        [0.9, 0.6, -1.8, 0.5, 1.8]\n      ],\n      \"bias\": -3.1\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"stencil\": [\n        [-1.3, -1.6, -1.2, 0.6, 2],\n        [-1.4, -1.7, -0.9, 1.4, 1.5],\n        [-0.7, -0.6, 0.2, 1.8, 0.7],\n        [0.9, 1.6, 1.3, 1.4, -0.8],\n        [1.7, 0, -1.7, 1.4, -1.4]\n      ],\n      \"bias\": -3.1\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"stencil\": [\n        [0, 0.7, 1, -0.8, -1],\n        [-0.7, 1.2, 0.8, -1.4, -1.3],\n        [-0.3, 1.7, 0.4, -1.6, -1.7],\n        [1.5, 1.8, 1.6, 1.3, 1.4],\n        [0.4, -0.6, -0.5, 0.5, 1]\n      ],\n      \"bias\": -3\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"stencil\": [\n        [-0.4, 0.7, 1.2, 1, 0.5],\n        [0.5, 1.4, 0.6, -0.1, -0.3],\n        [1.4, 0.8, -0.8, -1.1, -1.2],\n        [1.3, 0.5, -1.2, -1.8, -1.9],\n        [0.6, 1.3, 1.4, 1.2, 1.1]\n      ],\n      \"bias\": -3\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.16, -0.12, 1.16, -0.12],\n    \"b\": [1.08, -0.08, -0.24, -0.1],\n    \"c\": [-0.11, -0.08, -0.21, 1.04],\n    \"d\": [-0.08, 1.07, -0.26, -0.13]\n  },\n  \"b\": {\"a\": 0.18, \"b\": 0.55, \"c\": 0.15, \"d\": 0.48}\n}",
+  "usage": {
+   "in": 3587,
+   "out": 938
+  },
+  "secs": 17.8
+ },
+ "7": {
+  "sha": "0beda392c0dc",
+  "reply": "{\n  \"notes\": \"The tail detector now tests two columns left of the junction for a bowl closure, reducing matches to an unbranched foot. The shoulder detectors allow some lateral variation in the ascender while testing for background on both flanks. The bay detector puts its strongest clearance test immediately above the foot.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"stencil\": [[-1.6,1.2,1.7,-1.4,-1.8],[-1.5,1.8,0.9,-1.5,-1.7],[-1.1,1.8,0.5,-0.2,-0.6],[0.2,1.4,1.6,1.6,0.5],[0.9,0.4,-2,0.6,1.8]],\n      \"bias\": -3\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"stencil\": [[-1.9,-1.8,-1.4,0.9,2],[-1.8,-1.6,-0.9,1.5,1.5],[-0.7,-0.6,0.1,1.8,0.8],[0.9,1.6,1.6,1.5,-0.9],[1.8,0,-1.9,1.5,-1.4]],\n      \"bias\": -3\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"stencil\": [[0,-0.2,0.9,0.7,-0.9],[0,-0.6,1.5,0.4,-1.6],[0.2,-0.4,1.8,-0.9,-2],[1.5,1.7,1.9,1.4,1.7],[1.1,0.6,-0.6,0.3,0.9]],\n      \"bias\": -3.8\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"stencil\": [[-0.5,0.7,1.2,0.9,0.3],[0.6,1.5,0.6,0,-0.3],[1.5,0.6,-0.7,-1.1,-1],[1.4,0.3,-1.6,-2,-2.2],[0.5,1.4,1.5,1.3,1.3]],\n      \"bias\": -3\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.19,-0.15,1.12,-0.16],\n    \"b\": [1.08,-0.1,-0.18,-0.12],\n    \"c\": [-0.1,-0.1,-0.18,1.05],\n    \"d\": [-0.09,1.09,-0.19,-0.13]\n  },\n  \"b\": {\"a\":0.17,\"b\":0.53,\"c\":0.15,\"d\":0.5}\n}",
+  "usage": {
+   "in": 3649,
+   "out": 904
+  },
+  "secs": 21.6
+ },
+ "8": {
+  "sha": "1e8ac54e7f1f",
+  "reply": "{\n  \"notes\": \"I shifted the tail junction left so the stencil tests three columns of free stroke, allowing its end to fall one row. The shoulders emphasize the isolated ascender and the pocket below the bend. The bay tests for a clear channel across the right side immediately above the foot.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"stencil\": [[-1.6,0.8,2.2,-1.2,-2],[-1.6,1.7,1.4,-1.5,-2],[-1.2,2,0.5,-0.8,-1.3],[0.2,1.6,1.7,1.5,0.4],[1,0.4,-2,1,1.5]],\n      \"bias\": -3.5\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"stencil\": [[-2.3,-2.3,-1.7,0.8,2.3],[-2.2,-2,-1.5,1.5,1.8],[-1.2,-1.1,-0.3,1.9,0.9],[1,1.7,1.6,1.5,-0.9],[1.7,-0.3,-1.8,1.6,-1.5]],\n      \"bias\": -3.5\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"stencil\": [[-0.1,0.7,1,-1,-1.2],[-0.4,1.4,0.8,-1.5,-1.6],[-0.3,2,0.1,-1.9,-2],[1.9,1.9,1.6,1.3,1.1],[0.8,-0.3,0,0.8,1.3]],\n      \"bias\": -3.1\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"stencil\": [[-0.5,0.7,1.3,1.2,0.5],[0.7,1.4,0.4,-0.1,-0.5],[1.5,0.5,-0.8,-1.2,-1.3],[1.5,0.4,-1.6,-2.3,-2.4],[0.7,1.6,1.6,1.4,1.4]],\n      \"bias\": -3.3\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.13,-0.1,1.17,-0.19],\n    \"b\": [1.1,-0.1,-0.22,-0.12],\n    \"c\": [-0.13,-0.08,-0.18,1.06],\n    \"d\": [-0.09,1.1,-0.29,-0.15]\n  },\n  \"b\": {\"a\":0.2,\"b\":0.55,\"c\":0.24,\"d\":0.55}\n}",
+  "usage": {
+   "in": 3721,
+   "out": 773
+  },
+  "secs": 15.6
+ },
+ "9": {
+  "sha": "d367874b8e76",
+  "reply": "{\n  \"notes\": \"I placed both shoulders on the middle row so two rows can test the pocket and its descending rim. The tail detector instead tests for clearance beneath the free end, allowing a slight downward slope. This targets the ambiguity between a bowl shoulder and a tail.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"stencil\": [[-1.6,1.2,2.1,-1.6,-1.8],[-1.3,2.0,1.0,-1.5,-1.9],[0.0,1.8,1.7,1.4,0.5],[1.0,1.3,-1.7,0.4,2.0],[1.4,0.2,-0.4,1.4,0.8]],\n      \"bias\": -4.1\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"stencil\": [[-1.8,-1.8,-1.5,0.4,2.5],[-1.6,-1.6,-1.1,1.3,1.9],[0.6,1.4,1.7,1.7,0.3],[1.8,0.3,-1.7,1.9,-0.8],[1.4,-0.8,0.3,1.5,-1.2]],\n      \"bias\": -3.8\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"stencil\": [[-0.3,0.7,1.1,-0.9,-1.1],[-0.6,1.5,0.8,-1.3,-1.5],[0.2,2.1,0.3,-1.6,-1.9],[2.1,1.7,1.8,1.7,1.5],[0.4,-0.4,-1.0,-0.5,0.4]],\n      \"bias\": -3.0\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"stencil\": [[-0.4,0.7,1.3,1.2,0.5],[0.7,1.5,0.4,-0.2,-0.5],[1.6,0.6,-0.9,-1.4,-1.4],[1.5,0.4,-1.4,-2.1,-2.4],[0.6,1.5,1.6,1.5,1.5]],\n      \"bias\": -3.3\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.18,-0.14,1.12,-0.2],\n    \"b\": [1.08,-0.12,-0.19,-0.13],\n    \"c\": [-0.14,-0.12,-0.16,1.05],\n    \"d\": [-0.11,1.1,-0.21,-0.15]\n  },\n  \"b\": {\"a\":0.24,\"b\":0.28,\"c\":0.24,\"d\":0.37}\n}",
+  "usage": {
+   "in": 3782,
+   "out": 1046
+  },
+  "secs": 22.9
+ },
+ "10": {
+  "sha": "25228c350226",
+  "reply": "{\n  \"notes\": \"I kept the shoulder junctions centered but weighted the continuing stem and pocket more than the lower rim. The tail test allows ink left of the stem and checks for background beneath the free end. The bay test tolerates a shorter upper arc while retaining a clear channel above the foot.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"stencil\": [\n        [-1.6, 1.4, 2.35, -1.4, -2],\n        [-1.5, 2.2, 1.05, -1.65, -2],\n        [-0.25, 1.8, 1.65, 1.55, 0.45],\n        [0.95, 1.35, -2.05, 0.25, 2.05],\n        [1.2, 0.15, -0.7, 1.2, 0.7]\n      ],\n      \"bias\": -6.8\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"stencil\": [\n        [-2, -2, -1.4, 0.75, 2.55],\n        [-1.8, -1.75, -1, 1.55, 1.95],\n        [0.55, 1.55, 1.7, 1.75, 0.3],\n        [1.85, 0.1, -2.05, 2.05, -0.7],\n        [1.25, -0.95, 0.25, 1.45, -1.2]\n      ],\n      \"bias\": -6.6\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"stencil\": [\n        [0.35, 0.65, 1.15, -0.95, -1.25],\n        [0.05, 1.55, 0.8, -1.4, -1.65],\n        [0.45, 2.05, 0.25, -1.7, -2],\n        [2.2, 1.65, 1.85, 1.85, 1.65],\n        [0.55, -0.45, -1.25, -0.85, 0.45]\n      ],\n      \"bias\": -6.45\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"stencil\": [\n        [-0.25, 0.85, 1.25, 1.05, 0.25],\n        [0.85, 1.55, 0.55, 0, -0.4],\n        [1.7, 0.65, -0.85, -1.55, -1.65],\n        [1.65, 0.4, -1.45, -2.15, -2.4],\n        [0.65, 1.65, 1.6, 1.5, 1.45]\n      ],\n      \"bias\": -6.15\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.15, -0.1, 1.13, -0.23],\n    \"b\": [1.1, -0.24, -0.18, -0.15],\n    \"c\": [-0.16, -0.09, -0.19, 1.07],\n    \"d\": [-0.21, 1.1, -0.24, -0.19]\n  },\n  \"b\": {\"a\": 0.21, \"b\": 0.3, \"c\": 0.23, \"d\": 0.26}\n}",
+  "usage": {
+   "in": 3832,
+   "out": 1215
+  },
+  "secs": 28.5
+ },
+ "11": {
+  "sha": "e682c56a24a1",
+  "reply": "{\n  \"notes\": \"I softened the shoulder stencils\u2019 lower rims to tolerate different bowl widths while keeping the stem and pocket tests. The tail stencil rewards a free end that drops one row but still checks for clearance underneath. The bay stencil relies less on exact upper-arc alignment.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"stencil\": [\n        [-1.55, 1.55, 2.45, -1.25, -2.05],\n        [-1.45, 2.25, 1.15, -1.65, -2.05],\n        [-0.35, 1.75, 1.7, 1.6, 0.5],\n        [0.85, 1.4, -2.1, 0.35, 1.95],\n        [1.1, 0.25, -0.65, 1.05, 0.65]\n      ],\n      \"bias\": -6.65\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"stencil\": [\n        [-2.05, -2, -1.35, 1, 2.55],\n        [-1.85, -1.8, -1.05, 1.65, 1.95],\n        [0.6, 1.65, 1.75, 1.75, 0.25],\n        [1.75, 0.15, -2.1, 2.05, -0.75],\n        [1.05, -0.8, 0.35, 1.35, -1.1]\n      ],\n      \"bias\": -6.55\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"stencil\": [\n        [0.25, 0.75, 1.25, -1, -1.25],\n        [-0.05, 1.65, 0.8, -1.45, -1.65],\n        [0.35, 2.1, 0.2, -1.75, -2],\n        [2.35, 1.65, 1.85, 1.75, 1.4],\n        [0.65, -0.45, -1.35, -0.7, 0.95]\n      ],\n      \"bias\": -6.45\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"stencil\": [\n        [-0.15, 0.8, 1.1, 0.95, 0.3],\n        [0.9, 1.5, 0.6, 0.05, -0.35],\n        [1.75, 0.65, -0.85, -1.6, -1.7],\n        [1.75, 0.45, -1.45, -2.2, -2.4],\n        [0.7, 1.7, 1.6, 1.5, 1.45]\n      ],\n      \"bias\": -6.15\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.17, -0.1, 1.13, -0.22],\n    \"b\": [1.1, -0.24, -0.19, -0.16],\n    \"c\": [-0.16, -0.08, -0.2, 1.08],\n    \"d\": [-0.21, 1.1, -0.25, -0.2]\n  },\n  \"b\": {\"a\": 0.21, \"b\": 0.3, \"c\": 0.23, \"d\": 0.26}\n}",
+  "usage": {
+   "in": 3895,
+   "out": 1057
+  },
+  "secs": 21.1
+ },
+ "12": {
+  "sha": "4db37337bde2",
+  "reply": "{\n  \"notes\": \"The tail stencil gives the free end more room to descend one row while still testing for clearance directly beneath the junction. The bay stencil emphasizes the open side rather than the exact upper arc. I kept the shoulder geometry nearly unchanged and slightly favored tail evidence in close readouts.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"stencil\": [\n        [-1.55, 1.55, 2.55, -1.25, -2.05],\n        [-1.45, 2.35, 1.15, -1.65, -2.05],\n        [-0.35, 1.75, 1.70, 1.60, 0.50],\n        [0.85, 1.40, -2.10, 0.35, 1.95],\n        [1.10, 0.25, -0.65, 1.05, 0.65]\n      ],\n      \"bias\": -6.70\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"stencil\": [\n        [-2.05, -2.00, -1.35, 1.05, 2.65],\n        [-1.85, -1.80, -1.05, 1.70, 1.95],\n        [0.60, 1.65, 1.75, 1.75, 0.25],\n        [1.75, 0.15, -2.10, 2.05, -0.75],\n        [1.05, -0.80, 0.35, 1.35, -1.10]\n      ],\n      \"bias\": -6.60\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"stencil\": [\n        [-0.15, 0.85, 1.25, -1.00, -1.25],\n        [-0.20, 1.80, 0.85, -1.45, -1.65],\n        [0.35, 2.20, 0.20, -1.75, -2.00],\n        [2.55, 1.80, 1.85, 1.55, 1.15],\n        [0.65, -0.85, -1.05, 0.25, 1.45]\n      ],\n      \"bias\": -6.75\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"stencil\": [\n        [-0.15, 0.75, 1.05, 0.90, 0.25],\n        [0.90, 1.50, 0.60, 0.05, -0.40],\n        [1.80, 0.65, -0.85, -1.65, -1.85],\n        [1.80, 0.45, -1.45, -2.25, -2.55],\n        [0.70, 1.70, 1.60, 1.50, 1.45]\n      ],\n      \"bias\": -6.10\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.15, -0.10, 1.16, -0.20],\n    \"b\": [1.10, -0.24, -0.19, -0.16],\n    \"c\": [-0.16, -0.08, -0.24, 1.08],\n    \"d\": [-0.21, 1.10, -0.25, -0.20]\n  },\n  \"b\": {\"a\": 0.30, \"b\": 0.30, \"c\": 0.23, \"d\": 0.26}\n}",
+  "usage": {
+   "in": 3961,
+   "out": 1100
+  },
+  "secs": 20.3
+ }
+}

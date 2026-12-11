@@ -1,0 +1,110 @@
+{
+ "1": {
+  "sha": "5e01fee919af",
+  "reply": "{\n  \"notes\": \"The bar and bowl reward opposing stroke-and-gap orientations. The pocket tests for two walls around a narrow dim center, while the waist tests diagonal convergence even when a loop is nearly filled. The bowl supports both 3 and 5; the left stem breaks their tie.\",\n  \"concepts\": [\n    {\n      \"name\": \"Left-stem bar\",\n      \"stencil\": [\n        [0, 0.7, 1, 1, 0.8],\n        [0.2, 1.1, 0, -0.5, -0.5],\n        [0.4, 1.2, -0.5, -1.3, -1.1],\n        [0, 0.2, 0, -0.3, -0.3],\n        [0, 0, 0, 0, 0]\n      ],\n      \"bias\": -2.75\n    },\n    {\n      \"name\": \"Left-open bowl\",\n      \"stencil\": [\n        [0.3, 0.8, 1, 0.4, 0],\n        [-0.6, -0.6, 0, 0.9, 0.2],\n        [-1.1, -1.3, -0.6, 1, 0.4],\n        [-0.4, -0.4, 0, 0.9, 0.1],\n        [0.3, 0.8, 1, 0.2, 0]\n      ],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Closed pocket\",\n      \"stencil\": [\n        [0, 0.3, 1, 0.5, 0],\n        [0.1, 0.9, -0.5, 0.8, 0.1],\n        [0.2, 1.4, -2.2, 1.2, 0.2],\n        [0.1, 1, -0.9, 0.9, 0.1],\n        [0, 0.4, 1.2, 0.5, 0]\n      ],\n      \"bias\": -4.85\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [\n        [0.2, 1, -1, 0.9, 0.4],\n        [-0.3, 0.5, 0.4, 0.6, -0.3],\n        [-0.9, 0.1, 1.3, 0.3, -0.9],\n        [-0.3, 0.6, 0.5, 0.5, -0.3],\n        [0.3, 1, -1.1, 1, 0.3]\n      ],\n      \"bias\": -4.45\n    }\n  ],\n  \"U\": {\n    \"3\": [-0.45, 0.85, -0.4, -0.45],\n    \"5\": [1.65, 0.55, -0.4, -0.45],\n    \"8\": [-0.35, -0.45, 1.05, 1.2]\n  },\n  \"b\": {\"3\": 0.35, \"5\": -0.85, \"8\": -0.35}\n}",
+  "usage": {
+   "in": 1915,
+   "out": 766
+  },
+  "secs": 14.2
+ },
+ "2": {
+  "sha": "2e01dcf9b770",
+  "reply": "{\n  \"notes\": \"The bar now emphasizes ink at its far right tip and contrast directly below it, allowing a short left stem before the middle arm begins. The bowl penalizes ink across its opening more strongly. The 8 score relies more on the waist, since a pocket alone also activates on some threes.\",\n  \"concepts\": [\n    {\n      \"name\": \"Left-stem bar\",\n      \"stencil\": [\n        [0, 0.45, 0.85, 1.35, 1.35],\n        [0.25, 1.35, -0.1, -1.15, -1.1],\n        [0.35, 0.85, -0.15, -0.75, -0.6],\n        [0, 0, 0, 0, 0],\n        [0, 0, 0, 0, 0]\n      ],\n      \"bias\": -2.35\n    },\n    {\n      \"name\": \"Left-open bowl\",\n      \"stencil\": [\n        [0.3, 0.8, 1, 0.4, 0],\n        [-0.7, -0.7, 0, 0.9, 0.2],\n        [-1.3, -1.7, -0.85, 1, 0.4],\n        [-0.5, -0.5, 0, 0.9, 0.1],\n        [0.3, 0.8, 1, 0.2, 0]\n      ],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Closed pocket\",\n      \"stencil\": [\n        [0, 0.3, 1, 0.5, 0],\n        [0.1, 0.9, -0.5, 0.8, 0.1],\n        [0.2, 1.4, -2.2, 1.2, 0.2],\n        [0.1, 1, -0.9, 0.9, 0.1],\n        [0, 0.4, 1.2, 0.5, 0]\n      ],\n      \"bias\": -4.85\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [\n        [0.2, 1, -1, 0.9, 0.4],\n        [-0.3, 0.5, 0.4, 0.6, -0.3],\n        [-0.9, 0.1, 1.3, 0.3, -0.9],\n        [-0.3, 0.6, 0.5, 0.5, -0.3],\n        [0.3, 1, -1.1, 1, 0.3]\n      ],\n      \"bias\": -4.45\n    }\n  ],\n  \"U\": {\n    \"3\": [-0.35, 0.75, -0.25, -0.55],\n    \"5\": [1.35, 0.58, -0.25, -0.55],\n    \"8\": [-0.22, -0.32, 0.85, 1.45]\n  },\n  \"b\": {\"3\": 0.55, \"5\": -1.05, \"8\": -0.6}\n}",
+  "usage": {
+   "in": 2834,
+   "out": 1012
+  },
+  "secs": 21.8
+ },
+ "3": {
+  "sha": "8d79d4c6ad96",
+  "reply": "{\n  \"notes\": \"The bar now rewards a sustained left stem and measures the gap mainly two rows below the bar, allowing a thick top stroke. A weak return stroke below the gap adds evidence for a 5. I also raised the bar evidence needed to favor 5 over 3 and kept the two loop detectors unchanged.\",\n  \"concepts\": [\n    {\n      \"name\": \"Left-stem bar\",\n      \"stencil\": [\n        [0, 0.45, 0.85, 1.25, 1.2],\n        [0.35, 1.25, 0, -0.65, -0.6],\n        [0.55, 1.25, -0.15, -1.25, -1.1],\n        [0.1, 0.35, 0.4, 0.2, 0],\n        [0, 0, 0, 0, 0]\n      ],\n      \"bias\": -2.85\n    },\n    {\n      \"name\": \"Left-open bowl\",\n      \"stencil\": [\n        [0.3, 0.8, 1, 0.4, 0],\n        [-0.7, -0.7, 0, 0.9, 0.2],\n        [-1.3, -1.7, -0.85, 1, 0.4],\n        [-0.5, -0.5, 0, 0.9, 0.1],\n        [0.3, 0.8, 1, 0.2, 0]\n      ],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Closed pocket\",\n      \"stencil\": [\n        [0, 0.3, 1, 0.5, 0],\n        [0.1, 0.9, -0.5, 0.8, 0.1],\n        [0.2, 1.4, -2.2, 1.2, 0.2],\n        [0.1, 1, -0.9, 0.9, 0.1],\n        [0, 0.4, 1.2, 0.5, 0]\n      ],\n      \"bias\": -4.85\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [\n        [0.2, 1, -1, 0.9, 0.4],\n        [-0.3, 0.5, 0.4, 0.6, -0.3],\n        [-0.9, 0.1, 1.3, 0.3, -0.9],\n        [-0.3, 0.6, 0.5, 0.5, -0.3],\n        [0.3, 1, -1.1, 1, 0.3]\n      ],\n      \"bias\": -4.45\n    }\n  ],\n  \"U\": {\n    \"3\": [-0.35, 0.75, -0.25, -0.55],\n    \"5\": [1.35, 0.58, -0.25, -0.55],\n    \"8\": [-0.22, -0.32, 0.85, 1.45]\n  },\n  \"b\": {\"3\": 0.55, \"5\": -1.4, \"8\": -0.6}\n}",
+  "usage": {
+   "in": 2889,
+   "out": 1265
+  },
+  "secs": 27.1
+ },
+ "4": {
+  "sha": "ab0008375dea",
+  "reply": "{\n  \"notes\": \"The bar emphasizes the overhang: ink at the far tip must outweigh ink immediately below it. I removed the return-stroke reward, which can respond to a middle arm on a 3. The pocket and waist stay fixed, but waist evidence now carries more weight than pocket evidence.\",\n  \"concepts\": [\n    {\n      \"name\": \"Left-stem bar\",\n      \"stencil\": [\n        [0, 0.3, 0.65, 1.55, 1.65],\n        [0.25, 1.05, 0, -0.65, -0.95],\n        [0.45, 1.25, -0.2, -1.5, -1.55],\n        [0, 0.2, 0, -0.3, -0.25],\n        [0, 0, 0, 0, 0]\n      ],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Left-open bowl\",\n      \"stencil\": [\n        [0.3, 0.8, 1, 0.4, 0],\n        [-0.7, -0.7, 0, 0.9, 0.2],\n        [-1.3, -1.7, -0.85, 1, 0.4],\n        [-0.5, -0.5, 0, 0.9, 0.1],\n        [0.3, 0.8, 1, 0.2, 0]\n      ],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Closed pocket\",\n      \"stencil\": [\n        [0, 0.3, 1, 0.5, 0],\n        [0.1, 0.9, -0.5, 0.8, 0.1],\n        [0.2, 1.4, -2.2, 1.2, 0.2],\n        [0.1, 1, -0.9, 0.9, 0.1],\n        [0, 0.4, 1.2, 0.5, 0]\n      ],\n      \"bias\": -4.85\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [\n        [0.2, 1, -1, 0.9, 0.4],\n        [-0.3, 0.5, 0.4, 0.6, -0.3],\n        [-0.9, 0.1, 1.3, 0.3, -0.9],\n        [-0.3, 0.6, 0.5, 0.5, -0.3],\n        [0.3, 1, -1.1, 1, 0.3]\n      ],\n      \"bias\": -4.45\n    }\n  ],\n  \"U\": {\n    \"3\": [-0.35, 0.66, -0.2, -0.55],\n    \"5\": [1.35, 0.55, -0.2, -0.55],\n    \"8\": [-0.18, -0.28, 0.78, 1.62]\n  },\n  \"b\": {\"3\": 0.6, \"5\": -1.38, \"8\": -0.55}\n}",
+  "usage": {
+   "in": 2957,
+   "out": 974
+  },
+  "secs": 20.0
+ },
+ "5": {
+  "sha": "a6f9b8eb1425",
+  "reply": "{\n  \"notes\": \"I moved some gap penalty to the row immediately beneath the bar so a quick return stroke need not cancel the overhang. The waist gives more weight to the two left branches and their intervening indentation, which should help distinguish an 8 from a 3 with a strong right wall.\",\n  \"concepts\": [\n    {\n      \"name\": \"Left-stem bar\",\n      \"stencil\": [[0,0.3,0.65,1.55,1.65],[0.25,1.15,0,-1.05,-1.3],[0.45,1.2,-0.15,-1.1,-1.25],[0,0.2,0,-0.3,-0.25],[0,0,0,0,0]],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Left-open bowl\",\n      \"stencil\": [[0.3,0.8,1,0.4,0],[-0.7,-0.7,0,0.9,0.2],[-1.3,-1.7,-0.85,1,0.4],[-0.5,-0.5,0,0.9,0.1],[0.3,0.8,1,0.2,0]],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Closed pocket\",\n      \"stencil\": [[0,0.3,1,0.5,0],[0.1,0.9,-0.5,0.8,0.1],[0.2,1.4,-2.2,1.2,0.2],[0.1,1,-0.9,0.9,0.1],[0,0.4,1.2,0.5,0]],\n      \"bias\": -4.85\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [[0.45,1.3,-1,0.85,0.3],[-0.3,0.55,0.4,0.55,-0.3],[-1.25,-0.1,1.3,0.3,-0.9],[-0.3,0.65,0.5,0.45,-0.3],[0.55,1.3,-1.1,0.95,0.25]],\n      \"bias\": -4.65\n    }\n  ],\n  \"U\": {\"3\":[-0.35,0.66,-0.2,-0.55],\"5\":[1.35,0.55,-0.2,-0.55],\"8\":[-0.18,-0.28,0.78,1.62]},\n  \"b\": {\"3\":0.6,\"5\":-1.25,\"8\":-0.55}\n}",
+  "usage": {
+   "in": 3021,
+   "out": 894
+  },
+  "secs": 18.9
+ },
+ "6": {
+  "sha": "8820384fff78",
+  "reply": "{\"notes\":\"I shifted pocket evidence toward a continuous left wall and waist evidence toward the left branches just above and below the knot. A 3 can match the right half of either pattern. I also raised the threshold for 8 slightly, leaving the bar and bowl unchanged.\",\"concepts\":[{\"name\":\"Left-stem bar\",\"stencil\":[[0,0.3,0.65,1.55,1.65],[0.25,1.15,0,-1.05,-1.3],[0.45,1.2,-0.15,-1.1,-1.25],[0,0.2,0,-0.3,-0.25],[0,0,0,0,0]],\"bias\":-2.7},{\"name\":\"Left-open bowl\",\"stencil\":[[0.3,0.8,1,0.4,0],[-0.7,-0.7,0,0.9,0.2],[-1.3,-1.7,-0.85,1,0.4],[-0.5,-0.5,0,0.9,0.1],[0.3,0.8,1,0.2,0]],\"bias\":-3.15},{\"name\":\"Closed pocket\",\"stencil\":[[0,0.3,0.95,0.4,0],[0.1,1.25,-0.5,0.7,0.1],[0.2,1.7,-2.2,1.15,0.15],[0.1,1.35,-0.9,0.75,0.05],[0,0.4,1.05,0.45,0]],\"bias\":-5},{\"name\":\"Pinched waist\",\"stencil\":[[0.55,1.45,-1,0.75,0.25],[-0.15,0.95,0.25,0.35,-0.3],[-1.25,-0.2,1.3,0.2,-0.9],[-0.15,1,0.3,0.35,-0.3],[0.65,1.45,-1.1,0.8,0.2]],\"bias\":-4.85}],\"U\":{\"3\":[-0.35,0.66,-0.2,-0.55],\"5\":[1.35,0.55,-0.2,-0.55],\"8\":[-0.18,-0.28,0.84,1.52]},\"b\":{\"3\":0.6,\"5\":-1.25,\"8\":-0.95}}",
+  "usage": {
+   "in": 3085,
+   "out": 1097
+  },
+  "secs": 26.7
+ },
+ "7": {
+  "sha": "a926fee771c1",
+  "reply": "{\n  \"notes\": \"I shortened the pocket to four active rows so its caps can align with a compact loop, and balanced its two walls. The waist now tests for a notch between the branches on both sides of the knot. Pocket evidence carries more weight relative to waist evidence; the bar and bowl stay fixed.\",\n  \"concepts\": [\n    {\"name\":\"Left-stem bar\",\"stencil\":[[0,0.3,0.65,1.55,1.65],[0.25,1.15,0,-1.05,-1.3],[0.45,1.2,-0.15,-1.1,-1.25],[0,0.2,0,-0.3,-0.25],[0,0,0,0,0]],\"bias\":-2.7},\n    {\"name\":\"Left-open bowl\",\"stencil\":[[0.3,0.8,1,0.4,0],[-0.7,-0.7,0,0.9,0.2],[-1.3,-1.7,-0.85,1,0.4],[-0.5,-0.5,0,0.9,0.1],[0.3,0.8,1,0.2,0]],\"bias\":-3.15},\n    {\"name\":\"Closed pocket\",\"stencil\":[[0,0.4,1.35,0.65,0],[0.25,1.55,-1.65,1.25,0.25],[0.25,1.65,-1.95,1.4,0.25],[0,0.45,1.45,0.65,0],[0,0,0,0,0]],\"bias\":-4.65},\n    {\"name\":\"Pinched waist\",\"stencil\":[[0.65,1.3,-1.25,1.1,0.55],[-0.25,0.85,0.25,0.65,-0.35],[-1.35,-0.1,1.65,0.1,-1.35],[-0.25,0.8,0.3,0.65,-0.3],[0.65,1.3,-1.25,1.1,0.5]],\"bias\":-4.85}\n  ],\n  \"U\":{\"3\":[-0.35,0.66,-0.35,-0.4],\"5\":[1.35,0.55,-0.35,-0.4],\"8\":[-0.18,-0.28,1.25,1.05]},\n  \"b\":{\"3\":0.6,\"5\":-1.25,\"8\":-1.05}\n}",
+  "usage": {
+   "in": 3144,
+   "out": 820
+  },
+  "secs": 16.9
+ },
+ "8": {
+  "sha": "3e871c5adc49",
+  "reply": "{\n  \"notes\": \"I restored waist-dominant scoring: a compact pocket alone often fires on a 3. The waist tests a slightly wider knot with strong left branches above and below it. I kept the bar, bowl, and their relative influence on the 3-versus-5 decision unchanged.\",\n  \"concepts\": [\n    {\n      \"name\": \"Left-stem bar\",\n      \"stencil\": [[0,0.3,0.65,1.55,1.65],[0.25,1.15,0,-1.05,-1.3],[0.45,1.2,-0.15,-1.1,-1.25],[0,0.2,0,-0.3,-0.25],[0,0,0,0,0]],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Left-open bowl\",\n      \"stencil\": [[0.3,0.8,1,0.4,0],[-0.7,-0.7,0,0.9,0.2],[-1.3,-1.7,-0.85,1,0.4],[-0.5,-0.5,0,0.9,0.1],[0.3,0.8,1,0.2,0]],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Closed pocket\",\n      \"stencil\": [[0,0.4,1.35,0.65,0],[0.25,1.55,-1.65,1.25,0.25],[0.25,1.65,-1.95,1.4,0.25],[0,0.45,1.45,0.65,0],[0,0,0,0,0]],\n      \"bias\": -4.65\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [[0.45,1.7,-1.35,0.65,1],[-0.35,0.95,0.35,0.65,0.05],[-1.35,-0.85,1.5,0.85,-1.1],[-0.35,0.9,0.35,0.65,0.05],[0.45,1.7,-1.35,0.65,1]],\n      \"bias\": -4.85\n    }\n  ],\n  \"U\": {\n    \"3\": [-0.35,0.66,-0.1,-0.35],\n    \"5\": [1.35,0.55,-0.1,-0.35],\n    \"8\": [-0.18,-0.15,0.44,1.45]\n  },\n  \"b\": {\"3\":0.6,\"5\":-1.25,\"8\":-1.9}\n}",
+  "usage": {
+   "in": 3231,
+   "out": 873
+  },
+  "secs": 17.6
+ },
+ "9": {
+  "sha": "409d4dec7727",
+  "reply": "{\n  \"notes\": \"The waist now emphasizes separated branches at both ends rather than the indentation beside the knot. A thick middle arm on a 3 can resemble the knot but should lack at least one branch. I also raised the evidence required for 8, keeping the bar and bowl fixed.\",\n  \"concepts\": [\n    {\"name\":\"Left-stem bar\",\"stencil\":[[0,0.30,0.65,1.55,1.65],[0.25,1.15,0,-1.05,-1.30],[0.45,1.20,-0.15,-1.10,-1.25],[0,0.20,0,-0.30,-0.25],[0,0,0,0,0]],\"bias\":-2.70},\n    {\"name\":\"Left-open bowl\",\"stencil\":[[0.30,0.80,1,0.40,0],[-0.70,-0.70,0,0.90,0.20],[-1.30,-1.70,-0.85,1,0.40],[-0.50,-0.50,0,0.90,0.10],[0.30,0.80,1,0.20,0]],\"bias\":-3.15},\n    {\"name\":\"Closed pocket\",\"stencil\":[[0,0.40,1.35,0.65,0],[0.25,1.55,-1.65,1.25,0.25],[0.25,1.65,-1.95,1.40,0.25],[0,0.45,1.45,0.65,0],[0,0,0,0,0]],\"bias\":-4.65},\n    {\"name\":\"Pinched waist\",\"stencil\":[[0.50,1.90,-1.85,0.80,1.25],[-0.35,0.90,0.35,0.65,0.05],[-1.15,-0.60,1.35,0.70,-0.90],[-0.35,0.90,0.35,0.65,0.05],[0.50,1.90,-1.85,0.80,1.25]],\"bias\":-5.15}\n  ],\n  \"U\":{\"3\":[-0.35,0.66,-0.10,-0.30],\"5\":[1.35,0.55,-0.10,-0.30],\"8\":[-0.18,-0.15,0.40,1.35]},\n  \"b\":{\"3\":0.60,\"5\":-1.25,\"8\":-2.70}\n}",
+  "usage": {
+   "in": 3273,
+   "out": 903
+  },
+  "secs": 22.3
+ },
+ "10": {
+  "sha": "be7a452013be",
+  "reply": "{\n  \"notes\": \"The waist now tolerates a partly filled loop: it tests the indentation left of the knot more strongly and the channels between branches less strongly. The pocket spans five rows, with broad caps to accommodate slant. I kept the bar and bowl fixed and retained the waist as the main evidence for 8.\",\n  \"concepts\": [\n    {\n      \"name\": \"Left-stem bar\",\n      \"stencil\": [[0,0.3,0.65,1.55,1.65],[0.25,1.15,0,-1.05,-1.3],[0.45,1.2,-0.15,-1.1,-1.25],[0,0.2,0,-0.3,-0.25],[0,0,0,0,0]],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Left-open bowl\",\n      \"stencil\": [[0.3,0.8,1,0.4,0],[-0.7,-0.7,0,0.9,0.2],[-1.3,-1.7,-0.85,1,0.4],[-0.5,-0.5,0,0.9,0.1],[0.3,0.8,1,0.2,0]],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Closed pocket\",\n      \"stencil\": [[0,0.45,1.15,0.8,0],[0.25,1,-0.65,0.85,0.25],[0.45,1.45,-1.9,1.1,0.4],[0.35,1.05,-0.8,0.9,0.15],[0,0.75,1.25,0.45,0]],\n      \"bias\": -5.15\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [[0.65,1.65,-1.05,0.85,1.05],[-0.25,0.85,0.35,0.7,0.1],[-1.55,-1.05,1.55,0.75,-0.65],[-0.25,0.85,0.4,0.65,0.05],[0.85,1.65,-1.15,0.8,1]],\n      \"bias\": -4.95\n    }\n  ],\n  \"U\": {\"3\":[-0.35,0.66,-0.1,-0.3],\"5\":[1.35,0.55,-0.1,-0.3],\"8\":[-0.18,-0.15,0.42,1.35]},\n  \"b\": {\"3\":0.6,\"5\":-1.25,\"8\":-2.55}\n}",
+  "usage": {
+   "in": 3325,
+   "out": 1023
+  },
+  "secs": 25.8
+ },
+ "11": {
+  "sha": "d12903d9f7ab",
+  "reply": "{\n  \"notes\": \"I shortened the bowl to match arms separated by two channel rows. Both arms must extend left of the wall, with little ink directly between their tips. This targets the open lower bowl of a 3 or 5. I increased its influence against 8 while keeping the other stencils fixed.\",\n  \"concepts\": [\n    {\n      \"name\": \"Left-stem bar\",\n      \"stencil\": [[0,0.30,0.65,1.55,1.65],[0.25,1.15,0,-1.05,-1.30],[0.45,1.20,-0.15,-1.10,-1.25],[0,0.20,0,-0.30,-0.25],[0,0,0,0,0]],\n      \"bias\": -2.70\n    },\n    {\n      \"name\": \"Left-open bowl\",\n      \"stencil\": [[0.45,1.30,1.05,0.50,0],[-1.05,-1.65,-0.85,1.00,0.40],[-1.05,-1.65,-0.60,1.10,0.25],[0.50,1.30,1.05,0.35,0],[0,0,0,0,0]],\n      \"bias\": -2.65\n    },\n    {\n      \"name\": \"Closed pocket\",\n      \"stencil\": [[0,0.45,1.15,0.80,0],[0.25,1.00,-0.65,0.85,0.25],[0.45,1.45,-1.90,1.10,0.40],[0.35,1.05,-0.80,0.90,0.15],[0,0.75,1.25,0.45,0]],\n      \"bias\": -5.15\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [[0.65,1.65,-1.05,0.85,1.05],[-0.25,0.85,0.35,0.70,0.10],[-1.55,-1.05,1.55,0.75,-0.65],[-0.25,0.85,0.40,0.65,0.05],[0.85,1.65,-1.15,0.80,1.00]],\n      \"bias\": -4.95\n    }\n  ],\n  \"U\": {\n    \"3\": [-0.35,0.78,-0.10,-0.30],\n    \"5\": [1.35,0.68,-0.10,-0.30],\n    \"8\": [-0.18,-0.32,0.42,1.35]\n  },\n  \"b\": {\"3\":0.60,\"5\":-1.25,\"8\":-2.70}\n}",
+  "usage": {
+   "in": 3402,
+   "out": 1110
+  },
+  "secs": 27.6
+ },
+ "12": {
+  "sha": "e494de46be35",
+  "reply": "{\n  \"notes\": \"The bowl now checks for a dark exterior just beyond its right wall, reducing responses to the left edge of an 8. A small fifth-row reward lets the lower arm curve downward. I kept the bar and pocket fixed and shifted some waist weight from the right branches to the left indentation.\",\n  \"concepts\": [\n    {\n      \"name\": \"Left-stem bar\",\n      \"stencil\": [[0,0.3,0.65,1.55,1.65],[0.25,1.15,0,-1.05,-1.3],[0.45,1.2,-0.15,-1.1,-1.25],[0,0.2,0,-0.3,-0.25],[0,0,0,0,0]],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Left-open bowl\",\n      \"stencil\": [[0.45,1.4,1.1,0.5,-0.2],[-1.05,-1.6,-0.75,1.25,-0.55],[-1.05,-1.55,-0.6,1.2,-0.5],[0.5,1.05,1.05,0.4,-0.25],[0.2,0.35,0.15,0,0]],\n      \"bias\": -2.55\n    },\n    {\n      \"name\": \"Closed pocket\",\n      \"stencil\": [[0,0.45,1.15,0.8,0],[0.25,1,-0.65,0.85,0.25],[0.45,1.45,-1.9,1.1,0.4],[0.35,1.05,-0.8,0.9,0.15],[0,0.75,1.25,0.45,0]],\n      \"bias\": -5.15\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [[0.8,1.75,-1,0.8,0.95],[-0.25,0.85,0.35,0.7,0.1],[-1.65,-1.3,1.55,0.75,-0.65],[-0.25,0.85,0.4,0.65,0.05],[0.95,1.75,-1.1,0.75,0.9]],\n      \"bias\": -4.95\n    }\n  ],\n  \"U\": {\n    \"3\": [-0.35,0.78,-0.1,-0.3],\n    \"5\": [1.35,0.68,-0.1,-0.3],\n    \"8\": [-0.18,-0.32,0.42,1.35]\n  },\n  \"b\": {\"3\":0.6,\"5\":-1.25,\"8\":-2.7}\n}",
+  "usage": {
+   "in": 3459,
+   "out": 1227
+  },
+  "secs": 27.9
+ }
+}

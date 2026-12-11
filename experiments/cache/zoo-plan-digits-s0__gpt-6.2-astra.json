@@ -1,0 +1,9 @@
+{
+ "sha": "4091f8ba5252",
+ "reply": "{\n  \"notes\": \"The 3s and 5s share a lower hook, so the more useful contrast is which end of a bar bends downward. A 3 can nearly close a lobe and resemble an 8; strokes that meet at a waist and then spread apart provide a second cue for 8.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right return\",\n      \"description\": \"A bright horizontal stroke bends down at its right end and curls back left beneath itself, leaving a dark gap open to the left.\",\n      \"present\": {\"3\": 1, \"5\": 0, \"8\": 0}\n    },\n    {\n      \"name\": \"Left stem under bar\",\n      \"description\": \"A bright bar has a descending stem at its left end, with dark pixels directly beneath the projecting right end.\",\n      \"present\": {\"3\": 0, \"5\": 1, \"8\": 0}\n    },\n    {\n      \"name\": \"Small closed eye\",\n      \"description\": \"Two bright flanks enclose a narrow dim core and join both above and below it.\",\n      \"present\": {\"3\": 0.5, \"5\": 0, \"8\": 1}\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"description\": \"Two bright flanks converge into a narrow bright junction and diverge beneath it, leaving dim notches on either side of the junction.\",\n      \"present\": {\"3\": 0, \"5\": 0, \"8\": 1}\n    }\n  ]\n}",
+ "usage": {
+  "in": 1510,
+  "out": 336
+ },
+ "secs": 12.0
+}

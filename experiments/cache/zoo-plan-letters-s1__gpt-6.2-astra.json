@@ -1,0 +1,9 @@
+{
+ "sha": "814b38b66017",
+ "reply": "{\n  \"notes\": \"Both b and d have ascenders, so look where the bowl branches from the stem: rightward in b, leftward in d. The a instead has a stroke continuing below the bowl on its right. A gap between two right-facing tips distinguishes c without requiring its entire curve to fit in one window.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right tail below bowl\",\n      \"description\": \"A curved floor of ink meets a short right wall that continues below the junction, leaving dark space under the floor to the tail's left.\",\n      \"present\": {\"a\": 1, \"b\": 0, \"c\": 0, \"d\": 0}\n    },\n    {\n      \"name\": \"Rightward bowl branch\",\n      \"description\": \"A narrow stroke descends diagonally left and forks, with one arm continuing down-left and the other curving right and down around a dim pocket.\",\n      \"present\": {\"a\": 0, \"b\": 1, \"c\": 0, \"d\": 0}\n    },\n    {\n      \"name\": \"Leftward bowl branch\",\n      \"description\": \"A narrow upright or slanted stroke rises above a junction where a rounded shoulder reaches left and the stem continues downward along the shoulder's right side.\",\n      \"present\": {\"a\": 0, \"b\": 0, \"c\": 0, \"d\": 1}\n    },\n    {\n      \"name\": \"Open mouth\",\n      \"description\": \"A descending upper tip stops short of a separate lower lip extending right, leaving a low-ink passage between the strokes that opens to the right.\",\n      \"present\": {\"a\": 0, \"b\": 0, \"c\": 0.5, \"d\": 0}\n    },\n    {\n      \"name\": \"Unbarred sweeping foot\",\n      \"description\": \"A descending curve bends into a nearly horizontal rightward run with clear space above its last few pixels and no upturn or descending stem at its tip.\",\n      \"present\": {\"a\": 0, \"b\": 0, \"c\": 1, \"d\": 0}\n    }\n  ]\n}",
+ "usage": {
+  "in": 1911,
+  "out": 465
+ },
+ "secs": 14.0
+}

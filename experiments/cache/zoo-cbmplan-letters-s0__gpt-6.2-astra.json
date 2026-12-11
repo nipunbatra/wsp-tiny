@@ -1,0 +1,110 @@
+{
+ "1": {
+  "sha": "4e03e3e45d3d",
+  "reply": "{\n  \"notes\":\"The stem detectors contrast an ascender with empty space on the bowl side, then look for ink branching into that space. The exit detector rewards a wall, approaching rim and diagonal continuation; the bend detector contrasts the foot with the gap above it.\",\n  \"concepts\":[\n    {\"name\":\"Right branch on stem\",\"stencil\":[[0,1.4,0.5,-1,-0.8],[-0.4,1.4,0.2,-1.2,-0.8],[-0.4,1,0.2,-0.6,-0.4],[-0.3,1,0.9,1.3,0.9],[0,1,0.1,0,0.4]],\"bias\":-2.4},\n    {\"name\":\"Left branch on stem\",\"stencil\":[[-0.7,-1,-0.8,0.6,1.4],[-0.7,-1.2,-0.8,1.1,1],[-0.4,-0.7,0,1.4,0.3],[0.6,1.2,1.1,1,0], [0.5,0.2,0.5,0.8,-0.3]],\"bias\":-2.4},\n    {\"name\":\"Down-right exit\",\"stencil\":[[-0.3,-0.4,0.8,0.8,-0.6],[-0.4,-0.5,1.3,0.5,-0.7],[1,1.2,1.4,0,-0.7],[0,-0.5,0.1,1.2,0.3],[-0.4,-0.6,-0.4,0.4,1]],\"bias\":-2.5},\n    {\"name\":\"Open lower bend\",\"stencil\":[[0,0.7,0,-0.4,-0.4],[0.6,0.8,-0.5,-1,-1],[1,0.4,-0.7,-1.4,-1.4],[1,0.6,-0.4,-0.6,-0.5],[0.3,1,1.2,1.3,1.4]],\"bias\":-2.2}\n  ],\n  \"U\":{\"a\":[-0.18,-0.22,1,0],\"b\":[1.1,0,-0.12,0],\"c\":[-0.12,-0.12,-0.1,1.05],\"d\":[0,1.12,0.12,-0.1]},\n  \"b\":{\"a\":0.25,\"b\":0,\"c\":0,\"d\":0}\n}",
+  "usage": {
+   "in": 2342,
+   "out": 632
+  },
+  "secs": 16.1
+ },
+ "2": {
+  "sha": "54b2cfcf959c",
+  "reply": "{\n  \"notes\": \"The stem detectors now penalize ink on the bowl side before the junction more strongly. The right-branch detector also puts more weight on stem continuation below the arm. I increased the influence of the exit relative to the left branch for a, and of the open foot relative to either branch for c.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right branch on stem\",\n      \"stencil\": [\n        [-0.15,1.6,0.4,-1.5,-1.2],\n        [-0.5,1.5,0.15,-1.6,-1.1],\n        [-0.5,1.0,0.15,-0.7,-0.5],\n        [-0.6,0.9,0.95,1.3,0.8],\n        [-0.2,1.5,0.1,-0.4,0.15]\n      ],\n      \"bias\": -2.5\n    },\n    {\n      \"name\": \"Left branch on stem\",\n      \"stencil\": [\n        [-1.1,-1.5,-1.1,0.7,1.7],\n        [-1.0,-1.5,-1.1,1.2,1.1],\n        [-0.6,-0.9,-0.05,1.4,0.25],\n        [0.55,1.2,1.1,0.95,-0.1],\n        [0.5,0.1,0.45,0.9,-0.4]\n      ],\n      \"bias\": -2.5\n    },\n    {\n      \"name\": \"Down-right exit\",\n      \"stencil\": [\n        [-0.3,-0.4,0.8,0.8,-0.6],\n        [-0.4,-0.5,1.3,0.5,-0.7],\n        [1.0,1.2,1.4,0.0,-0.7],\n        [0.0,-0.5,0.1,1.35,0.45],\n        [-0.4,-0.6,-0.4,0.35,0.9]\n      ],\n      \"bias\": -2.5\n    },\n    {\n      \"name\": \"Open lower bend\",\n      \"stencil\": [\n        [0.0,0.65,0.0,-0.25,-0.3],\n        [0.55,0.75,-0.35,-1.0,-1.0],\n        [0.95,0.45,-0.55,-1.4,-1.5],\n        [1.0,0.6,-0.25,-0.45,-0.4],\n        [0.3,1.0,1.25,1.4,1.55]\n      ],\n      \"bias\": -2.3\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.08,0.02,1.45,-0.22],\n    \"b\": [1.25,-0.08,-0.13,-0.2],\n    \"c\": [0.0,-0.09,-0.32,1.42],\n    \"d\": [-0.34,1.05,0.04,-0.22]\n  },\n  \"b\": {\"a\":0.05,\"b\":0.18,\"c\":-0.25,\"d\":0.1}\n}",
+  "usage": {
+   "in": 3375,
+   "out": 954
+  },
+  "secs": 21.0
+ },
+ "3": {
+  "sha": "0ffad80ea86d",
+  "reply": "{\n  \"notes\": \"I tightened the stem templates around the junctions. The right branch now rewards continuation on both sides of the bowl just below its rim. The open bend allows a slightly raised tip but demands more clearance immediately above the foot. The exit template puts less weight on a second tail pixel, which may be clipped.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right branch on stem\",\n      \"stencil\": [\n        [-0.45, 1.95, 0.35, -1.65, -1.25],\n        [-0.65, 1.65, 0.05, -1.65, -1.25],\n        [-0.65, 1.2, 0.05, -0.65, -0.5],\n        [-0.8, 0.85, 1.05, 1.25, 0.5],\n        [-0.3, 1.8, -0.55, 0.05, 0.95]\n      ],\n      \"bias\": -2.85\n    },\n    {\n      \"name\": \"Left branch on stem\",\n      \"stencil\": [\n        [-1.15, -1.5, -1.25, 0.8, 2.1],\n        [-1.05, -1.6, -1.15, 1.35, 1.25],\n        [-0.65, -0.95, 0.0, 1.5, 0.25],\n        [0.65, 1.25, 1.1, 0.85, -0.25],\n        [0.65, -0.1, 0.35, 1.0, -0.55]\n      ],\n      \"bias\": -2.85\n    },\n    {\n      \"name\": \"Down-right exit\",\n      \"stencil\": [\n        [-0.3, -0.4, 0.65, 1.05, -0.7],\n        [-0.45, -0.55, 1.45, 0.55, -0.8],\n        [1.05, 1.3, 1.35, 0.1, -0.75],\n        [0.0, -0.55, 0.1, 1.5, 0.65],\n        [-0.4, -0.65, -0.5, 0.2, 0.6]\n      ],\n      \"bias\": -2.55\n    },\n    {\n      \"name\": \"Open lower bend\",\n      \"stencil\": [\n        [-0.1, 0.65, 0.25, -0.3, -0.35],\n        [0.5, 0.8, -0.45, -1.1, -1.15],\n        [1.0, 0.45, -0.75, -1.65, -1.65],\n        [1.1, 0.45, -0.65, -0.5, 0.35],\n        [0.25, 1.05, 1.35, 1.55, 1.45]\n      ],\n      \"bias\": -2.45\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.09, -0.03, 1.45, -0.22],\n    \"b\": [1.28, -0.1, -0.16, -0.23],\n    \"c\": [-0.09, -0.1, -0.28, 1.45],\n    \"d\": [-0.3, 1.04, 0.03, -0.22]\n  },\n  \"b\": {\"a\": 0.07, \"b\": 0.22, \"c\": -0.15, \"d\": 0.08}\n}",
+  "usage": {
+   "in": 3405,
+   "out": 1082
+  },
+  "secs": 22.8
+ },
+ "4": {
+  "sha": "40d0a2b5931c",
+  "reply": "{\n  \"notes\": \"I moved the exit junction down one row so the detector can see more of the approaching wall without needing space below the tail. The right branch tolerates a wider stem but looks for a bowl edge below the arm. The open bend emphasizes a long foot with clearance above its tip.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right branch on stem\",\n      \"stencil\": [\n        [0.15,2.20,-0.15,-1.90,-1.45],\n        [0.05,1.75,-0.10,-1.75,-1.45],\n        [-0.15,1.25,0.15,-0.35,-0.45],\n        [-0.35,0.85,1.15,1.40,0.55],\n        [-0.10,1.55,-0.60,0.20,1.25]\n      ],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Left branch on stem\",\n      \"stencil\": [\n        [-1.50,-1.65,-1.25,1.05,2.15],\n        [-1.25,-1.65,-1.05,1.50,1.05],\n        [-0.75,-0.95,0.10,1.55,0.25],\n        [0.65,1.30,1.15,0.85,-0.30],\n        [0.80,-0.20,0.35,1.05,-0.55]\n      ],\n      \"bias\": -2.95\n    },\n    {\n      \"name\": \"Down-right exit\",\n      \"stencil\": [\n        [0.10,0.25,0.60,0.95,0.20],\n        [-0.15,-0.55,0.80,1.00,-0.80],\n        [-0.25,-0.45,1.60,0.45,-1.05],\n        [1.20,1.40,1.25,0.15,-1.10],\n        [-0.10,-0.80,-0.15,1.65,1.10]\n      ],\n      \"bias\": -3.45\n    },\n    {\n      \"name\": \"Open lower bend\",\n      \"stencil\": [\n        [-0.10,0.60,0.55,-0.25,-0.35],\n        [0.40,0.85,-0.40,-0.95,-1.15],\n        [0.95,0.50,-0.75,-1.55,-1.65],\n        [1.05,0.50,-0.45,-0.65,-0.65],\n        [0.25,1.05,1.45,1.65,1.85]\n      ],\n      \"bias\": -2.60\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.15,-0.12,1.40,-0.23],\n    \"b\": [1.29,-0.15,-0.18,-0.25],\n    \"c\": [-0.13,-0.12,-0.30,1.48],\n    \"d\": [-0.29,1.12,0.03,-0.24]\n  },\n  \"b\": {\"a\":0.05,\"b\":0.20,\"c\":-0.12,\"d\":0.10}\n}",
+  "usage": {
+   "in": 3473,
+   "out": 1079
+  },
+  "secs": 26.8
+ },
+ "5": {
+  "sha": "0a4c02d33c27",
+  "reply": "{\n  \"notes\": \"I strengthened continuation below the right branch and penalized ink directly beneath its arm to distinguish a bowl junction from a thick foot. The left branch now checks for clearance outside the lower stem. I also increased the open bend\u2019s reliance on a clear patch above the outer foot.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right branch on stem\",\n      \"stencil\": [\n        [-0.5, 2.2, 0.1, -1.9, -1.45],\n        [-0.5, 1.75, 0.05, -1.75, -1.45],\n        [-0.4, 1.2, 0.15, -0.35, -0.45],\n        [-0.35, 0.7, 1.25, 1.35, 0.5],\n        [-0.1, 2.15, -1.05, -0.1, 1.35]\n      ],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Left branch on stem\",\n      \"stencil\": [\n        [-1.5, -1.65, -1.25, 1.05, 2.15],\n        [-1.25, -1.65, -1.05, 1.5, 1.05],\n        [-0.75, -0.95, 0.1, 1.55, 0.15],\n        [0.65, 1.3, 1.15, 0.85, -0.55],\n        [0.8, -0.2, 0.55, 1.1, -1.1]\n      ],\n      \"bias\": -2.95\n    },\n    {\n      \"name\": \"Down-right exit\",\n      \"stencil\": [\n        [0.1, 0.25, 0.6, 0.95, 0.2],\n        [-0.15, -0.55, 0.8, 1, -0.8],\n        [-0.25, -0.45, 1.6, 0.45, -1.05],\n        [1.2, 1.4, 1.25, 0.15, -1.1],\n        [-0.1, -0.8, -0.15, 1.65, 1.1]\n      ],\n      \"bias\": -3.45\n    },\n    {\n      \"name\": \"Open lower bend\",\n      \"stencil\": [\n        [-0.1, 0.6, 0.55, -0.25, -0.35],\n        [0.4, 0.85, -0.4, -1.05, -1.3],\n        [0.95, 0.5, -0.75, -1.7, -1.85],\n        [1.1, 0.55, -0.45, -0.95, -0.7],\n        [0.25, 1.05, 1.5, 1.75, 1.95]\n      ],\n      \"bias\": -2.6\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.15, -0.12, 1.4, -0.23],\n    \"b\": [1.29, -0.15, -0.18, -0.29],\n    \"c\": [-0.13, -0.12, -0.3, 1.5],\n    \"d\": [-0.29, 1.15, 0.03, -0.24]\n  },\n  \"b\": {\"a\": 0.05, \"b\": 0.2, \"c\": -0.08, \"d\": 0.1}\n}",
+  "usage": {
+   "in": 3536,
+   "out": 1205
+  },
+  "secs": 27.1
+ },
+ "6": {
+  "sha": "624c2364d68e",
+  "reply": "{\n  \"notes\": \"I shifted weight from the pixel below the right arm to the isolated stem above it. The exit also looks for ink curving left from the top of the wall, to distinguish a bowl from a bare ascender. The open bend allows its outer tip to rise one row.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right branch on stem\",\n      \"stencil\": [\n        [-1.15, 2.45, 0.35, -2.1, -1.7],\n        [-0.85, 2.05, 0.1, -1.85, -1.65],\n        [-0.55, 1.4, 0.15, -0.6, -0.45],\n        [-0.4, 0.75, 1.55, 1.55, 0.55],\n        [-0.15, 1.65, -0.5, 0.1, 0.85]\n      ],\n      \"bias\": -3.3\n    },\n    {\n      \"name\": \"Left branch on stem\",\n      \"stencil\": [\n        [-1.6, -1.85, -1.15, 1.15, 2.35],\n        [-1.45, -1.75, -1.05, 1.6, 1.15],\n        [-0.85, -1.0, 0.05, 1.7, 0.1],\n        [0.8, 1.45, 1.25, 0.9, -0.45],\n        [0.65, -0.25, 0.65, 1.05, -0.85]\n      ],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Down-right exit\",\n      \"stencil\": [\n        [0.4, 0.95, 1.1, 1.0, 0.1],\n        [-0.05, -0.65, 0.65, 1.05, -0.85],\n        [-0.2, -0.55, 1.65, 0.5, -1.1],\n        [1.35, 1.5, 1.25, 0.1, -1.15],\n        [-0.15, -0.9, -0.15, 1.75, 1.1]\n      ],\n      \"bias\": -3.95\n    },\n    {\n      \"name\": \"Open lower bend\",\n      \"stencil\": [\n        [-0.2, 0.6, 0.65, -0.35, -0.5],\n        [0.3, 0.95, -0.45, -1.2, -1.45],\n        [0.95, 0.55, -0.85, -1.8, -1.95],\n        [1.15, 0.55, -0.6, -0.65, 0.25],\n        [0.15, 1.0, 1.65, 1.8, 1.85]\n      ],\n      \"bias\": -2.9\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.22, -0.18, 1.4, -0.22],\n    \"b\": [1.31, -0.15, -0.2, -0.28],\n    \"c\": [-0.15, -0.14, -0.28, 1.53],\n    \"d\": [-0.26, 1.2, 0.02, -0.25]\n  },\n  \"b\": {\"a\": 0.06, \"b\": 0.2, \"c\": -0.03, \"d\": 0.12}\n}",
+  "usage": {
+   "in": 3590,
+   "out": 1216
+  },
+  "secs": 28.3
+ },
+ "7": {
+  "sha": "120683fd0550",
+  "reply": "{\n  \"notes\": \"I broadened the right-branch stem and shifted its junction up one row to test for continuation beneath the arm. The exit stencil gives more weight to the approaching lower rim and the first tail pixel. The open bend emphasizes the contrast between the outer foot and the space immediately above it.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right branch on stem\",\n      \"stencil\": [\n        [0.5, 2.3, -0.65, -2.2, -1.7],\n        [0.5, 2.1, -0.55, -1.85, -1.4],\n        [0.25, 1.4, 1.3, 1.35, 0.55],\n        [0.2, 1.65, -0.55, 0.2, 1.3],\n        [0.1, 1.55, -0.4, 0.3, 0.8]\n      ],\n      \"bias\": -3.65\n    },\n    {\n      \"name\": \"Left branch on stem\",\n      \"stencil\": [\n        [-1.65, -2.05, -1.1, 1.3, 2.15],\n        [-1.55, -1.85, -0.9, 1.75, 1.05],\n        [-1.0, -0.85, 0.25, 1.75, 0.05],\n        [0.8, 1.45, 1.4, 0.9, -0.55],\n        [0.65, -0.35, 0.75, 1.1, -0.9]\n      ],\n      \"bias\": -3.25\n    },\n    {\n      \"name\": \"Down-right exit\",\n      \"stencil\": [\n        [0.35, 0.65, 0.95, 1.15, 0.2],\n        [0.05, -0.85, 0.55, 1.3, -0.9],\n        [-0.1, -0.6, 1.65, 0.65, -1.3],\n        [1.6, 1.65, 1.35, 0.1, -1.3],\n        [-0.25, -1.0, -0.15, 2.05, 0.95]\n      ],\n      \"bias\": -3.8\n    },\n    {\n      \"name\": \"Open lower bend\",\n      \"stencil\": [\n        [-0.15, 0.55, 0.55, -0.3, -0.5],\n        [0.25, 0.95, -0.5, -1.1, -1.3],\n        [0.9, 0.65, -0.9, -1.65, -1.95],\n        [1.1, 0.55, -0.7, -1.2, -1.1],\n        [0.3, 1.1, 1.65, 1.85, 2.1]\n      ],\n      \"bias\": -2.95\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.2, -0.19, 1.38, -0.22],\n    \"b\": [1.22, -0.18, -0.24, -0.25],\n    \"c\": [-0.16, -0.14, -0.28, 1.46],\n    \"d\": [-0.25, 1.22, -0.03, -0.25]\n  },\n  \"b\": {\"a\": 0.25, \"b\": 0.16, \"c\": 0.04, \"d\": 0.12}\n}",
+  "usage": {
+   "in": 3659,
+   "out": 1046
+  },
+  "secs": 22.5
+ },
+ "8": {
+  "sha": "253593ec7f3c",
+  "reply": "{\n  \"notes\": \"I moved the right arm down to test for three rows of isolated ascender and added an outside-edge check to both stem detectors. The exit emphasizes diagonal continuation beyond the rim. The open bend allows a raised tip while checking for clearance farther inside the curve.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right branch on stem\",\n      \"stencil\": [\n        [-0.55, 1.95, 0.45, -2.35, -1.85],\n        [-0.50, 1.95, 0.20, -2.10, -1.75],\n        [-0.25, 1.60, -0.15, -0.95, -0.55],\n        [0.15, 1.40, 1.40, 1.65, 0.65],\n        [0.35, 1.75, -0.40, 0.30, 1.15]\n      ],\n      \"bias\": -3.35\n    },\n    {\n      \"name\": \"Left branch on stem\",\n      \"stencil\": [\n        [-1.70, -2.05, -1.25, 1.40, 1.95],\n        [-1.60, -1.95, -0.85, 2.00, 0.65],\n        [-0.95, -0.80, 0.40, 1.90, -0.65],\n        [0.85, 1.50, 1.50, 1.00, -1.05],\n        [0.70, -0.40, 0.85, 1.05, -1.25]\n      ],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Down-right exit\",\n      \"stencil\": [\n        [0.20, 0.65, 1.05, 1.15, 0.05],\n        [-0.10, -0.85, 0.60, 1.45, -0.95],\n        [-0.10, -0.60, 1.60, 0.65, -1.45],\n        [1.55, 1.60, 1.35, 0.10, -1.50],\n        [-0.45, -1.25, -0.30, 2.15, 1.25]\n      ],\n      \"bias\": -3.65\n    },\n    {\n      \"name\": \"Open lower bend\",\n      \"stencil\": [\n        [0.05, 0.55, 0.50, -0.35, -0.55],\n        [0.45, 0.85, -0.65, -1.15, -1.35],\n        [1.05, 0.60, -1.20, -1.85, -2.00],\n        [1.15, 0.55, -0.85, -0.65, 0.45],\n        [0.20, 1.15, 1.70, 1.85, 1.85]\n      ],\n      \"bias\": -3.10\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.22, -0.18, 1.36, -0.25],\n    \"b\": [1.28, -0.20, -0.25, -0.27],\n    \"c\": [-0.20, -0.16, -0.26, 1.46],\n    \"d\": [-0.27, 1.30, -0.02, -0.27]\n  },\n  \"b\": {\"a\": 0.25, \"b\": 0.16, \"c\": 0.04, \"d\": 0.12}\n}",
+  "usage": {
+   "in": 3717,
+   "out": 1230
+  },
+  "secs": 28.9
+ },
+ "9": {
+  "sha": "52ad3cff1155",
+  "reply": "{\n  \"notes\": \"I moved the right arm up one row and now test for two separated strokes below it, rather than rewarding a solid band that could be a foot. The open bend gives more weight to the outer half of the foot. The left branch emphasizes the isolated upper stem over the bowl rim.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right branch on stem\",\n      \"stencil\": [\n        [-0.65, 2.15, 0.45, -2.4, -1.9],\n        [-0.55, 1.9, 0.05, -1.95, -1.5],\n        [-0.25, 1.35, 1.1, 1.45, 0.45],\n        [0.15, 1.6, -0.9, 0.15, 1.4],\n        [0.35, 1.65, -0.95, 0.4, 1.05]\n      ],\n      \"bias\": -3.65\n    },\n    {\n      \"name\": \"Left branch on stem\",\n      \"stencil\": [\n        [-1.85, -2.2, -1.5, 1.5, 2.15],\n        [-1.7, -2.05, -0.95, 2.2, 0.75],\n        [-1.05, -0.85, 0.25, 2.0, -0.65],\n        [0.8, 1.45, 1.35, 0.95, -1.05],\n        [0.65, -0.5, 0.85, 1.1, -1.25]\n      ],\n      \"bias\": -3.35\n    },\n    {\n      \"name\": \"Down-right exit\",\n      \"stencil\": [\n        [0.2, 0.65, 1.05, 1.15, 0.05],\n        [-0.1, -0.85, 0.6, 1.45, -0.95],\n        [-0.1, -0.6, 1.6, 0.65, -1.45],\n        [1.55, 1.6, 1.35, 0.1, -1.5],\n        [-0.45, -1.25, -0.3, 2.15, 1.25]\n      ],\n      \"bias\": -3.65\n    },\n    {\n      \"name\": \"Open lower bend\",\n      \"stencil\": [\n        [0.05, 0.55, 0.45, -0.25, -0.4],\n        [0.4, 0.8, -0.6, -1.0, -1.25],\n        [0.95, 0.65, -1.1, -1.95, -2.15],\n        [1.1, 0.6, -0.75, -0.65, 0.5],\n        [0.15, 1.05, 1.65, 2.15, 2.2]\n      ],\n      \"bias\": -3.05\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.2, -0.18, 1.36, -0.25],\n    \"b\": [1.28, -0.2, -0.25, -0.27],\n    \"c\": [-0.18, -0.14, -0.26, 1.54],\n    \"d\": [-0.27, 1.3, -0.02, -0.27]\n  },\n  \"b\": {\"a\": 0.25, \"b\": 0.2, \"c\": 0.12, \"d\": 0.12}\n}",
+  "usage": {
+   "in": 3791,
+   "out": 994
+  },
+  "secs": 20.4
+ },
+ "10": {
+  "sha": "8937906361d2",
+  "reply": "{\n  \"notes\": \"I lengthened the isolated portion of both stem templates and softened the bowl-edge requirements so a faint or narrow bowl can still register. The exit now contrasts the tail with the space below the incoming rim. The open bend tests for clearance across the foot rather than mainly at its tip.\",\n  \"concepts\": [\n    {\"name\":\"Right branch on stem\",\"stencil\":[[-0.9,2.5,0.8,-2.3,-1.5],[-0.9,2.2,0.55,-2,-1.5],[-0.75,1.8,0.25,-0.75,-0.5],[-0.4,1.35,1.3,1.75,0.65],[-0.1,1.85,0,-0.35,1.1]],\"bias\":-3.55},\n    {\"name\":\"Left branch on stem\",\"stencil\":[[-1.8,-2,-1.3,1.3,2.2],[-1.55,-2,-1.15,2.15,0.9],[-1.35,-1.55,-0.5,2.05,-0.25],[0.35,1.2,1.55,1.3,-0.9],[1.2,0.25,0.95,1,-1.1]],\"bias\":-3.55},\n    {\"name\":\"Down-right exit\",\"stencil\":[[0.35,0.7,1.1,1.15,0],[-0.1,-0.85,0.65,1.5,-1],[-0.15,-0.45,1.45,0.8,-1.4],[1.65,1.7,1.35,0.3,-1.45],[-0.8,-1.6,-0.45,2,1.15]],\"bias\":-3.65},\n    {\"name\":\"Open lower bend\",\"stencil\":[[0,0.6,0.7,-0.2,-0.3],[0.45,0.8,-0.7,-1,-1],[1,0.55,-1.45,-1.8,-1.65],[1.2,0.55,-0.95,-1,0.15],[0.35,1.2,1.8,2.05,2.1]],\"bias\":-3.05}\n  ],\n  \"U\":{\"a\":[-0.22,-0.24,1.4,-0.22],\"b\":[1.4,-0.22,-0.34,-0.24],\"c\":[-0.23,-0.19,-0.27,1.53],\"d\":[-0.27,1.4,0,-0.28]},\n  \"b\":{\"a\":0.22,\"b\":0.7,\"c\":0.12,\"d\":0.2}\n}",
+  "usage": {
+   "in": 3846,
+   "out": 1016
+  },
+  "secs": 26.1
+ },
+ "11": {
+  "sha": "440776d1cf15",
+  "reply": "{\n  \"notes\": \"I moved the right arm up so two rows can test for bowl continuation rather than a foot. The exit gives more weight to the rim entering from the left, while the open bend emphasizes contrast at the far end of the foot. I reduced the default preference for b.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right branch on stem\",\n      \"stencil\": [\n        [-1.3, 2.5, 0.9, -2.4, -1.9],\n        [-1.15, 2.2, 0.45, -1.85, -1.25],\n        [-0.75, 1.5, 1.25, 1.45, 0.35],\n        [-0.55, 1.5, -0.35, 0.2, 1.45],\n        [-0.2, 1.6, -0.55, -0.2, 1.3]\n      ],\n      \"bias\": -3.75\n    },\n    {\n      \"name\": \"Left branch on stem\",\n      \"stencil\": [\n        [-1.65, -1.9, -0.9, 1.2, 2.35],\n        [-1.55, -1.9, -0.95, 1.95, 1.15],\n        [-1.1, -1.3, -0.25, 2.05, 0.1],\n        [0.55, 1.4, 1.6, 1.35, -0.65],\n        [1.15, 0.05, 0.8, 1.15, -0.85]\n      ],\n      \"bias\": -3.65\n    },\n    {\n      \"name\": \"Down-right exit\",\n      \"stencil\": [\n        [0.35, 0.55, 0.85, 1.25, 0.2],\n        [-0.1, -0.85, 0.7, 1.45, -0.9],\n        [0.0, -0.65, 1.55, 0.85, -1.45],\n        [2.0, 1.95, 1.45, 0.35, -1.25],\n        [-0.75, -1.35, -0.55, 1.9, 1.35]\n      ],\n      \"bias\": -3.85\n    },\n    {\n      \"name\": \"Open lower bend\",\n      \"stencil\": [\n        [0.1, 0.55, 0.55, -0.2, -0.15],\n        [0.55, 0.7, -0.45, -1.15, -1.35],\n        [0.95, 0.45, -1.0, -1.95, -2.05],\n        [1.05, 0.55, -0.55, -0.95, 0.4],\n        [0.45, 1.2, 1.85, 2.25, 2.45]\n      ],\n      \"bias\": -3.25\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.2, -0.29, 1.4, -0.22],\n    \"b\": [1.42, -0.18, -0.3, -0.28],\n    \"c\": [-0.19, -0.19, -0.3, 1.5],\n    \"d\": [-0.32, 1.42, -0.04, -0.26]\n  },\n  \"b\": {\"a\": 0.32, \"b\": 0.44, \"c\": 0.14, \"d\": 0.24}\n}",
+  "usage": {
+   "in": 3909,
+   "out": 1039
+  },
+  "secs": 21.0
+ },
+ "12": {
+  "sha": "706893c0af80",
+  "reply": "{\n  \"notes\": \"The right branch tolerates ink beside a broad stem. The left branch checks for empty space beyond the junction to distinguish a stem from the sloping side of a c. The exit favors a curved upper rim, while the open bend requires a descending stroke as well as a foot.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right branch on stem\",\n      \"stencil\": [\n        [-0.45, 2.45, 0.65, -2.45, -1.85],\n        [-0.35, 2.20, 0.45, -1.90, -1.35],\n        [-0.25, 1.55, 1.35, 1.55, 0.55],\n        [-0.20, 1.60, -0.25, 0.35, 1.30],\n        [-0.15, 1.55, -0.55, -0.25, 1.15]\n      ],\n      \"bias\": -3.80\n    },\n    {\n      \"name\": \"Left branch on stem\",\n      \"stencil\": [\n        [-1.60, -1.90, -0.85, 1.30, 2.20],\n        [-1.50, -1.90, -0.90, 2.05, 0.95],\n        [-1.05, -1.30, -0.20, 2.10, -0.20],\n        [0.70, 1.50, 1.55, 1.35, -1.05],\n        [1.25, 0.10, 0.85, 1.10, -1.45]\n      ],\n      \"bias\": -3.65\n    },\n    {\n      \"name\": \"Down-right exit\",\n      \"stencil\": [\n        [0.65, 0.85, 1.05, 1.10, 0.10],\n        [-0.10, -0.90, 0.65, 1.45, -1.05],\n        [0.00, -0.75, 1.55, 0.85, -1.40],\n        [1.90, 1.90, 1.45, 0.40, -1.20],\n        [-0.85, -1.35, -0.50, 1.95, 1.30]\n      ],\n      \"bias\": -3.95\n    },\n    {\n      \"name\": \"Open lower bend\",\n      \"stencil\": [\n        [0.20, 0.85, 0.60, -0.15, -0.20],\n        [0.75, 0.90, -0.45, -1.20, -1.35],\n        [1.15, 0.60, -1.05, -1.95, -2.10],\n        [1.15, 0.65, -0.50, -0.85, 0.55],\n        [0.40, 1.15, 1.70, 2.05, 2.20]\n      ],\n      \"bias\": -3.60\n    }\n  ],\n  \"U\": {\n    \"a\": [-0.22, -0.24, 1.42, -0.25],\n    \"b\": [1.42, -0.16, -0.32, -0.28],\n    \"c\": [-0.23, -0.08, -0.29, 1.50],\n    \"d\": [-0.34, 1.40, -0.03, -0.39]\n  },\n  \"b\": {\"a\": 0.32, \"b\": 0.82, \"c\": 0.20, \"d\": 0.28}\n}",
+  "usage": {
+   "in": 3979,
+   "out": 1105
+  },
+  "secs": 25.2
+ }
+}

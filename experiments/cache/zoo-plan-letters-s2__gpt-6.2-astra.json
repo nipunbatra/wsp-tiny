@@ -1,0 +1,9 @@
+{
+ "sha": "93ff5ccb9679",
+ "reply": "{\n  \"notes\": \"The most useful b/d distinction is which side of a rising stem carries the bowl shoulder; the stem itself can slant the same way in both. For a versus c, both can have a long foot, but a has a descending stroke joining that foot, while c leaves a gap above it.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right-branching shoulder\",\n      \"description\": \"A near-vertical or slanted stroke continues above a junction where a second stroke branches right and bends downward around a pocket of background.\",\n      \"present\": {\"a\": 0, \"b\": 1, \"c\": 0, \"d\": 0}\n    },\n    {\n      \"name\": \"Left-branching shoulder\",\n      \"description\": \"A near-vertical or slanted stroke continues above a junction where a second stroke branches left and bends downward around a pocket of background.\",\n      \"present\": {\"a\": 0, \"b\": 0, \"c\": 0, \"d\": 1}\n    },\n    {\n      \"name\": \"Bowl-to-tail junction\",\n      \"description\": \"A descending stroke meets a bowl-closing stroke from the left and sends a free stroke several pixels to the right, level or sloping slightly down.\",\n      \"present\": {\"a\": 1, \"b\": 0, \"c\": 0, \"d\": 0}\n    },\n    {\n      \"name\": \"Open curved bay\",\n      \"description\": \"An upper arc bends down at the left and sweeps back right into a foot, with a light channel leading rightward between the arc and foot.\",\n      \"present\": {\"a\": 0, \"b\": 0, \"c\": 1, \"d\": 0}\n    }\n  ]\n}",
+ "usage": {
+  "in": 1911,
+  "out": 385
+ },
+ "secs": 12.4
+}

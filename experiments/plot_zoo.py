@@ -14,7 +14,8 @@ lin = json.loads((ROOT / "zoo_linear.json").read_text())  # from the cached line
 GD, AG, INK, INK3, GRID = "#c7851a", "#0e8a6e", "#18202b", "#7b8696", "#e3e9f0"
 
 FAM = [("linear", "Linear weights\n(usual way: gradient descent)"), ("proto", "Kernel machine, SVM-like\n(usual way: SVM solver)"),
-       ("cbm", "Concept network\n(usual way: gradient descent)")]
+       ("cbm", "Concept network\n(usual way: gradient descent)"),
+       ("cbm_plan", "Concept network + planner"), ("cbm_plancheck", "Concept network + planner\n+ concept check")]
 
 
 def pairs(fam, task, metric):
@@ -32,7 +33,7 @@ def pairs(fam, task, metric):
 
 
 plt.rcParams.update({"font.family": "sans-serif", "font.size": 10.5, "axes.edgecolor": "#b9c4d1"})
-fig, axes = plt.subplots(2, 2, figsize=(11.5, 6.4), sharex=True)
+fig, axes = plt.subplots(2, 2, figsize=(11.5, 9.6), sharex=True)
 for ci, (metric, mt) in enumerate((("test", "Test images as they are"), ("shift", "Test images moved one pixel"))):
     for ri, (task, tt) in enumerate((("digits", "Digits 3, 5, 8"), ("letters", "Letters a, b, c, d"))):
         ax = axes[ri, ci]
@@ -46,9 +47,9 @@ for ci, (metric, mt) in enumerate((("test", "Test images as they are"), ("shift"
                 ax.scatter([a], [y], s=46, color=AG, zorder=4)
             if not ps:
                 ax.text(0.505, fi, "not measured", va="center", color=INK3, fontsize=9)
-        ax.set_yticks(range(3))
+        ax.set_yticks(range(len(FAM)))
         ax.set_yticklabels([l for _, l in FAM] if ci == 0 else [], fontsize=9.5, color=INK)
-        ax.set_ylim(2.55, -0.55)
+        ax.set_ylim(len(FAM) - 0.45, -0.55)
         ax.set_xlim(0.35, 1.0)
         ax.grid(axis="x", color=GRID)
         ax.set_axisbelow(True)

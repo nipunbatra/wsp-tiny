@@ -53,6 +53,8 @@ def main():
     ap.add_argument("--baselines", action="store_true")
     ap.add_argument("--merge", action="store_true")
     ap.add_argument("--model", default="gpt-6.2-astra")
+    ap.add_argument("--variant", choices=["plan", "plancheck"], help="concept network with a separate planner call (and a concept check)")
+    ap.add_argument("--plan-only", action="store_true", help="just make (and print) the concept plan")
     a = ap.parse_args()
     if a.merge:
         rows = [json.loads(f.read_text()) for f in sorted(OUT.glob("*.json"))]
@@ -63,6 +65,31 @@ def main():
         (ROOT.parent / "docs" / "data" / "zoo.json").write_text(json.dumps(rows, separators=(",", ":")))
         return
     sp = setup(a.task, a.seed)
+    if a.variant or a.plan_only:
+        import zoo_plan as ZP
+        from openai import OpenAI
+        client = OpenAI()
+        plan, pnotes, pusage = ZP.make_plan(f"zoo-plan-{a.task}-s{a.seed}", sp, a.model, CACHE, client)
+        print(ZP.plan_text(plan))
+        if a.plan_only:
+            return
+        prev = OUT / f"cbm-{a.task}-s{a.seed}.json"
+        base = json.loads(prev.read_text())["baselines"] if prev.exists() else baselines(sp)
+        name = f"zoo-cbm{a.variant}-{a.task}-s{a.seed}"
+        calls, tok = ZP.run_builder(name, sp, plan, a.variant == "plancheck", a.model, 12, CACHE, client, print)
+        tok = {k: tok[k] + pusage[k] for k in tok}
+        best = max(calls, key=lambda c: c["val_acc"])
+        out = {"kind": f"cbm_{a.variant}", "task": a.task, "seed": a.seed, "classes": [str(c) for c in L.NEW], "tokens": tok,
+               "plan": plan, "plan_notes": pnotes,
+               "train_X": np.rint(sp.train[0] * 16).astype(int).tolist(), "train_y": sp.train[1].tolist(),
+               "agent": {"first": score(calls[0]["net"].predict, sp), "final": score(best["net"].predict, sp), "submitted": best["call"],
+                         "net": best["net"].to_json(), "first_net": calls[0]["net"].to_json(),
+                         "calls": [{"call": c["call"], "val": c["val_acc"], "notes": c["notes"], **score(c["net"].predict, sp)} for c in calls]},
+               "baselines": base}
+        OUT.mkdir(exist_ok=True)
+        (OUT / f"cbm_{a.variant}-{a.task}-s{a.seed}.json").write_text(json.dumps(out, indent=1))
+        print("DONE", out["kind"], a.task, a.seed, out["agent"]["final"], "first", out["agent"]["first"])
+        return
     base = baselines(sp)
     if a.baselines:
         print(a.task, a.seed, {k: v for k, v in base.items()})

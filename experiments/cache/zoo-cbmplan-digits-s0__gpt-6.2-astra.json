@@ -1,0 +1,110 @@
+{
+ "1": {
+  "sha": "2bfd1d3fe78a",
+  "reply": "{\n  \"notes\": \"Used opposing bright-stroke and dark-gap weights to distinguish the two bend directions. The eye emphasizes a compact enclosed core; the waist allows a slightly left-slanting junction. Both loop cues contribute to 8, while an eye alone is compatible with 3.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right return\",\n      \"stencil\": [\n        [0.7, 0.9, 0.8, 0.6, 0.1],\n        [-0.3, -0.5, 0, 1, 0.4],\n        [-1, -1.1, -0.3, 1, 0.1],\n        [-0.6, -0.4, 0.8, 0.5, -0.3],\n        [0, 0.4, 0.8, 0, -0.3]\n      ],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Left stem under bar\",\n      \"stencil\": [\n        [0.4, 0.8, 1, 1.1, 1],\n        [0.7, 0.8, 0, -0.3, -0.4],\n        [0.8, 1, -0.6, -1.2, -1.1],\n        [0.3, 0.6, 0, -0.7, -0.7],\n        [0, 0, 0.2, 0, 0]\n      ],\n      \"bias\": -2.8\n    },\n    {\n      \"name\": \"Small closed eye\",\n      \"stencil\": [\n        [-0.3, 0.4, 1.1, 0.4, -0.3],\n        [-0.4, 1.1, -1.2, 1.1, -0.4],\n        [-0.4, 1.1, -1.2, 1.1, -0.4],\n        [-0.3, 0.5, 1.1, 0.4, -0.3],\n        [0, 0, 0, 0, 0]\n      ],\n      \"bias\": -3.2\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [\n        [-0.2, 0.8, -0.6, 1, 0],\n        [-0.5, 0.5, 0.6, 0.4, -0.5],\n        [-1, 0.2, 1.2, -0.3, -1],\n        [-0.4, 0.8, 0.6, 0.4, -0.5],\n        [0.4, 0.8, -0.9, 1, 0.1]\n      ],\n      \"bias\": -3.1\n    }\n  ],\n  \"U\": {\n    \"3\": [1, -0.2, 0.18, -0.15],\n    \"5\": [-0.2, 1.12, -0.15, -0.12],\n    \"8\": [-0.12, -0.18, 0.76, 0.85]\n  },\n  \"b\": {\n    \"3\": 0.2,\n    \"5\": 0,\n    \"8\": 0\n  }\n}",
+  "usage": {
+   "in": 1909,
+   "out": 825
+  },
+  "secs": 16.6
+ },
+ "2": {
+  "sha": "9dfe368db935",
+  "reply": "{\"notes\":\"Widened the right return to emphasize the open side of either lobe. Weighted the projecting tip and its dark underside more strongly for 5. The waist now tests separated branches above and below a slightly slanted junction; 3 gets a larger baseline when closure evidence is weak.\",\"concepts\":[{\"name\":\"Right return\",\"stencil\":[[0.85,0.95,0.85,0.5,0],[-0.35,-0.45,0.15,1,0.45],[-1.15,-1.3,-0.55,1.05,0.5],[-0.75,-0.55,0.4,0.8,0],[0.25,0.75,0.95,0.2,-0.3]],\"bias\":-2.9},{\"name\":\"Left stem under bar\",\"stencil\":[[0.25,0.75,0.95,1.2,1.3],[0.7,0.95,0.05,-0.2,-0.45],[0.7,1.1,-0.35,-1.3,-1.4],[0.35,0.75,0,-0.8,-0.85],[0,0.15,0.2,0,0]],\"bias\":-3},{\"name\":\"Small closed eye\",\"stencil\":[[-0.3,0.4,1.1,0.4,-0.3],[-0.4,1.1,-1.2,1.1,-0.4],[-0.4,1.1,-1.2,1.1,-0.4],[-0.3,0.5,1.1,0.4,-0.3],[0,0,0,0,0]],\"bias\":-3.2},{\"name\":\"Pinched waist\",\"stencil\":[[-0.3,0.95,-0.85,1.1,0.2],[-0.7,0.55,0.6,0.6,-0.35],[-1.25,-0.1,1.4,0.1,-1.25],[-0.4,0.9,0.65,0.3,-0.65],[0.75,0.8,-1.05,1.1,0]],\"bias\":-3.15}],\"U\":{\"3\":[1,-0.2,0.23,-0.2],\"5\":[-0.2,1.14,-0.15,-0.12],\"8\":[-0.18,-0.18,0.76,0.91]},\"b\":{\"3\":0.85,\"5\":0.1,\"8\":0.05}}",
+  "usage": {
+   "in": 2818,
+   "out": 958
+  },
+  "secs": 24.3
+ },
+ "3": {
+  "sha": "e2d1710372ce",
+  "reply": "{\n  \"notes\": \"Shortened the return so it can detect a shallow upper lobe. The stem detector emphasizes contrast beneath the bar tip rather than requiring a long vertical stem. The eye allows slanted closure, and the waist tests for offset upper and lower branches. Reduced the baseline advantage for 3.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right return\",\n      \"stencil\": [[0.45,0.95,1,0.75,0.1],[-0.35,-0.25,0.05,1.15,0.4],[-1.35,-1.55,-0.15,1.2,0.1],[-0.85,-0.25,1.05,0.55,-0.35],[0,0.4,0.65,-0.1,-0.2]],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Left stem under bar\",\n      \"stencil\": [[0.25,0.8,1,1.2,1.15],[0.8,1,0.05,-0.55,-0.85],[0.85,1.15,-0.35,-1.4,-1.45],[0.15,0.65,0.25,-0.45,-0.55],[-0.15,0.1,0.3,0,0]],\n      \"bias\": -2.9\n    },\n    {\n      \"name\": \"Small closed eye\",\n      \"stencil\": [[-0.2,0.35,1.25,0.7,-0.15],[-0.35,1.15,-1.15,1.05,0.1],[-0.15,1.1,-1.1,1.05,-0.3],[-0.15,0.7,1.3,0.35,-0.35],[0,0,0,0,0]],\n      \"bias\": -2.95\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [[-0.45,1,-0.85,0.8,0.65],[-0.75,0.6,0.45,0.95,-0.15],[-1.15,0.05,1.5,0.05,-1.2],[-0.2,0.95,0.55,0.55,-0.8],[0.8,0.65,-1,1.1,-0.15]],\n      \"bias\": -3.05\n    }\n  ],\n  \"U\": {\"3\":[1,-0.22,0.14,-0.24],\"5\":[-0.18,1.15,-0.18,-0.12],\"8\":[-0.17,-0.19,0.82,0.86]},\n  \"b\": {\"3\":0.3,\"5\":0.05,\"8\":0.05}\n}",
+  "usage": {
+   "in": 2873,
+   "out": 887
+  },
+  "secs": 24.4
+ },
+ "4": {
+  "sha": "96a97ed5945e",
+  "reply": "{\n  \"notes\": \"Shifted the 8 readout toward the waist: an eye can occur in a 3, but separated branches below a pinch are stronger evidence for 8. Increased branch-to-gap contrast in the waist and emphasized the dark opening in the right return. Kept the left-stem detector unchanged.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right return\",\n      \"stencil\": [\n        [0.65, 1.05, 1.00, 0.75, 0.10],\n        [-0.45, -0.35, 0.05, 1.15, 0.40],\n        [-1.50, -1.75, -0.25, 1.20, 0.10],\n        [-1.00, -0.30, 1.05, 0.55, -0.35],\n        [0.00, 0.45, 0.65, -0.10, -0.20]\n      ],\n      \"bias\": -2.70\n    },\n    {\n      \"name\": \"Left stem under bar\",\n      \"stencil\": [\n        [0.25, 0.80, 1.00, 1.20, 1.15],\n        [0.80, 1.00, 0.05, -0.55, -0.85],\n        [0.85, 1.15, -0.35, -1.40, -1.45],\n        [0.15, 0.65, 0.25, -0.45, -0.55],\n        [-0.15, 0.10, 0.30, 0.00, 0.00]\n      ],\n      \"bias\": -2.90\n    },\n    {\n      \"name\": \"Small closed eye\",\n      \"stencil\": [\n        [-0.20, 0.35, 1.25, 0.70, -0.15],\n        [-0.35, 1.15, -1.15, 1.05, 0.10],\n        [-0.15, 1.10, -1.10, 1.05, -0.30],\n        [-0.15, 0.70, 1.30, 0.35, -0.35],\n        [0, 0, 0, 0, 0]\n      ],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [\n        [-0.50, 1.15, -1.15, 0.95, 0.65],\n        [-0.75, 0.60, 0.40, 0.95, -0.15],\n        [-1.15, 0.05, 1.50, 0.05, -1.20],\n        [-0.20, 0.95, 0.45, 0.65, -0.80],\n        [0.95, 0.75, -1.35, 1.35, -0.15]\n      ],\n      \"bias\": -3.15\n    }\n  ],\n  \"U\": {\n    \"3\": [1.00, -0.17, 0.22, -0.30],\n    \"5\": [-0.18, 1.15, -0.18, -0.12],\n    \"8\": [-0.17, -0.20, 0.63, 1.05]\n  },\n  \"b\": {\"3\": 0.40, \"5\": 0.05, \"8\": 0.05}\n}",
+  "usage": {
+   "in": 2946,
+   "out": 913
+  },
+  "secs": 14.9
+ },
+ "5": {
+  "sha": "10ef2a104e0d",
+  "reply": "{\n  \"notes\": \"The return and stem now emphasize the projecting bar tips and the gaps beneath them, so a lone curved stroke contributes less. The eye tests stronger flank-to-core contrast. The waist gives both upper branches weight, and the readout balances eye and waist evidence rather than relying mainly on the waist.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right return\",\n      \"stencil\": [[1.05,1.15,0.9,0.65,0],[-0.35,-0.5,-0.1,1.05,0.45],[-1.35,-1.55,-0.3,1.15,0.15],[-0.65,-0.15,1.1,0.65,-0.35],[0.1,0.65,0.55,-0.15,-0.25]],\n      \"bias\": -2.85\n    },\n    {\n      \"name\": \"Left stem under bar\",\n      \"stencil\": [[0.15,0.6,0.95,1.35,1.55],[0.75,1.05,0.1,-0.45,-0.8],[1.05,1.2,-0.2,-1.55,-1.65],[0.3,0.75,0.35,-0.3,-0.35],[-0.15,0,0.2,0,0]],\n      \"bias\": -2.95\n    },\n    {\n      \"name\": \"Small closed eye\",\n      \"stencil\": [[-0.25,0.4,1.35,0.6,-0.2],[-0.4,1.35,-1.55,1.25,-0.05],[-0.25,1.2,-1.45,1.25,-0.35],[-0.2,0.7,1.45,0.3,-0.4],[0,0,0,0,0]],\n      \"bias\": -3.05\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [[-0.2,1.35,-1.35,1.35,0.25],[-0.7,0.65,0.35,0.75,-0.3],[-1.2,-0.1,1.65,0,-1.2],[-0.25,0.9,0.4,0.65,-0.7],[0.8,0.8,-1.4,1.35,-0.1]],\n      \"bias\": -3.1\n    }\n  ],\n  \"U\": {\"3\":[1,-0.2,0.18,-0.25],\"5\":[-0.15,1.1,-0.23,-0.1],\"8\":[-0.2,-0.22,0.83,0.85]},\n  \"b\": {\"3\":0.4,\"5\":0.05,\"8\":0.1}\n}",
+  "usage": {
+   "in": 3004,
+   "out": 937
+  },
+  "secs": 22.4
+ },
+ "6": {
+  "sha": "e5d4279f5bd9",
+  "reply": "{\n  \"notes\": \"Shortened the right return to detect a shallow lobe and reduced the stem detector\u2019s dependence on stroke length. The waist checks for a lower fork shifted left of the upper fork. Increased the baseline for 3 so a compact eye without a strong waist need not imply 8.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right return\",\n      \"stencil\": [\n        [1.35, 1.2, 0.85, 0.45, 0],\n        [-0.65, -0.55, 0.1, 1.15, 0.35],\n        [-1.45, -1.2, 0.35, 1.05, -0.1],\n        [-0.2, 0.55, 1.35, 0.25, -0.45],\n        [0, 0.3, 0.25, -0.15, -0.15]\n      ],\n      \"bias\": -2.7\n    },\n    {\n      \"name\": \"Left stem under bar\",\n      \"stencil\": [\n        [0.1, 0.6, 1, 1.45, 1.55],\n        [0.7, 1.1, 0.15, -0.4, -0.65],\n        [1, 1.25, -0.15, -1.55, -1.65],\n        [0.2, 0.55, 0.25, -0.2, -0.25],\n        [0, 0, 0, 0, 0]\n      ],\n      \"bias\": -2.95\n    },\n    {\n      \"name\": \"Small closed eye\",\n      \"stencil\": [\n        [-0.25, 0.35, 1.45, 0.55, -0.15],\n        [-0.3, 1.3, -1.35, 1.35, -0.1],\n        [-0.2, 1.25, -1.35, 1.2, -0.35],\n        [-0.15, 0.75, 1.45, 0.25, -0.35],\n        [0, 0, 0, 0, 0]\n      ],\n      \"bias\": -3.05\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [\n        [-0.4, 0.95, -1.3, 1.55, 0.35],\n        [-0.75, 0.55, 0.5, 0.85, -0.35],\n        [-1.25, 0, 1.7, 0.05, -1.25],\n        [-0.1, 1.05, 0.4, 0.5, -0.8],\n        [1.1, 0.55, -1.45, 1.3, -0.2]\n      ],\n      \"bias\": -3.1\n    }\n  ],\n  \"U\": {\n    \"3\": [1, -0.22, 0.24, -0.25],\n    \"5\": [-0.15, 1.2, -0.2, -0.12],\n    \"8\": [-0.2, -0.22, 0.7, 0.97]\n  },\n  \"b\": {\"3\": 1.05, \"5\": 0.15, \"8\": 0}\n}",
+  "usage": {
+   "in": 3078,
+   "out": 1070
+  },
+  "secs": 24.5
+ },
+ "7": {
+  "sha": "7051ab54fc9f",
+  "reply": "{\n  \"notes\": \"The return accepts a thick top bar but tests for a sustained opening on its left. The stem permits a diagonal descent from the bar. The waist contrasts the junction with the left notch and tests for a reappearing lower-left flank, without requiring a completely dark core above it.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right return\",\n      \"stencil\": [\n        [0.95, 1.15, 1.05, 0.65, 0.05],\n        [0, -0.15, 0.05, 1.1, 0.45],\n        [-1.25, -1.4, 0.15, 1.15, 0.05],\n        [-0.95, -0.55, 1.25, 0.65, -0.25],\n        [-0.35, 0.45, 0.75, -0.05, -0.25]\n      ],\n      \"bias\": -2.8\n    },\n    {\n      \"name\": \"Left stem under bar\",\n      \"stencil\": [\n        [0.15, 0.65, 1.1, 1.4, 1.15],\n        [0.5, 1, 0.45, -0.15, -0.35],\n        [0.85, 1.05, 0.15, -1.4, -1.65],\n        [0.65, 0.75, 0, -0.9, -0.75],\n        [0, 0.2, 0.2, 0, 0]\n      ],\n      \"bias\": -2.95\n    },\n    {\n      \"name\": \"Small closed eye\",\n      \"stencil\": [\n        [0, 0.45, 1.35, 0.65, -0.2],\n        [-0.2, 1.2, -1.05, 1.4, -0.1],\n        [-0.15, 1.35, -1.25, 1.1, -0.35],\n        [0.05, 0.95, 1.45, 0.1, -0.45],\n        [0, 0.15, 0.1, -0.1, 0]\n      ],\n      \"bias\": -3.15\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [\n        [-0.15, 1.35, -0.65, 1.45, 0.15],\n        [-0.65, 0.5, 0.7, 0.75, -0.35],\n        [-1.35, -0.8, 1.65, 0.45, -1.25],\n        [-0.35, 0.8, 0.65, 0.5, -0.65],\n        [1.15, 0.85, -1.35, 1.15, 0]\n      ],\n      \"bias\": -3.15\n    }\n  ],\n  \"U\": {\n    \"3\": [1.1, -0.24, 0.15, -0.2],\n    \"5\": [-0.22, 1.18, -0.18, -0.18],\n    \"8\": [-0.17, -0.2, 0.84, 0.86]\n  },\n  \"b\": {\"3\": 0.6, \"5\": 0.22, \"8\": 0}\n}",
+  "usage": {
+   "in": 3132,
+   "out": 1005
+  },
+  "secs": 21.6
+ },
+ "8": {
+  "sha": "eebb92d0088d",
+  "reply": "{\n  \"notes\": \"The return tests for a shallow curl with contrast directly beneath its projecting tip. The stem emphasizes the opposite tip and tolerates a short descent. The eye tests both inner and outer flank contrast; the waist looks for a lower fork shifted left of the upper fork.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right return\",\n      \"stencil\": [\n        [1.45, 1.15, 0.85, 0.45, 0],\n        [-0.25, -0.35, 0.05, 1.05, 0.35],\n        [-1.6, -1.45, 0.35, 1.15, -0.2],\n        [-0.45, 0.55, 1.25, 0.25, -0.35],\n        [0, 0.4, 0.45, -0.1, -0.15]\n      ],\n      \"bias\": -3.55\n    },\n    {\n      \"name\": \"Left stem under bar\",\n      \"stencil\": [\n        [0, 0.35, 0.85, 1.45, 1.65],\n        [0.45, 1.1, 0.4, -0.4, -0.55],\n        [0.85, 1.25, 0.1, -1.5, -1.65],\n        [0.35, 0.8, 0.4, -0.65, -0.65],\n        [0, 0.1, 0.25, 0, 0]\n      ],\n      \"bias\": -3.4\n    },\n    {\n      \"name\": \"Small closed eye\",\n      \"stencil\": [\n        [-0.2, 0.45, 1.5, 0.65, -0.3],\n        [-0.55, 1.45, -1.15, 1.45, -0.5],\n        [-0.4, 1.45, -1.25, 1.25, -0.65],\n        [0, 0.8, 1.5, 0.35, -0.35],\n        [0, 0.1, 0, -0.1, 0]\n      ],\n      \"bias\": -3.65\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [\n        [-0.35, 0.55, 0.55, -1.0, 1.35],\n        [-0.55, 0, 1.0, 0.65, 0.4],\n        [-1.15, -0.75, 1.5, 0.8, -1.2],\n        [-0.25, 0.85, 0.8, 0.55, -0.65],\n        [0.8, 1.1, -1.4, 1.25, 0.05]\n      ],\n      \"bias\": -3.3\n    }\n  ],\n  \"U\": {\n    \"3\": [1.14, -0.24, 0.19, -0.19],\n    \"5\": [-0.18, 1.25, -0.22, -0.15],\n    \"8\": [-0.19, -0.21, 0.81, 0.87]\n  },\n  \"b\": {\"3\": 0.55, \"5\": 0.35, \"8\": 0}\n}",
+  "usage": {
+   "in": 3204,
+   "out": 1043
+  },
+  "secs": 21.4
+ },
+ "9": {
+  "sha": "4c064560d8fa",
+  "reply": "{\n  \"notes\": \"The waist tests for a lower-left branch separated from the lower-right branch by a dim core. The stem tests for contrast immediately beneath the bar tip. I increased the baseline for 3 so that a small eye without a strong waist can still be read as a partly closed return.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right return\",\n      \"stencil\": [[1.5,1.25,0.95,0.5,0],[-0.45,-0.35,0.05,1.1,0.4],[-1.55,-1.5,0.45,1.15,-0.2],[-0.6,0.65,1.2,0.2,-0.35],[0,0.35,0.4,-0.1,-0.15]],\n      \"bias\": -3.55\n    },\n    {\n      \"name\": \"Left stem under bar\",\n      \"stencil\": [[0,0.45,1,1.45,1.75],[0.35,1.1,0.4,-0.45,-0.9],[0.85,1.35,0.05,-1.5,-1.7],[0.4,0.75,0.45,-0.55,-0.55],[0,0.05,0.25,0,0]],\n      \"bias\": -3.5\n    },\n    {\n      \"name\": \"Small closed eye\",\n      \"stencil\": [[-0.2,0.45,1.5,0.65,-0.3],[-0.55,1.45,-1.15,1.45,-0.5],[-0.4,1.45,-1.25,1.25,-0.65],[0,0.8,1.5,0.35,-0.35],[0,0.1,0,-0.1,0]],\n      \"bias\": -3.65\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [[-0.25,0.8,0.35,-1,1.35],[-0.6,0.1,1,0.75,0.35],[-1.15,-0.85,1.55,0.85,-1.25],[-0.1,0.95,0.6,0.5,-0.65],[1,1.2,-1.6,1.35,0.2]],\n      \"bias\": -3.55\n    }\n  ],\n  \"U\": {\n    \"3\": [1.03,-0.26,0.18,-0.15],\n    \"5\": [-0.21,1.26,-0.21,-0.16],\n    \"8\": [-0.22,-0.24,0.75,0.85]\n  },\n  \"b\": {\"3\":1.05,\"5\":0.4,\"8\":0}\n}",
+  "usage": {
+   "in": 3263,
+   "out": 936
+  },
+  "secs": 21.1
+ },
+ "10": {
+  "sha": "55b5741c0f24",
+  "reply": "{\n  \"notes\": \"The return gives more weight to the lower curl so a deeper lobe can match. The stem allows the bar to slope down toward its left end. The waist emphasizes the left notch between two bright branches. I reduced the baseline advantage for 3 to test whether it masks weaker stem or waist evidence.\",\n  \"concepts\": [\n    {\"name\":\"Right return\",\"stencil\":[[1.25,1.1,0.85,0.4,0],[-0.45,-0.35,0,1.05,0.55],[-1.55,-1.45,0.15,1.25,0.1],[-0.65,0.4,1.15,0.55,-0.2],[0,0.75,0.65,-0.05,-0.25]],\"bias\":-3.65},\n    {\"name\":\"Left stem under bar\",\"stencil\":[[0,0.25,0.8,1.4,1.75],[0.3,1.2,0.7,-0.3,-0.65],[0.85,1.35,0,-1.45,-1.7],[0.4,0.75,0.45,-0.65,-0.65],[0,0.1,0.35,0,0]],\"bias\":-3.55},\n    {\"name\":\"Small closed eye\",\"stencil\":[[-0.2,0.45,1.5,0.65,-0.3],[-0.55,1.45,-1.15,1.45,-0.5],[-0.4,1.45,-1.25,1.25,-0.65],[0,0.8,1.5,0.35,-0.35],[0,0.1,0,-0.1,0]],\"bias\":-3.65},\n    {\"name\":\"Pinched waist\",\"stencil\":[[-0.25,1.1,0.5,-1.05,1.35],[-0.65,0.1,1,0.75,0.35],[-1.35,-1.2,1.55,0.85,-1.25],[-0.05,1,0.6,0.5,-0.65],[1.05,1.3,-1.55,1.35,0.15]],\"bias\":-3.65}\n  ],\n  \"U\":{\"3\":[1.03,-0.26,0.18,-0.15],\"5\":[-0.21,1.26,-0.21,-0.16],\"8\":[-0.22,-0.24,0.75,0.85]},\n  \"b\":{\"3\":0.67,\"5\":0.55,\"8\":0}\n}",
+  "usage": {
+   "in": 3317,
+   "out": 1088
+  },
+  "secs": 30.2
+ },
+ "11": {
+  "sha": "ae0e0c7cf559",
+  "reply": "{\n  \"notes\": \"The return tests for a dark opening opposite a bright bend, with the returning stroke allowed on either of the last two rows. The stem emphasizes contrast under the projecting tip. The waist looks for a lower-left branch reappearing below the notch. A small eye alone is weaker evidence for 8.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right return\",\n      \"stencil\": [\n        [0.85, 1.25, 0.95, 0.25, 0],\n        [-0.4, -0.15, 0.35, 1.1, 0.35],\n        [-1.4, -1.65, -0.25, 1.5, 0.35],\n        [-0.15, 0.15, 0.8, 0.7, 0],\n        [0.25, 0.95, 0.95, 0.1, -0.25]\n      ],\n      \"bias\": -3.75\n    },\n    {\n      \"name\": \"Left stem under bar\",\n      \"stencil\": [\n        [0, 0.35, 0.95, 1.5, 1.85],\n        [0.35, 1.15, 0.45, -0.5, -0.95],\n        [0.8, 1.35, 0, -1.35, -1.65],\n        [0.35, 0.65, 0.55, -0.5, -0.45],\n        [0, 0, 0.3, 0, 0]\n      ],\n      \"bias\": -3.55\n    },\n    {\n      \"name\": \"Small closed eye\",\n      \"stencil\": [\n        [-0.2, 0.5, 1.5, 0.6, -0.3],\n        [-0.45, 1.45, -1.25, 1.45, -0.45],\n        [-0.35, 1.5, -1.25, 1.3, -0.5],\n        [0, 0.85, 1.5, 0.4, -0.35],\n        [0, 0.1, 0, -0.1, 0]\n      ],\n      \"bias\": -3.75\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [\n        [-0.2, 1.15, 0.35, -0.85, 1.3],\n        [-0.65, 0.3, 1.05, 0.75, 0.2],\n        [-1.25, -1.35, 1.5, 0.85, -1.2],\n        [0.15, 0.95, 0.45, 0.55, -0.55],\n        [1.2, 1.2, -1.45, 1.45, 0.1]\n      ],\n      \"bias\": -3.65\n    }\n  ],\n  \"U\": {\n    \"3\": [1.05, -0.3, 0.22, -0.2],\n    \"5\": [-0.16, 1.25, -0.16, -0.2],\n    \"8\": [-0.24, -0.25, 0.7, 0.84]\n  },\n  \"b\": {\"3\": 1.15, \"5\": 0.55, \"8\": 0}\n}",
+  "usage": {
+   "in": 3393,
+   "out": 1184
+  },
+  "secs": 25.3
+ },
+ "12": {
+  "sha": "bb32d8a76b97",
+  "reply": "{\n  \"notes\": \"The return tests for a shallow curl with a sustained opening on the left. The stem allows the bar to rise toward its projecting tip. The waist emphasizes a left flank that disappears at the junction and reappears below it; the eye tests for closure over a shorter vertical span.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right return\",\n      \"stencil\": [\n        [1.15, 1.25, 1.05, 0.45, -0.15],\n        [-0.55, -0.40, 0.40, 1.35, 0.15],\n        [-1.65, -1.50, 0.15, 1.30, -0.10],\n        [-0.60, 0.35, 1.20, 0.50, -0.40],\n        [0.20, 0.85, 0.55, -0.10, -0.20]\n      ],\n      \"bias\": -3.20\n    },\n    {\n      \"name\": \"Left stem under bar\",\n      \"stencil\": [\n        [-0.20, 0.25, 0.75, 1.35, 1.65],\n        [0.30, 1.15, 0.70, 0.10, -0.55],\n        [0.65, 1.45, 0.10, -1.65, -1.85],\n        [0.20, 0.80, 0.70, -0.65, -0.70],\n        [-0.10, 0.10, 0.35, 0.05, 0]\n      ],\n      \"bias\": -3.30\n    },\n    {\n      \"name\": \"Small closed eye\",\n      \"stencil\": [\n        [-0.30, 0.45, 1.50, 0.75, -0.25],\n        [-0.50, 1.55, -1.60, 1.50, -0.50],\n        [-0.45, 1.40, -0.95, 1.25, -0.60],\n        [-0.10, 0.85, 1.60, 0.35, -0.50],\n        [0, 0.15, 0.10, -0.15, 0]\n      ],\n      \"bias\": -3.65\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"stencil\": [\n        [-0.25, 1.35, 0.10, -0.60, 1.05],\n        [-0.55, 0.65, 1.00, 0.65, 0.10],\n        [-1.35, -1.65, 1.55, 0.75, -1.10],\n        [0.35, 0.95, 0.50, 0.45, -0.50],\n        [1.50, 1.05, -1.60, 1.30, 0.15]\n      ],\n      \"bias\": -3.65\n    }\n  ],\n  \"U\": {\n    \"3\": [1.08, -0.38, 0.18, -0.24],\n    \"5\": [-0.24, 1.28, -0.18, -0.25],\n    \"8\": [-0.32, -0.32, 0.78, 0.86]\n  },\n  \"b\": {\"3\": 1.32, \"5\": 0.55, \"8\": 0}\n}",
+  "usage": {
+   "in": 3451,
+   "out": 945
+  },
+  "secs": 18.6
+ }
+}

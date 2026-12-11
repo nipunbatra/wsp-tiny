@@ -1,0 +1,9 @@
+{
+ "sha": "1344f08a0621",
+ "reply": "{\n  \"notes\": \"Both 3 and 5 have a left-open bowl, but 5 also has a flat bar with a descending left stem. An 8 can resemble 3 where its lobes meet; a bright left wall enclosing a dim pocket distinguishes the loop of 8 from the open bowl of 3.\",\n  \"concepts\": [\n    {\n      \"name\": \"Left-stem bar\",\n      \"description\": \"A bright horizontal bar spans three to five pixels, with a short stroke dropping from its left end and a dark gap beneath its right half.\",\n      \"present\": {\"3\": 0, \"5\": 1, \"8\": 0}\n    },\n    {\n      \"name\": \"Left-open bowl\",\n      \"description\": \"Two bright arms extend left from a rounded right wall, with a dim channel between them that stays open at the left.\",\n      \"present\": {\"3\": 1, \"5\": 1, \"8\": 0}\n    },\n    {\n      \"name\": \"Closed pocket\",\n      \"description\": \"Bright strokes meet above and below a dim pocket one or two pixels wide, leaving a bright wall on each side.\",\n      \"present\": {\"3\": 0, \"5\": 0, \"8\": 1}\n    },\n    {\n      \"name\": \"Pinched waist\",\n      \"description\": \"Two strokes converge from the upper left and upper right into a bright knot, then diverge toward the lower left and lower right.\",\n      \"present\": {\"3\": 0, \"5\": 0, \"8\": 1}\n    }\n  ]\n}",
+ "usage": {
+  "in": 1510,
+  "out": 343
+ },
+ "secs": 11.2
+}

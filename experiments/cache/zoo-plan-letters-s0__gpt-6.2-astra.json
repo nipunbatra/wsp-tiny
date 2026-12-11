@@ -1,0 +1,9 @@
+{
+ "sha": "2b16c0954197",
+ "reply": "{\n  \"notes\": \"For b versus d, look at which side of a rising stem carries the bowl branch. For a versus d, distinguish a stroke exiting the bowl down-right from one extending above it. For c, use the open lower bend rather than relying on a stencil to span the whole curve.\",\n  \"concepts\": [\n    {\n      \"name\": \"Right branch on stem\",\n      \"description\": \"A near-vertical stroke continues below a junction where a short arm branches right, with clear space to the right of the stem above the arm.\",\n      \"present\": {\"a\": 0, \"b\": 1, \"c\": 0, \"d\": 0}\n    },\n    {\n      \"name\": \"Left branch on stem\",\n      \"description\": \"A vertical or right-leaning stroke extends above a junction where the bowl rim approaches from the left, leaving clear space above the rim.\",\n      \"present\": {\"a\": 0, \"b\": 0, \"c\": 0, \"d\": 1}\n    },\n    {\n      \"name\": \"Down-right exit\",\n      \"description\": \"A lower rim from the left meets a bowl wall from above at a junction with a short tail angling down and right into clear space.\",\n      \"present\": {\"a\": 1, \"b\": 0, \"c\": 0, \"d\": 0.5}\n    },\n    {\n      \"name\": \"Open lower bend\",\n      \"description\": \"A descending stroke rounds into a nearly horizontal foot extending right, with a clear patch above the foot and no wall rising from it.\",\n      \"present\": {\"a\": 0, \"b\": 0, \"c\": 1, \"d\": 0}\n    }\n  ]\n}",
+ "usage": {
+  "in": 1911,
+  "out": 377
+ },
+ "secs": 10.7
+}
