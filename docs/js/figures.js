@@ -35,7 +35,7 @@ function heroFig() {
   const run = () => {
     cancelAnimationFrame(raf); const t0 = performance.now(); const T = REDUCED ? 1 : 3600;
     const tick = (now) => {
-      const p = Math.min(1, (now - t0) / T);
+      const p = Math.max(0, Math.min(1, (now - t0) / T));
       // gradient descent: glide through its real training frames
       const fp = p * (frames.length - 1); const i0 = Math.floor(fp), i1 = Math.min(frames.length - 1, i0 + 1), f = fp - i0;
       const Wg = frames[i0].W2.map((row, k) => row.map((v, q) => v + (frames[i1].W2[k][q] - v) * f));
