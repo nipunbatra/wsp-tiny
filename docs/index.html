@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&family=Kalam:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,650;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css?v=5.0">
+<link rel="stylesheet" href="css/main.css?v=6.0">
 </head>
 <body>
 <div class="page">
@@ -18,7 +18,7 @@
 <header class="hero">
   <h1>Can a language model write a neural network by hand?</h1>
   <p class="lede">We gave one a network small enough to see in full, three pictures of each digit, and twelve chances to test its work.
-    It beat gradient descent. Then we tried letters and clothes, moved the pictures one pixel, and built networks that could cope.</p>
+    It beat gradient descent. Then we tried letters, clothes, and two other kinds of network.</p>
 
   <figure class="hero-plate wide">
     <div class="plate quad">
@@ -45,32 +45,26 @@
 
 <main>
 <div class="col">
-  <p>Nobody writes a neural network's weights by hand. An optimiser does it: show the network an example, measure how wrong it is, nudge
-    every weight a little, and repeat a few thousand times. The weights that come out work, but nobody expects to read them.</p>
-
   <aside class="side"><b>Sources.</b> Takehi, Teoh, Zhang and Khattab, <a href="https://rikiyat.github.io/blog/weight-space-programming/">Sparks of
     Weight-Space Programming</a> (MIT, Nov 2026). Amparo et al., <a href="https://labs.roboflow.com/blog/weight-space-programming/">Weight-Space
     Programming shows promise for recursive vision improvement</a> (Roboflow Labs, Dec 2026).</aside>
-  <p>In November a group at MIT reported that a frontier language model could read the weights of small networks, say what they did, and
-    write new weights that worked, with no training loop at all. They called this
+  <p>Nobody writes a neural network's weights by hand. An optimiser nudges them, thousands of times, until they work. In November a group
+    at MIT showed that a frontier language model could read the weights of small networks and write new ones that worked, with no
+    training loop. They called this
     <dfn tabindex="0" data-def="Treating a network's weights like code: reading them to see what the network does, and writing them to change it, instead of leaving them all to an optimiser.">weight-space programming</dfn>.
-    A month later Roboflow Labs tried it on a real object detector. With ten labelled examples per class, the best model beat ordinary
-    fine-tuning on every keypoint and classification task they tested, and lost on detection.</p>
-  <p>We wanted to watch it happen, every weight and every attempt, so we built the smallest version we could. You'll guess each result before
-    you see it, and get to write some weights yourself.</p>
+    A month later Roboflow Labs tried it on a real object detector. With ten examples per class it beat ordinary fine-tuning on
+    keypoint and classification tasks, and lost on detection.</p>
+  <p>We built the smallest version we could, so that every weight and every attempt fits on the screen. You'll guess each result before
+    you see it.</p>
 
   <ul class="toc">
     <li><a href="#read">A network you can read</a></li>
     <li><a href="#gd">Gradient descent</a></li>
     <li><a href="#you">Your turn</a></li>
     <li><a href="#agent">The language model's turn</a></li>
-    <li><a href="#won">Who won</a></li>
-    <li><a href="#why">Why it wins</a></li>
-    <li><a href="#labels">Wrong labels</a></li>
+    <li><a href="#won">Who won, and why</a></li>
     <li><a href="#beyond">Letters and clothes</a></li>
-    <li><a href="#breaks">Move it one pixel</a></li>
     <li><a href="#models">Other kinds of network</a></li>
-    <li><a href="#cost">What it costs</a></li>
     <li><a href="#takeaways">What we'd tell a friend</a></li>
   </ul>
 
@@ -96,32 +90,27 @@
 </section>
 
 <div class="col">
-  <p>Now try it. Draw in the box (drag to draw; hold shift or right-click to erase), or load a test image. The bars turn each score into a
-    probability. The menu also has weights for letters and clothes, which come up later.</p>
+  <p>Now try it. Draw in the box (drag to draw; shift or right-click erases), or load a test image. The menu also has the language
+    model's weights for letters and clothes.</p>
 </div>
 <figure class="wide" id="pad-fig">
   <div class="plate">
     <div class="controls">
       <span>Weights from</span> <select id="pad-model"></select>
-      <button id="pad-load">Load a test image</button><button id="pad-shift">Move it one pixel right</button><button id="pad-clear">Clear</button>
+      <button id="pad-load">Load a test image</button><button id="pad-clear">Clear</button>
     </div>
     <div class="split top">
       <div><canvas id="pad"></canvas><div id="pad-truth" class="num" style="font-size:.68rem;color:var(--ink-3);margin-top:6px">your drawing</div></div>
       <div id="pad-rows"></div>
     </div>
   </div>
-  <figcaption><b>Your drawing, scored.</b> For each class: the network's weights, the pixel-by-weight products, and the resulting probability.
-    Remember the <em>Move it one pixel right</em> button; it comes back later.</figcaption>
+  <figcaption><b>Your drawing, scored.</b> For each class: the weights, pixel times weight, and the probability.</figcaption>
 </figure>
 
 <div class="col">
-  <aside class="side">We also run a second network with a hidden layer of 16 units between the pixels and the scores. More on that below.</aside>
-
   <h2 id="gd">The usual way: gradient descent</h2>
-  <p>Gradient descent starts with every weight at zero. It works out which way each weight should move to reduce the error on the training
-    images, takes a small step that way, and repeats a few hundred times.</p>
-  <p>We give it very little: three examples of each digit, nine images in all. Both sides in the picture at the top learned from these same nine.</p>
-
+  <p>Gradient descent starts with every weight at zero and nudges all of them, step after step, to reduce the error on the training
+    images. We give it three examples of each digit: nine images in all.</p>
   <div class="guess" data-answer="b" data-unlocks="#gd-fig">
     <p class="q"><small>Make a guess</small>After training on these nine images, how will it do?</p>
     <div class="opts">
@@ -152,15 +141,13 @@
 </figure>
 
 <div class="col">
-  <p>With three examples it gets all nine training images right and about three in four new ones. It has learned those nine pictures, not
-    what a 3 looks like. That is the bar to beat.</p>
+  <p>It gets all nine training images right and about three in four new ones. It has learned nine pictures, not what a 3 looks like.
+    That is the bar to beat.</p>
 
-  <h2 id="you">Your turn: write the weights yourself</h2>
-  <p>Before the language model goes, try it under the same rules: the nine training images, three blank grids, and five tests. Each test
-    runs your weights on 90 hidden images and tells you one number, the fraction right. Your best weights are then scored on 214 images
-    nobody has trained on.</p>
-  <p>A tip: paint red where a digit has ink and the other two don't, and blue where they have ink and it doesn't. Or press
-    <em>Start from the averages</em> and improve on that.</p>
+  <h2 id="you">Your turn</h2>
+  <p>Same deal: the nine training images, three blank grids, and five tests. Each test tells you one number, the fraction of 90 hidden
+    images your weights get right. Your best weights are then scored on 214 images nobody has trained on. A tip: paint red where a digit
+    has ink and the other two don't.</p>
 </div>
 
 <figure class="wide" id="game">
@@ -185,8 +172,8 @@
 
 <div class="col">
   <h2 id="agent">The language model's turn</h2>
-  <p>We gave <code>gpt-6.2-astra</code> the rules from the Roboflow study, shrunk to fit. Each turn it reads the training images and the current
-    weights, written out as plain numbers, and replies with a complete new set of weights and a short note to itself.</p>
+  <p>We gave <code>gpt-6.2-astra</code> the same deal, following the Roboflow study. Each turn it reads the training images and the
+    current weights as plain numbers, and writes a complete new set of weights plus a short note to itself.</p>
 </div>
 
 <figure class="wide">
@@ -197,15 +184,10 @@
 </figure>
 
 <div class="col">
-  <aside class="side">The prompt also says "some training labels may be wrong; judge for yourself". Gradient descent can't be told anything like
-    that. Keep this in mind when we get to mislabelled data.</aside>
-  <p>Gradient descent gets the same images and labels, and keeps whichever of its 300 steps scored best on validation. Two more baselines:
-    <span class="k ridge">ridge regression</span>, which computes the weights in one closed-form step, and gradient descent on
-    <span class="k full">all 235 training images</span>, as a ceiling.</p>
-  <p>We ran six versions. Three start from the blank network above. Three start from a <em>pretrained</em> network with 16 hidden units,
-    trained on the other seven digits and never shown a 3, 5 or 8. Each gets ten examples per digit, three, or ten with 20% of the labels
-    deliberately wrong.</p>
-
+  <p>Gradient descent keeps whichever of its 300 steps scores best on the same 90 validation images, and
+    <span class="k ridge">ridge regression</span> fits the weights in one closed-form step. Besides the blank network we ran one that
+    starts from a hidden layer pretrained on the other seven digits, and gave each ten examples per digit, three, or ten with 20% of the
+    labels deliberately wrong.</p>
   <details><summary>The instructions it was given (abridged)</summary>
 <pre><code>You are doing weight-space programming: you change a neural network's weights directly,
 by reasoning, with no gradients and no training loop. ...
@@ -215,15 +197,6 @@ You have a limited budget of forward calls: make every call a well-chosen experi
 Validation accuracy is what counts: do not memorise the training images.
 Some training labels MAY be wrong; judge for yourself.
 Reply with JSON only: {"notes": "...", "W": {"3": [[8 numbers] x 8 rows], ...}, "b": {...}}</code></pre></details>
-  <details><summary>Its first reply with three examples per digit (trimmed)</summary>
-<pre><code>{"notes": "I weighted stroke regions rather than individual examples: 3 favors a right upper
-  curve and open left middle, 5 favors a broad top bar and upper-left downstroke, and 8 favors
-  a central crossing and lower-left loop. The extreme borders carry little weight.",
- "W": {"3": [[0, 0.2, 0.3, 0.2, 0.2, 0.2, -0.4, 0], [0, 0.6, 0.6, -0.2, 0.1, 0.6, 0.6, 0], ...],
-       "5": [[0, 0.2, 0.4, 0.2, 0.3, 1.1, 1.7, 0.3], ...], "8": [...]},
- "b": {"3": 0, "5": 0.5, "8": -1.3}}</code></pre></details>
-
-  <p>Here is every run, one call at a time. The notes are its own words.</p>
 </div>
 
 <figure class="bleed" id="nb-fig">
@@ -245,7 +218,7 @@ Reply with JSON only: {"notes": "...", "W": {"3": [[8 numbers] x 8 rows], ...}, 
 </figure>
 
 <div class="col">
-  <h2 id="won">So who won?</h2>
+  <h2 id="won">Who won, and why</h2>
   <div class="guess" data-answer="b" data-unlocks="#won-fig">
     <p class="q"><small>Make a guess</small>With three examples of each digit, which does better on new digits?</p>
     <div class="opts">
@@ -267,15 +240,10 @@ Reply with JSON only: {"notes": "...", "W": {"3": [[8 numbers] x 8 rows], ...}, 
 </figure>
 
 <div class="col">
-  <p>With ten clean examples it's a tie: half a point or less between gradient descent and the language model, and ridge regression within
-    two and a half points of both. With three examples the language model wins by 17 and 19 points. With wrong labels it wins by 7.5 and 6.1.</p>
-  <p>Roboflow saw the same shape. Their agents won where the target had structure you could describe (the two ends of a pen, the landmarks on
-    a cow), lost on detection, and fell further behind as they added data.</p>
-  <p>One caution: each row is a single draw of training images, and the three-example draw turned out to be a poor one for gradient
-    descent. We come back to this below, with two more draws.</p>
-
-  <h2 id="why">Why it wins: it already knows what a 3 looks like</h2>
-  <p>Look at its very first reply, written before it had measured anything.</p>
+  <p>With ten clean examples it is a tie. With three, the language model wins by 17 and 19 points. With wrong labels it wins by 7.5 and
+    6.1: it sides with the true digit for five of the six mislabelled images, where gradient descent gets only two or three of them
+    right.</p>
+  <p>Why? Look at its very first reply, written before it had any feedback.</p>
 </div>
 
 <figure class="wide" id="first-fig">
@@ -285,288 +253,109 @@ Reply with JSON only: {"notes": "...", "W": {"3": [[8 numbers] x 8 rows], ...}, 
 </figure>
 
 <div class="col">
-  <p>With three examples, that first attempt scores 0.907 on test, far ahead of gradient descent's 0.771 and 0.743. The next eleven calls add
-    between 0 and 7 points. So the edge isn't a cleverer search. <mark>The model brings knowledge that isn't in the nine images</mark>, and
-    writes it into the grids.</p>
-</div>
+  <p>With three examples, that first guess already scores 0.907 on test, against 0.771 for gradient descent. The model isn't searching
+    better. <mark>It already knows what a 3 looks like</mark>, and writes that into the grid.</p>
 
-<figure class="wide" id="tmpl-fig">
-  <div class="plate"><div id="tmpl" style="position:relative"></div></div>
-  <figcaption><b>Three answers to the same nine images.</b> Final weights for the blank network with three examples per digit, each scaled to its own
-    range. Similarity is the average cosine similarity between matching grids.</figcaption>
-</figure>
-
-<div class="col">
-  <p>Gradient descent and ridge regression are different procedures, but they land on nearly the same weights, because both read the answer
-    off the same nine pictures. The language model's grids follow its notes instead: an open left side for 3, a bar across the top for 5, a
-    closed lower loop for 8.</p>
-</div>
-
-<div class="col">
-  <h2 id="labels">It doesn't believe everything it's told</h2>
-  <p>In two runs we flipped six of the thirty training labels: a 3 labelled as a 5, an 8 labelled as a 5, and so on. A method that fits its
-    training data perfectly learns those mistakes too.</p>
-  <div class="guess" data-answer="b" data-unlocks="#labels-fig">
-    <p class="q"><small>Make a guess</small>Will the language model's final weights agree with the six wrong labels?</p>
+  <h2 id="beyond">Letters and clothes</h2>
+  <p>Does that knowledge carry over? We ran the three-example contest again on handwritten lowercase a, b, c and d from
+    <a href="https://www.nist.gov/itl/products-and-services/emnist-dataset">EMNIST</a>, on four kinds of clothing from
+    <a href="https://github.com/zalandoresearch/fashion-mnist">Fashion-MNIST</a> (T-shirt, trousers, trainer, ankle boot), and on the
+    digits 3, 5 and 8 from EMNIST, all shrunk to 8 by 8. Each on three random draws of training images.</p>
+  <div class="guess" data-answer="b" data-unlocks="#seeds-fig">
+    <p class="q"><small>Make a guess</small>On letters, does the language model's first reply still beat gradient descent?</p>
     <div class="opts">
-      <button data-k="a">Yes, like gradient descent</button>
-      <button data-k="b">Mostly not</button>
-      <button data-k="c">It rejects all six</button>
+      <button data-k="a">Yes, like on digits</button>
+      <button data-k="b">No</button>
+      <button data-k="c">On some draws</button>
     </div>
-    <div class="why"><span class="verdict"></span> In both runs it sided with the true digit for five of the six images. It never quite
-      reached 100% on its training set because it wasn't trying to.</div>
+    <div class="why"><span class="verdict"></span> Not on any draw, and not on clothes either. On both sets of digits it does, every time.</div>
     <button class="skip">Skip, just show me</button>
   </div>
-</div>
-
-<figure class="wide" id="labels-fig">
-  <div class="plate">
-    <div class="controls"><div class="seg" id="lab-set"></div></div>
-    <div class="hscroll"><div id="labels-grid"></div></div>
-  </div>
-  <figcaption><b>The six mislabelled training images.</b> What each method's final weights say each one is. A tick means it sided with the true
-    digit; a cross means it learned the wrong label.</figcaption>
-</figure>
-
-<div class="col">
-  <p>Gradient descent got two and three right. Ridge regression, which keeps its weights small on purpose, got four and six, so ignoring bad
-    labels isn't unique to the language model. What the language model adds is better accuracy on new images.</p>
-</div>
-
-<div class="col">
-  <h2 id="beyond">Does it work on letters and clothes?</h2>
-  <p>If the win comes from knowing what a 3 looks like, it should carry over to other things the model has seen plenty of. So we ran the
-    contest again on two new sets with four classes each: handwritten lowercase <b>a, b, c</b> and <b>d</b> from
-    <a href="https://www.nist.gov/itl/products-and-services/emnist-dataset">EMNIST</a>, and four kinds of clothing from
-    <a href="https://github.com/zalandoresearch/fashion-mnist">Fashion-MNIST</a>: a T-shirt, trousers, a trainer and an ankle boot. We shrank
-    both to 8 by 8 so they look like the digits. Same model, same rules, blank network, three or ten examples per class.</p>
-  <p>The b and the d are the trap here: the same strokes, mirrored. The trainer and the boot are the other one.</p>
-  <div class="guess" data-answer="b" data-unlocks="#beyond-cfig">
-    <p class="q"><small>Make a guess</small>Three examples per letter. How does the language model do against gradient descent?</p>
-    <div class="opts">
-      <button data-k="a">Wins big, like on the digits</button>
-      <button data-k="b">About the same</button>
-      <button data-k="c">Clearly worse</button>
-    </div>
-    <div class="why"><span class="verdict"></span> A dead heat: both get 0.757 of the test letters right. On clothes it wins by 3 points.</div>
-    <button class="skip">Skip, just show me</button>
-  </div>
-</div>
-
-<figure class="wide" id="beyond-cfig">
-  <div class="plate"><svg id="beyond-chart" viewBox="0 0 900 280"></svg></div>
-  <figcaption><b>Accuracy on 288 test images for letters and for clothes.</b> <span class="k gd">Gradient descent</span>,
-    <span class="k agent">the language model</span> with its <span class="k agent">first reply</span> as an open circle,
-    <span class="k ridge">ridge regression</span>, and the <span class="k full">ceiling</span> from training on all 312 images.</figcaption>
-</figure>
-
-<div class="col">
-  <p>The big win is gone. On letters the language model ties gradient descent with three examples and is half a point ahead with ten. On
-    clothes it is 3 points ahead with three examples, but ridge regression gets almost as far in one calculation. Its first reply, which won
-    every low-data digit run, now loses to gradient descent on both sets.</p>
-  <p>One draw of training images can mislead, so we repeated every three-example run on two fresh, random draws. We also added the digits
-    3, 5 and 8 from EMNIST, shrunk exactly like the letters, to tell "digits" apart from "these particular digits".</p>
 </div>
 
 <figure class="wide" id="seeds-fig">
   <div class="plate"><svg id="seeds-chart" viewBox="0 0 900 560"></svg></div>
-  <figcaption><b>Three examples per class, three random draws each.</b> <span class="k gd">Gradient descent</span>, the language model's
+  <figcaption><b>The weight grid, three examples per class, three random draws each.</b> <span class="k gd">Gradient descent</span>, the language model's
     <span class="k agent">first reply</span> (open circle) and the <span class="k agent">weights it handed in</span> (filled). The number on
     the right is the language model's lead in points.</figcaption>
 </figure>
 
 <div class="col">
-  <p>First, on scikit-learn's digits the 17-point win was the extreme case. That draw of nine digits was a poor one: gradient descent and ridge regression both scored
-    about 0.77 on it. On the other two draws gradient descent reaches 0.92 and 0.91, and the language model wins by 3.7 and 2.3 points. It
-    still wins every time.</p>
-  <p>Second, look at the open circles. On scikit-learn's digits the first reply, written before any feedback, beats gradient descent on every
-    draw. On letters and clothes it never does. There the language model starts behind and climbs, steered by the validation score: it ends up
-    ahead on three of the six draws (by up to 8.7 points), level on one, and behind on two (by 1.4 points at most). The EMNIST digits look like scikit-learn's, only more so: the first reply beats gradient descent on all three draws, and
-    the weights it hands in win by 13 to 18 points.</p>
-  <p>So the head start belongs to digits, not to one familiar dataset. Our guess is that handwritten digits are the most studied pictures in
-    machine learning, and what a 3 looks like to a simple classifier is close to textbook material. What a lowercase b looks like at 8 by 8
-    pixels is not.</p>
-  <p>It isn't that the model knows nothing about letters. Its notes say the right things, like "left and right ascenders distinguish b and
-    d". It just can't turn that into a first guess that beats twelve examples.</p>
-</div>
+  <p>On digits, from either source, the first reply beats gradient descent on every draw and the final weights win by 2 to 18 points.
+    The 17-point win was the extreme case: on the other two scikit-learn draws gradient descent reaches 0.92 and 0.91. On letters and
+    clothes the first reply never wins, and the model gets ahead only on some draws, by trial and error.</p>
+  <p>So the head start is knowledge of digits. Its notes on letters say the right things ("left and right ascenders distinguish b and
+    d"), but written as a grid of pixel weights, that knowledge doesn't beat twelve examples.</p>
 
-<figure class="wide" id="beyond-fig">
-  <div class="plate">
-    <div class="controls"><div class="seg" id="by-set"></div></div>
-    <div class="by">
-      <div><p class="by-h">Training images</p><div id="by-train"></div></div>
-      <div><p class="by-h">Weights handed in, one grid per class</p><div id="by-w"></div></div>
-    </div>
-    <p class="pencil" id="by-note"></p>
-  </div>
-  <figcaption><b>Letters and clothes, up close.</b> Pick a run to see its training images, the weights each side handed in, and the model's first
-    note in its own words.</figcaption>
-</figure>
-
-<div class="col">
-  <p>Look at b and d with three examples. The language model's grids do what its note says: ink at the top left counts for b, ink at the
-    top right for d. Gradient descent finds a blurrier version of the same contrast in the twelve examples, and on new letters the two score
-    the same.</p>
-</div>
-
-<div class="col">
-  <h2 id="breaks">Where it breaks: move the digit one pixel</h2>
-  <p>If the model really knew what a 3 is, it wouldn't care where on the grid the 3 sits. That's easy to test: shift every test image one pixel
-    and score again.</p>
-  <div class="guess" data-answer="c" data-unlocks="#shift-fig">
-    <p class="q"><small>Make a guess</small>Three examples per digit, blank network. The language model scores 0.944. Shift every test digit one
-      pixel to the right. What does it score now?</p>
-    <div class="opts">
-      <button data-k="a">Still above 0.9</button>
-      <button data-k="b">Around 0.8</button>
-      <button data-k="c">Below 0.6</button>
-    </div>
-    <div class="why"><span class="verdict"></span> 0.575, below gradient descent's shifted score of 0.640. The weights are tied to exact pixel
-      positions, whoever writes them.</div>
-    <button class="skip">Skip, just show me</button>
-  </div>
-</div>
-
-<figure class="wide" id="shift-fig">
-  <div class="plate">
-    <div class="controls">
-      <div class="seg" id="sh-set"></div>
-      <span style="margin-left:12px">Move</span>
-      <div class="seg" id="sh-move"><button data-d="0,0" aria-pressed="true">none</button><button data-d="-1,0" aria-pressed="false">left</button><button data-d="1,0" aria-pressed="false">right</button><button data-d="0,-1" aria-pressed="false">up</button><button data-d="0,1" aria-pressed="false">down</button></div>
-      <span style="margin-left:12px">Pixel noise</span><input id="sh-noise" type="range" min="0" max="0.5" step="0.05" value="0"><b class="num" id="sh-noise-v">0</b>
-    </div>
-    <div class="split">
-      <div id="sh-sample" class="thumbs"></div>
-      <svg id="sh-chart" viewBox="0 0 560 210"></svg>
-    </div>
-  </div>
-  <figcaption><b>Accuracy on all 214 test images, recomputed in your browser</b> after moving them or adding random noise to every pixel. Chance
-    is one in three. The digits on the left are a few of the test images, transformed the same way.</figcaption>
-</figure>
-
-<div class="col">
-  <p>Every method falls apart. Averaged over the four directions they all land between 0.42 and 0.64, the language model a little ahead in
-    every run. It wrote better templates, not shift-proof ones: a network that compares fixed pixel positions has no way to say "a 3,
-    wherever it is". Knowledge only helps if the network can hold it, which raises the obvious next question.</p>
-  <p>Noise is a different story. With three examples and noise at 0.25, the language model keeps 0.89 while gradient descent drops to 0.75.
-    Our guess is that weights drawn from whole strokes depend less on any single pixel.</p>
-
-</div>
-
-<div class="col">
-  <h2 id="models">Networks that can hold the knowledge</h2>
-  <p>A grid of pixel weights is only one place to put what the model knows, and a poor one for a moved picture. We tried two more
-    networks under the same rules: three examples per class, twelve forward calls, three random draws each, on digits and letters.</p>
-  <p><b>A kernel machine</b>, the idea behind support vector machines, keeps a few prototype pictures and scores a new image by how
-    close it is to each. An SVM solver may only use training images as its prototypes. The language model draws its own, and in a
-    second version it also designs the comparison: which pixels matter, and which one-pixel moves still count as a match.</p>
-  <p><b>A concept network</b>, a kind of concept bottleneck model, first answers a few named questions, such as "is there a closed
-    loop?", each checked by a 5 by 5 stencil slid across the image. Then it decides from the answers. Because every stencil searches
-    the whole image, a moved digit can still match. Fitted the usual way, by gradient descent, the same network is a tiny
-    convolutional network.</p>
-  <p>Each diagram below follows one real test image through what the language model wrote. Pick another image, or move it a pixel.</p>
+  <h2 id="models">Other kinds of network</h2>
+  <p>A grid of pixel weights is only one place to put knowledge. We tried two more, under the same rules: three examples per class,
+    twelve forward calls, three draws each, on digits and letters.</p>
+  <p><b>A kernel machine</b>, the idea behind support vector machines, keeps a few prototype pictures and scores a new image by how close
+    it is to each. An SVM solver may only use training images as prototypes. The language model draws its own, and in a second version
+    also designs the comparison: which pixels matter, how loosely each prototype matches, and which one-pixel nudges still count.</p>
+  <p><b>A concept network</b>, a kind of concept bottleneck model, first answers a few named questions, such as "is there a closed loop?",
+    each checked by a 5 by 5 stencil slid over the image, and then decides from the answers. Fitted by gradient descent, the same
+    network is a tiny convolutional network. Here one call plans the concepts and another writes the stencils.</p>
+  <p>Each diagram follows one real test image through what the language model wrote.</p>
 </div>
 
 <figure class="bleed" id="approach-fig">
   <div class="flowplate">
     <div class="controls">
       <div class="seg" id="ap-kind"></div><div class="seg" id="ap-task"></div>
-      <button id="ap-next">Another test image</button><span style="margin-left:6px">Move it</span><div class="seg" id="ap-move"></div>
+      <button id="ap-next">Another test image</button>
     </div>
-    <p id="approach-move-note"></p>
     <div id="approach-flow"></div>
   </div>
   <figcaption><b>Three ways to write a network, on one test image.</b> Everything shown was written by the language model for the first
     draw of training images. The scores are recomputed in your browser.</figcaption>
 </figure>
 
-<div class="col">
-  <p>The concept network did not work at first. Picking concepts and writing their stencils in the same reply, the language model
-    scored 0.75 on digits, against 0.87 for the tiny convolutional network. Two changes fixed most of that. A separate planning call
-    now chooses eight concepts before any weights are written: at least two for every pair of classes that are easy to confuse, each
-    with a rough place to look. Halfway through, the planner sees which concepts fire where they shouldn't and which training images
-    are still wrong, and swaps out up to three.</p>
-  <p>A first planner, without the location and the halfway review, gained only 4 points. Handing its concepts to gradient descent did
-    no better on normal digits and worse on moved ones, so the list of concepts mattered more than who wrote the stencils.</p>
-</div>
-
 <figure class="wide" id="models-cfig">
   <div class="plate">
-    <div class="controls"><div class="seg" id="mc-task"></div></div>
     <svg id="models-chart" viewBox="0 0 900 520"></svg>
   </div>
-  <figcaption><b>Every network, three examples per class.</b> <span class="k gd">The usual way</span> and <span class="k agent">the
-    language model</span>, on normal test images and on the same images moved one pixel. Faint dots are the three random draws; the
-    bar and the number are their average.</figcaption>
+  <figcaption><b>Every network, three examples per class.</b> Accuracy on the test images for
+    <span class="k gd">the usual way</span> and <span class="k agent">the language model</span>. Faint dots are the three random draws;
+    the bar and the number are their average.</figcaption>
 </figure>
 
 <div class="col">
-  <p>Drawing pictures suits the model best. Its prototypes are not copies of training images: each is a tidied-up version of an
-    example, or a variant of one, labelled in its own words. On digits they average 0.96 on normal test images, against 0.86 for the
-    SVM solver.</p>
-  <p>Designing the comparison adds most of the robustness that was missing. Allowed to match a prototype one pixel away, the kernel
-    machine keeps 0.95 on normal digits and reaches 0.83 on moved ones. The usual fix, training the SVM on shifted copies of the
-    training images, gets 0.88 and 0.81. On letters it is the best network we built, 0.85 and 0.79, where the language model's weight
-    grid had barely beaten gradient descent (0.78 against 0.75).</p>
-  <p>The concept network, with the planner, matches the tiny convolutional network on normal digits (0.87) and keeps 0.81 on moved
-    ones, where the convolutional network gets 0.62, or 0.73 when it too is trained on shifted copies. On letters it is a little
-    ahead of both. It is also the only network here whose every decision you can read as a list of named yes-or-no answers.</p>
-  <p>One caution: these are three draws each, and the draws differ a lot. On moved digits, for example, the designed kernel beats the
-    shift-trained SVM on one draw and trails on the other two; its average is higher because of that one draw.</p>
-</div>
-
-<div class="col">
-  <h2 id="cost">What it costs</h2>
-  <p>Twelve calls sounds frugal next to 300 gradient steps. It isn't.</p>
-</div>
-
-<figure class="wide" id="cost-fig">
-  <div class="plate"><svg id="cost-chart" viewBox="0 0 900 200"></svg></div>
-  <figcaption><b>Time to train, blank network, three examples per digit</b> (log scale). Gradient descent was timed in your browser just now.
-    The language model's time is the sum of its twelve replies, from our logs.</figcaption>
-</figure>
-
-<div class="col">
-  <p>Every call sends all the training images and weights as text and gets back a reasoned reply. One blank-network run took about four
-    minutes and 44,000 tokens; pretrained runs took up to nine and a half minutes and 160,000. At this scale weight-space programming isn't a
-    cheaper optimiser. It's a different <em>source of information</em>.</p>
+  <p>Drawing pictures suits the model best. Its prototypes are tidied-up versions of the examples, labelled in its own words ("curly
+    three", "round eight"), and they score 0.96 on digits against 0.86 for the SVM solver. Designing the comparison as well gives the
+    best letters result in this project: 0.85, against 0.78 for an SVM that also trains on nudged copies of the examples.</p>
+  <p>The concept network needed the planner. Choosing and building concepts in one reply, it scored 0.75 on digits. With a separate
+    call that names eight concepts first (at least two for every easy-to-confuse pair, each with a rough location) and a review halfway
+    that swaps out the weakest, it reaches 0.87, level with the tiny CNN, and every decision reads as a list of named yes-or-no answers.
+    Giving an earlier planner's concepts to gradient descent did no better, so the list of concepts mattered more than who wrote the
+    stencils.</p>
 
   <h2 id="takeaways">What we'd tell a friend</h2>
-  <p>A language model can write working weights for a small network. On handwritten digits with three examples each, its very first
-    guess, before any feedback, beat gradient descent on every draw we tried, and its final weights won by 2 to 18 points. It wins by
-    already knowing the answer.</p>
-  <p>That knowledge didn't travel. On letters and clothes the first guess never beat gradient descent, and the model got ahead only on some
-    draws, by searching with the validation score. So weight-space programming looks less like a new optimiser and more like a way to pour
-    prior knowledge into a network. It pays off when the model knows the right things about these pictures, at this size, and the network
-    can hold them.</p>
-  <p>The shape of the network decides how much of that knowledge survives. Written as a grid of pixel weights, it breaks when the
-    picture moves one pixel. Written as prototype drawings that may match a pixel away, or as named concepts that are looked for
-    everywhere, it holds: on digits the kernel machine keeps 0.95 on normal images and 0.83 on moved ones, and the
-    concept network 0.87 and 0.81. On letters, the kernel machine with a kernel of the model's own design was the best network we
-    built. Splitting the job helped too: one call decides what to look for, another writes the
-    detectors, and the first one checks the work halfway.</p>
-  <p>The limits are real. With enough clean data, a closed-form fit matches it in milliseconds, and each of its steps costs tens of
-    seconds and thousands of tokens.</p>
+  <p>A language model can write working weights for a small network. On handwritten digits with three examples each, its first guess,
+    before any feedback, beat gradient descent on every draw we tried. It wins by already knowing the answer.</p>
+  <p>How much that knowledge helps depends on the subject and on the form of the network. As a grid of pixel weights it helped on digits
+    but not on letters or clothes. As drawn prototypes it gave the best network we built, for digits and for letters. As named concepts
+    it matched a small CNN and stayed readable, once one call planned the concepts and another wrote them.</p>
+  <p>It is not a cheaper optimiser. One run on the blank network took about four minutes and 44,000 tokens, where gradient descent takes
+    milliseconds, and with enough clean data a closed-form fit matches it. It is a way to get knowledge into a network when examples
+    are scarce.</p>
 
   <h2 id="open">Questions we can't answer yet</h2>
   <ul class="plain">
     <li>Do the concept network's stencils fire on what their names say? People marking the same concepts on a few hundred images would tell us.</li>
-    <li>Why digits and not letters? Is it how often each appears in the model's training data, or something about the shapes themselves?</li>
+    <li>Why digits and not letters? Is it how often each appears in the model's training data, or the shapes themselves?</li>
     <li>Can a much smaller, cheaper model do this at all?</li>
   </ul>
 
   <h2>Try it yourself</h2>
-  <p>Everything is in <a href="https://github.com/nipunbatra/wsp-tiny">the repository</a>: the experiment code, a Jupyter notebook, and every
-    prompt and reply. The replies are cached, so you can rerun the analysis without an API key. Easy experiments: cut the budget from 12 calls
-    to 3, swap in a smaller model, or pick other classes.</p>
+  <p>Everything is in <a href="https://github.com/nipunbatra/wsp-tiny">the repository</a>: the experiment code, a notebook, and every
+    prompt and reply. The replies are cached, so you can rerun everything without an API key.</p>
   <details><summary>Reproduce every number on this page</summary>
 <pre><code>git clone https://github.com/nipunbatra/wsp-tiny && cd wsp-tiny
 pip install -r requirements.txt
-cd experiments && python run_experiments.py   # digits: replays the cached replies, no API calls
-python run_more.py                              # letters and clothes, also cached
-python run_seeds.py --merge                     # the extra random draws
-python run_zoo.py --merge                       # kernel machines and concept networks
-python analysis.py                              # shifts, noise, similarity, costs
+cd experiments && python run_experiments.py   # digits: replays the cached replies
+python run_more.py && python run_seeds.py --merge   # letters, clothes, extra draws
+python run_zoo.py --merge && python build_models_json.py   # kernel machines, concept networks
 cd ../docs && python -m http.server 8000       # this page</code></pre></details>
 </div>
 </main>
@@ -578,8 +367,8 @@ cd ../docs && python -m http.server 8000       # this page</code></pre></details
     solver could match one of the MIT edits with eight times fewer changed weights.</p>
 </footer>
 </div>
-<script src="js/lib.js?v=5.0"></script>
-<script src="js/figures.js?v=5.0"></script>
-<script src="js/models.js?v=5.0"></script>
+<script src="js/lib.js?v=6.0"></script>
+<script src="js/figures.js?v=6.0"></script>
+<script src="js/models.js?v=6.0"></script>
 </body>
 </html>

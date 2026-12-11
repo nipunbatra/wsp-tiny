@@ -19,11 +19,11 @@ ROWS = [
     ("lin_gd", "Weight grid (as above)", "usual", "gradient descent", lambda t, s: dict(zip(("test", "shift"), LIN[f"{t}:{s}"]["gd"]))),
     ("lin_lm", "Weight grid (as above)", "lm", "the language model", lambda t, s: dict(zip(("test", "shift"), LIN[f"{t}:{s}"]["agent"]))),
     ("svm", "Kernel machine", "usual", "SVM solver", lambda t, s: Z("proto", t, s)["baselines"]["svm_rbf"]),
-    ("svm_aug", "Kernel machine", "usual", "SVM, trained on shifted copies", lambda t, s: Z("proto2", t, s)["baselines"]["svm_rbf_shiftaug"]),
+    ("svm_aug", "Kernel machine", "usual", "SVM, plus nudged copies of the examples", lambda t, s: Z("proto2", t, s)["baselines"]["svm_rbf_shiftaug"]),
     ("proto", "Kernel machine", "lm", "language model draws prototypes", lambda t, s: Z("proto", t, s)["agent"]["final"]),
     ("proto2", "Kernel machine", "lm", "…and designs the kernel", lambda t, s: Z("proto2", t, s)["agent"]["final"]),
     ("cnn", "Concept network", "usual", "tiny CNN, gradient descent", lambda t, s: HYB[(t, s)]["cnn_gd"]),
-    ("cnn_aug", "Concept network", "usual", "tiny CNN, trained on shifted copies", lambda t, s: AUG[f"{t}:{s}"]),
+    ("cnn_aug", "Concept network", "usual", "tiny CNN, plus nudged copies", lambda t, s: AUG[f"{t}:{s}"]),
     ("cbm", "Concept network", "lm", "language model picks and builds concepts", lambda t, s: Z("cbm", t, s)["agent"]["final"]),
     ("cbm_v3", "Concept network", "lm", "…with a planner that revises", lambda t, s: Z("cbm_v3", t, s)["agent"]["final"]),
 ]

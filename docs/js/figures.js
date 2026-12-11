@@ -173,7 +173,7 @@ function padFig() {
   cv.style.cursor = 'crosshair'; cv.style.touchAction = 'none';
   const load = () => { const md = models[+sel.value]; const st = md.set; const i = Math.floor(Math.random() * st.test_X.length); x = st.test_X[i].slice(); truth = md.cls[st.test_y[i]]; draw(); };
   $('#pad-load').onclick = load;
-  $('#pad-shift').onclick = () => { x = shiftImg(x, 1, 0); draw(); }; $('#pad-clear').onclick = () => { x = Array(64).fill(0); truth = null; draw(); };
+  $('#pad-clear').onclick = () => { x = Array(64).fill(0); truth = null; draw(); };
   let lastCls = models[3].cls;
   sel.onchange = () => { const md = models[+sel.value]; if (md.cls !== lastCls) { lastCls = md.cls; load(); } else draw(); };
   const s = S('scratch-3'); x = s.test_X[s.test_y.indexOf(1)].slice(); truth = 5; draw();
@@ -411,7 +411,7 @@ function seedsChart() {
   const ids = (t) => SEEDS.filter((r) => r.task === t).sort((p, q) => p.seed - q.seed).map((r) => `${t}:${r.seed}`);
   const all = SEEDS.flatMap((r) => [r.gd, r.agent, r.agent_first]); const lo = Math.min(0.65, Math.floor((Math.min(...all) - 0.03) * 20) / 20);
   rowsChart($('#seeds-chart'), { lo, groups: [['Digits 3, 5, 8 (scikit-learn)', ids('digits')], ['Digits 3, 5, 8 (EMNIST, shrunk like the letters)', ids('edigits')], ['Letters a, b, c, d', ids('letters')], ['Clothes', ids('fashion')]].filter((g) => g[1].length),
-    rowName: (id) => `draw ${+id.split(':')[1] + 1}${id.endsWith(':0') && !id.startsWith('edigits') ? ' (the one above)' : ''}`, delta: (id) => get(id).agent - get(id).gd,
+    rowName: (id) => `draw ${+id.split(':')[1] + 1}${id === 'digits:0' ? ' (the one above)' : ''}`, delta: (id) => get(id).agent - get(id).gd,
     marks: (el, id, y, xs) => { const r = get(id);
       el('line', { x1: xs(r.gd), x2: xs(r.agent), y1: y, y2: y, stroke: '#c8d2de', 'stroke-width': 4, 'stroke-linecap': 'round' });
       el('circle', { cx: xs(r.gd), cy: y, r: 7, fill: COL.gd }); el('circle', { cx: xs(r.agent_first), cy: y, r: 6, fill: '#fff', stroke: COL.agent, 'stroke-width': 2 });
@@ -505,7 +505,7 @@ function costFig() {
 /* ================================================================ boot */
 loadData().then(() => {
   setupGuesses();
-  [heroFig, explainFig, padFig, gdFig, gameFig, rulesFig, notebookFig, wonFig, firstFig, templatesFig, beyondChart, seedsChart, beyondFig, labelsFig, shiftFig, approachesFig, modelsChart, costFig].forEach((f) => {
+  [heroFig, explainFig, padFig, gdFig, gameFig, rulesFig, notebookFig, wonFig, firstFig, seedsChart, approachesFig, modelsChart].forEach((f) => {
     try { f(); } catch (e) { console.error(f.name, e); }
   });
 });

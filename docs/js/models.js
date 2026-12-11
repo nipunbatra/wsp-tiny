@@ -135,11 +135,9 @@ function approachesFig() {
         c5.body.insertAdjacentHTML('beforeend', `<div class="arow"><i style="background:${CC[m]}"></i><span class="an">${n}</span><span class="abar"><i style="width:${(q / 1.2) * 100}%;background:${CC[m]}"></i></span><span class="pill ${yes[m] ? 'y' : ''}">${yes[m] ? 'yes' : 'no'}</span></div>`); });
       box.appendChild(lane([c4, { ...c5, w: 1.5 }, voteCard(6, 'Answers vote', 'score = offset + weights × answers', f.scores, cls, truth)]));
     }
-    $('#approach-move-note').textContent = mv[0] || mv[1] ? `This test image is ${shiftWord(mv)} by one pixel.` : '';
   };
   seg($('#ap-kind'), [['grid', 'Weight grid'], ['kernel', 'Kernel machine'], ['concept', 'Concept network']], (v) => { ap = v; draw(); }, ap);
   seg($('#ap-task'), [['digits', '3, 5, 8'], ['letters', 'a, b, c, d']], (v) => { task = v; ti = 0; draw(); }, task);
-  seg($('#ap-move'), [['0,0', 'as it is'], ['-1,0', 'left'], ['1,0', 'right'], ['0,-1', 'up'], ['0,1', 'down']], (v) => { mv = v.split(',').map(Number); draw(); }, '0,0');
   $('#ap-next').onclick = () => { ti++; draw(); };
   draw();
 }
@@ -147,32 +145,29 @@ function approachesFig() {
 /* --------------------------------------------------------------- results: every approach, three draws */
 function modelsChart() {
   if (!MODELS) { $('#models-cfig').style.display = 'none'; return; }
-  let task = 'digits';
-  const draw = () => {
-    const svg = $('#models-chart'); svg.innerHTML = ''; const el = svgOf(svg); const N = innerWidth < 760;
-    const rows = MODELS.rows; const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
-    const all = rows.flatMap((r) => [...r[task].test, ...r[task].shift]); const lo = Math.max(0, Math.floor((Math.min(...all) - 0.02) * 10) / 10);
-    const panels = [['test', 'Test images as they are'], ['shift', 'Moved one pixel']];
-    const Wd = N ? 360 : 900; const labW = N ? 0 : 300; const pw = N ? 296 : 270, pg = N ? 0 : 30;
-    const px = (pi) => (N ? 10 : labW + pi * (pw + pg)); const rowH = N ? 40 : 26;
-    let y = 40; const fams = [...new Set(rows.map((r) => r.family))];
-    const layout = [];
-    fams.forEach((fam) => { layout.push({ head: fam, y }); y += N ? 26 : 24; rows.filter((r) => r.family === fam).forEach((r) => { layout.push({ r, y: y + (N ? 14 : 0) }); y += rowH + (N ? 14 : 0); }); y += 8; });
-    const H1 = y; const totalH = N ? H1 * 2 + 50 : H1 + 22;
-    svg.setAttribute('viewBox', `0 0 ${Wd} ${totalH}`);
-    panels.forEach(([k, title], pi) => {
-      const oy = N ? pi * (H1 + 40) : 0; const x0 = N ? 10 : px(pi); const xs = lin(lo, 1, x0, x0 + pw);
-      el('text', { x: x0, y: oy + 14, 'font-size': 13, 'font-weight': 600, fill: COL.ink }, title);
-      for (let v = Math.ceil(lo * 10) / 10; v <= 1.0001; v += 0.1) { el('line', { x1: xs(v), x2: xs(v), y1: oy + 24, y2: oy + H1 - 6, stroke: '#e3e9f0' }); el('text', { x: xs(v), y: oy + H1 + 8, 'text-anchor': 'middle', 'font-size': 10.5, fill: COL.ink3, class: 'num' }, v.toFixed(1)); }
-      layout.forEach((L) => {
-        if (L.head) { if (pi === 0 || N) el('text', { x: N ? 0 : 0, y: oy + L.y + 10, 'font-size': 12.5, 'font-weight': 600, fill: COL.ink }, L.head); return; }
-        const r = L.r, c = r.who === 'lm' ? COL.agent : COL.gd, yy = oy + L.y + 6;
-        if (pi === 0 || N) el('text', N ? { x: 10, y: yy - 13, 'font-size': 11.5, fill: COL.ink2 } : { x: 12, y: yy + 4, 'font-size': 12, fill: COL.ink2 }, r.label);
-        r[task][k].forEach((v) => el('circle', { cx: xs(v), cy: yy, r: 3.2, fill: c, opacity: 0.35 }));
-        const m = mean(r[task][k]); el('line', { x1: xs(m), x2: xs(m), y1: yy - 8, y2: yy + 8, stroke: c, 'stroke-width': 3, 'stroke-linecap': 'round' });
-        el('text', { x: x0 + pw + 4, y: yy + 4, 'font-size': 11, fill: c, 'font-weight': 600, class: 'num' }, fmt(m));
-      });
+  const svg = $('#models-chart'); svg.innerHTML = ''; const el = svgOf(svg); const N = innerWidth < 760;
+  const rows = MODELS.rows; const mean = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+  const tasks = [['digits', 'Digits 3, 5, 8'], ['letters', 'Letters a, b, c, d']];
+  const all = rows.flatMap((r) => [...r.digits.test, ...r.letters.test]); const lo = Math.floor((Math.min(...all) - 0.02) * 10) / 10;
+  const Wd = N ? 360 : 900, labW = N ? 0 : 310, pw = N ? 296 : 250, pg = N ? 0 : 40, rowH = N ? 40 : 27;
+  const fams = [...new Set(rows.map((r) => r.family))]; let y = 36; const layout = [];
+  fams.forEach((fam) => { layout.push({ head: fam, y }); y += 24; rows.filter((r) => r.family === fam).forEach((r) => { layout.push({ r, y: y + (N ? 14 : 0) }); y += rowH + (N ? 12 : 0); }); y += 8; });
+  const H1 = y; svg.setAttribute('viewBox', `0 0 ${Wd} ${N ? H1 * 2 + 50 : H1 + 22}`);
+  tasks.forEach(([t, title], pi) => {
+    const oy = N ? pi * (H1 + 40) : 0, x0 = N ? 10 : labW + pi * (pw + pg); const xs = lin(lo, 1, x0, x0 + pw);
+    el('text', { x: x0, y: oy + 14, 'font-size': 13, 'font-weight': 600, fill: COL.ink }, title);
+    for (let v = Math.ceil(lo * 10) / 10; v <= 1.0001; v += 0.1) {
+      el('line', { x1: xs(v), x2: xs(v), y1: oy + 24, y2: oy + H1 - 6, stroke: '#e3e9f0' });
+      el('text', { x: xs(v), y: oy + H1 + 8, 'text-anchor': 'middle', 'font-size': 10.5, fill: COL.ink3, class: 'num' }, v.toFixed(1));
+    }
+    layout.forEach((L) => {
+      if (L.head) { if (pi === 0 || N) el('text', { x: 0, y: oy + L.y + 10, 'font-size': 12.5, 'font-weight': 600, fill: COL.ink }, L.head); return; }
+      const r = L.r, c = r.who === 'lm' ? COL.agent : COL.gd, yy = oy + L.y + 6;
+      if (pi === 0 || N) el('text', N ? { x: 10, y: yy - 13, 'font-size': 11.5, fill: COL.ink2 } : { x: 12, y: yy + 4, 'font-size': 12, fill: COL.ink2 }, r.label);
+      r[t].test.forEach((v) => el('circle', { cx: xs(v), cy: yy, r: 3.2, fill: c, opacity: 0.35 }));
+      const m = mean(r[t].test);
+      el('line', { x1: xs(m), x2: xs(m), y1: yy - 8, y2: yy + 8, stroke: c, 'stroke-width': 3, 'stroke-linecap': 'round' });
+      el('text', { x: x0 + pw + 6, y: yy + 4, 'font-size': 11, fill: c, 'font-weight': 600, class: 'num' }, fmt(m));
     });
-  };
-  seg($('#mc-task'), [['digits', 'Digits 3, 5, 8'], ['letters', 'Letters a, b, c, d']], (v) => { task = v; draw(); }, task); draw();
+  });
 }
