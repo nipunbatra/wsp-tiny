@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&family=Kalam:wght@400&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,650;1,8..60,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/main.css?v=3.1">
+<link rel="stylesheet" href="css/main.css?v=3.5">
 </head>
 <body>
 <div class="page">
@@ -106,7 +106,7 @@
       <span>Weights from</span> <select id="pad-model"></select>
       <button id="pad-load">Load a test digit</button><button id="pad-shift">Move it one pixel right</button><button id="pad-clear">Clear</button>
     </div>
-    <div class="pad-wrap" style="display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:start">
+    <div class="split top">
       <div><canvas id="pad"></canvas><div id="pad-truth" class="num" style="font-size:.68rem;color:var(--ink-3);margin-top:6px">your drawing</div></div>
       <div id="pad-rows"></div>
     </div>
@@ -143,7 +143,7 @@
       <button class="primary" id="gd-play">Train</button><button id="gd-step">One step</button><button id="gd-reset">Reset</button>
       <span style="margin-left:auto" class="num">step <b id="gd-n">0</b>, weights moved: <b id="gd-moved">0</b> of 195</span>
     </div>
-    <div style="display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center">
+    <div class="split">
       <div id="gd-grids" class="gridset"></div>
       <svg id="gd-chart" viewBox="0 0 440 230"></svg>
     </div>
@@ -164,7 +164,7 @@
 
 <figure class="wide" id="stair-fig">
   <div class="plate">
-    <div style="display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center">
+    <div class="split">
       <div><div id="stair-grids" class="gridset"></div>
         <div class="controls" style="margin:16px 0 0"><span>Change the selected weight</span> <input id="stair-d" type="range" min="-8" max="8" step="0.05" value="0"> <b class="num" id="stair-v">0.00</b></div></div>
       <svg id="stair-chart" viewBox="0 0 440 230"></svg>
@@ -363,7 +363,7 @@ Reply with JSON only: {"notes": "...", "W": {"3": [[8 numbers] x 8 rows], ...}, 
 <figure class="wide" id="labels-fig">
   <div class="plate">
     <div class="controls"><div class="seg" id="lab-set"></div></div>
-    <div id="labels-grid"></div>
+    <div class="hscroll"><div id="labels-grid"></div></div>
   </div>
   <figcaption><b>The six mislabelled training images.</b> What each method's final weights say each one is. A tick means it sided with the true
     digit; a cross means it learned the wrong label.</figcaption>
@@ -399,7 +399,7 @@ Reply with JSON only: {"notes": "...", "W": {"3": [[8 numbers] x 8 rows], ...}, 
       <div class="seg" id="sh-move"><button data-d="0,0" aria-pressed="true">none</button><button data-d="-1,0" aria-pressed="false">left</button><button data-d="1,0" aria-pressed="false">right</button><button data-d="0,-1" aria-pressed="false">up</button><button data-d="0,1" aria-pressed="false">down</button></div>
       <span style="margin-left:12px">Pixel noise</span><input id="sh-noise" type="range" min="0" max="0.5" step="0.05" value="0"><b class="num" id="sh-noise-v">0</b>
     </div>
-    <div style="display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center">
+    <div class="split">
       <div id="sh-sample" class="thumbs"></div>
       <svg id="sh-chart" viewBox="0 0 560 210"></svg>
     </div>
@@ -511,7 +511,7 @@ cd ../docs && python -m http.server 8000       # this page</code></pre></details
     solver could match one of the MIT edits with eight times fewer changed weights.</p>
 </footer>
 </div>
-<script src="js/lib.js?v=3.1"></script>
-<script src="js/figures.js?v=3.1"></script>
+<script src="js/lib.js?v=3.5"></script>
+<script src="js/figures.js?v=3.5"></script>
 </body>
 </html>

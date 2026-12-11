@@ -45,7 +45,7 @@ h3 { font-size: 1.18rem; line-height: 1.3; margin: 2em 0 .4em; }
 /* ---------- column + margin layout ---------- */
 .page { max-width: calc(var(--text) + var(--gap) + var(--margin)); margin: 0 auto; padding: 0 24px; }
 .col { max-width: var(--text); }
-.wide { width: calc(var(--text) + var(--gap) + var(--margin)); max-width: calc(100vw - 32px); }
+.wide { width: calc(var(--text) + var(--gap) + var(--margin)); max-width: 100%; }
 .bleed { width: min(1180px, calc(100vw - 32px)); margin-left: calc((min(946px, 100vw - 48px) - min(1180px, 100vw - 32px)) / 2); }
 
 /* sidenotes */
@@ -208,3 +208,23 @@ figure svg, .stage svg { display: block; width: 100%; height: auto; }
 #gd-chart, #stair-chart { max-width: 600px; }
 #nb-chart { max-width: 560px; }
 .col .k { font-size: .84em; }
+
+/* two-part figures: side by side on wide screens, stacked on phones */
+.split { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 32px; align-items: center; }
+.split.top { align-items: start; }
+.hscroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.hscroll > div { min-width: 600px; }
+@media (max-width: 760px) {
+  .split { grid-template-columns: minmax(0, 1fr); gap: 18px; }
+  .page { padding: 0 16px; }
+  .plate { padding: 16px 14px; }
+  .controls { gap: 6px; }
+  .seg button { padding: .55em .6em; }
+  #gd-grids, #stair-grids { flex-direction: row !important; }
+  dfn:hover::after, dfn:focus::after { position: fixed; left: 16px; right: 16px; top: auto; bottom: 16px; width: auto; }
+  .scrolly .stage .plate { padding: 10px; }
+  .hero-score span { font-size: 1.8rem; }
+  .guess { padding: 14px; }
+}
+@media (max-width: 760px) { .game-grids { gap: 8px; } .game-grids .gcell .lab { font-size: .62rem; } }
+@media (max-width: 760px) { .entries { max-height: 340px; } }
