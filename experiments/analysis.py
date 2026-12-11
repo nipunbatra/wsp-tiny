@@ -64,3 +64,16 @@ for sid, a in out["settings"].items():
     print(f"{sid:17s} first-call test {a['agent_first_test']:.3f} (val {a['agent_first_val']:.3f}) | final agent {a['agent_test']:.3f} GD {a['gd_test']:.3f}")
     print("   shift:", {k: round(v['shift'], 3) for k, v in r.items()}, " noise:", {k: round(v['noise'], 3) for k, v in r.items()})
     print("   near-zero weights:", {k: round(v['near_zero'], 2) for k, v in a["weights"].items()}, " max|w|:", {k: round(v['max_abs'], 1) for k, v in a["weights"].items()})
+
+# ---- run cost (wall-clock seconds and tokens per agent run, from the cache) and template similarity
+for sid in out["settings"]:
+    c = json.loads((ROOT / "experiments/cache" / f"{sid}__gpt-6.2-astra.json").read_text())
+    out["settings"][sid]["run_secs"] = round(sum(v.get("secs") or 0 for v in c.values()), 1)
+    out["settings"][sid]["run_tokens"] = {"in": sum(v["usage"]["in"] for v in c.values()), "out": sum(v["usage"]["out"] for v in c.values())}
+    M = R["settings"][sid]["methods"]
+    if R["settings"][sid]["kind"] == "linear":
+        W = {k: np.array(M[k]["net"]["W2"]) for k in ("gd", "ridge", "agent")}
+        cos = lambda a, b: float(np.mean([a[k] @ b[k] / np.linalg.norm(a[k]) / np.linalg.norm(b[k]) for k in range(3)]))
+        out["settings"][sid]["similarity"] = {"gd_ridge": cos(W["gd"], W["ridge"]), "gd_agent": cos(W["gd"], W["agent"]), "ridge_agent": cos(W["ridge"], W["agent"])}
+(ROOT / "docs/data/analysis.json").write_text(json.dumps(out, indent=1))
+print({k: (v["run_secs"], v["run_tokens"]["in"], v.get("similarity")) for k, v in out["settings"].items()})
